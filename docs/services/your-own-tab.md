@@ -168,4 +168,4 @@ Each push to `main` builds with its full commit SHA and makes a Release tagged `
 
 ## Add your tab
 
-When your first Release is ready, the pipeline's last step says so. Open your HomeServer, press +, choose Make one, and add your tab's repository (for example you/cartridge-weather). Your HomeServer checks it first and tells you plainly if anything needs fixing. You add each new tab once; after that every push to main makes a new Release and the next update installs it. A failed run or update needs attention rather than being assumed successful.
+When your first Release is ready, the pipeline's last step says so. Open your HomeServer, press +, choose Make one, and add your tab's repository address (for example https://git.home.arpa/you/cartridge-weather). Your HomeServer checks it first and tells you plainly if anything needs fixing. You add each new tab once; after that every push to main makes a new Release and the next update installs it. A failed run or update needs attention rather than being assumed successful.
