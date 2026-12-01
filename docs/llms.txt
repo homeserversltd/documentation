@@ -8,6 +8,7 @@
 - [System Verification](setup/setup-verification.md)
 - [Ongoing Management](setup/setup-management.md)
 - [Printer Setup](admin/printer-setup.md)
+- [Add or Remove a Portal](admin/portals.md)
 - [Jellyfin](services/jellyfin.md)
 - [Navidrome](services/navidrome.md)
 - [Piwigo](services/piwigo.md)

@@ -14,6 +14,8 @@ nav:
           - Ongoing Management: setup/setup-management.md
       - Network Management:
           - Printer Setup: admin/printer-setup.md
+      - Portals:
+          - Add or Remove a Portal: admin/portals.md
   - Service Documentation:
       - Media Services:
           - Jellyfin: services/jellyfin.md
