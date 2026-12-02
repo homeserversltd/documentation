@@ -2,47 +2,50 @@ site_name: Home Server Documentation
 
 nav:
   - Home: index.md
+  - Your HomeServer: homeserver/index.md
+  - Your HomeSI: homesi/index.md
+  - Your HomeTV: hometv/index.md
   - Resources:
-      - Known Good Tabs: resources/known-good-tabs.md
+      - Known Good Tabs: homeserver/resources/known-good-tabs.md
   - System Administration:
       - Getting Started:
-          - Physical Setup: setup/setup-physical.md
-          - Network Access: setup/setup-network.md
-          - Admin Authentication: setup/setup-admin.md
-          - Security Configuration: setup/setup-security.md
-          - System Verification: setup/setup-verification.md
-          - Ongoing Management: setup/setup-management.md
+          - Physical Setup: homeserver/setup/setup-physical.md
+          - Network Access: homeserver/setup/setup-network.md
+          - Admin Authentication: homeserver/setup/setup-admin.md
+          - Security Configuration: homeserver/setup/setup-security.md
+          - System Verification: homeserver/setup/setup-verification.md
+          - Ongoing Management: homeserver/setup/setup-management.md
       - Network Management:
-          - Printer Setup: admin/printer-setup.md
+          - Printer Setup: homeserver/admin/printer-setup.md
       - Portals:
           - Add or Remove a Portal: admin/portals.md
   - Service Documentation:
       - Media Services:
-          - Jellyfin: services/jellyfin.md
-          - Navidrome: services/navidrome.md
-          - Piwigo: services/piwigo.md
+          - Jellyfin: homeserver/services/jellyfin.md
+          - Navidrome: homeserver/services/navidrome.md
+          - Piwigo: homeserver/services/piwigo.md
       - Productivity:
-          - Vaultwarden: services/vaultwarden.md
-          - Gogs: services/gogs.md
+          - Vaultwarden: homeserver/services/vaultwarden.md
+          - Gogs: homeserver/services/gogs.md
           - "Thyrsus: commit with your assistant": services/thyrsus.md
           - "Your own tab": services/your-own-tab.md
-          - File Browser: services/filebrowser.md
-          - Calibre Web: services/calibreweb.md
+          - File Browser: homeserver/services/filebrowser.md
+          - Calibre Web: homeserver/services/calibreweb.md
       - Network Services:
-          - Tailscale: services/tailscale.md
-          - Transmission: services/transmission.md
-          - Yarr: services/yarr.md
+          - Tailscale: homeserver/services/tailscale.md
+          - Transmission: homeserver/services/transmission.md
+          - Yarr: homeserver/services/yarr.md
   - Development:
-      - Platform Overview: developers/index.md
-      - Configuration: developers/homeserver.json.md
-      - Development Workflow: developers/smb-development.md
+      - Platform Overview: homeserver/developers/index.md
+      - Configuration: homeserver/developers/homeserver.json.md
+      - Development Workflow: homeserver/developers/smb-development.md
   - Security & Certificates:
-      - Certificate Overview: certificates/index.md
-      - Certificate Renewal: certificates/renewal.md
-      - Installation & Troubleshooting: certificates/troubleshooting.md
-      - Security Best Practices: certificates/security-best-practices.md
+      - Certificate Overview: homeserver/certificates/index.md
+      - Certificate Renewal: homeserver/certificates/renewal.md
+      - Installation & Troubleshooting: homeserver/certificates/troubleshooting.md
+      - Security Best Practices: homeserver/certificates/security-best-practices.md
   - Reference:
-      - DVD Ripping Guide: reference/dvd-ripping.md
+      - DVD Ripping Guide: homeserver/reference/dvd-ripping.md
 theme:
   name: material
   palette:

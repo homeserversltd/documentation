@@ -1,0 +1,10 @@
+# The HomeTV profile of the manual. A HomeTV serves this file.
+# It inherits the whole manual and leaves out the other two boxes' folders.
+INHERIT: mkdocs.yml
+site_name: Your HomeTV manual
+exclude_docs: |
+  /homeserver/
+  /homesi/
+nav:
+  - Home: index.md
+  - Your HomeTV: hometv/index.md

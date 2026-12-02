@@ -1,0 +1,51 @@
+# The HomeServer profile of the manual. A HomeServer serves this file.
+# It inherits the whole manual and leaves out the other two boxes' folders.
+INHERIT: mkdocs.yml
+site_name: Your HomeServer manual
+exclude_docs: |
+  /homesi/
+  /hometv/
+nav:
+  - Home: index.md
+  - Your HomeServer: homeserver/index.md
+  - Resources:
+      - Known Good Tabs: homeserver/resources/known-good-tabs.md
+  - System Administration:
+      - Getting Started:
+          - Physical Setup: homeserver/setup/setup-physical.md
+          - Network Access: homeserver/setup/setup-network.md
+          - Admin Authentication: homeserver/setup/setup-admin.md
+          - Security Configuration: homeserver/setup/setup-security.md
+          - System Verification: homeserver/setup/setup-verification.md
+          - Ongoing Management: homeserver/setup/setup-management.md
+      - Network Management:
+          - Printer Setup: homeserver/admin/printer-setup.md
+      - Portals:
+          - Add or Remove a Portal: admin/portals.md
+  - Service Documentation:
+      - Media Services:
+          - Jellyfin: homeserver/services/jellyfin.md
+          - Navidrome: homeserver/services/navidrome.md
+          - Piwigo: homeserver/services/piwigo.md
+      - Productivity:
+          - Vaultwarden: homeserver/services/vaultwarden.md
+          - Gogs: homeserver/services/gogs.md
+          - "Thyrsus: commit with your assistant": services/thyrsus.md
+          - "Your own tab": services/your-own-tab.md
+          - File Browser: homeserver/services/filebrowser.md
+          - Calibre Web: homeserver/services/calibreweb.md
+      - Network Services:
+          - Tailscale: homeserver/services/tailscale.md
+          - Transmission: homeserver/services/transmission.md
+          - Yarr: homeserver/services/yarr.md
+  - Development:
+      - Platform Overview: homeserver/developers/index.md
+      - Configuration: homeserver/developers/homeserver.json.md
+      - Development Workflow: homeserver/developers/smb-development.md
+  - Security & Certificates:
+      - Certificate Overview: homeserver/certificates/index.md
+      - Certificate Renewal: homeserver/certificates/renewal.md
+      - Installation & Troubleshooting: homeserver/certificates/troubleshooting.md
+      - Security Best Practices: homeserver/certificates/security-best-practices.md
+  - Reference:
+      - DVD Ripping Guide: homeserver/reference/dvd-ripping.md

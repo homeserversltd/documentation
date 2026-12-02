@@ -1,0 +1,11 @@
+# The HomeSI profile of the manual. A HomeSI serves this file.
+# It inherits the whole manual and leaves out the other two boxes' folders.
+INHERIT: mkdocs.yml
+site_name: Your HomeSI manual
+exclude_docs: |
+  /homeserver/
+  /hometv/
+nav:
+  - Home: index.md
+  - Your HomeSI: homesi/index.md
+  - Add or Remove a Portal: admin/portals.md

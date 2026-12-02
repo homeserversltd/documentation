@@ -386,21 +386,22 @@ Every improvement you make helps someone accomplish their goals and take control
 *HOMESERVER LLC - Professional Digital Sovereignty Solutions*
 
 
-## What a page needs
+## Profiles and their folders
 
-Each box shows only the pages that apply to it. The box decides this when a page is asked for. No box keeps its own copy of the manual.
+This repo is the whole manual. Each kind of box serves its own profile of it.
 
-A page that applies to one kind of box says so in its first three lines:
+- `mkdocs.yml` is the whole manual: every page and the full sidebar. Build it to check your work.
+- `mkdocs.homeserver.yml`, `mkdocs.homesi.yml` and `mkdocs.hometv.yml` are the three profiles. Each one inherits `mkdocs.yml` and states its own title, its own sidebar and the folders it leaves out. A box serves the file for its own profile.
+- `docs/homeserver/`, `docs/homesi/` and `docs/hometv/` each hold the pages for one kind of box. A box does not show the other two folders.
+- Every page outside those three folders is shared. Put a page there only if it is true on every box.
+- A page that is true on two kinds of box is written once in each of the two folders, in the words of that box.
+- A shared page does not link to a page inside a profile folder.
 
-```text
----
-needs: jellyfin
----
-```
+When you add, move or remove a page:
 
-- The name is one feature of the box's Caduceus (`carapace/index.json` in the caduceus repo), or one module of the box's update profile (`profiles/<profile>/index.json` in the harmonia repo).
-- Use lower-case letters, digits and hyphens. Write one name only.
-- A page with no `needs` line shows on every box. Use this only for a page that is true on every box.
-- A name that no box has hides the page on every box.
+1. Change the sidebar in `mkdocs.yml`.
+2. Change `docs/llms.txt` to match it line for line.
+3. Change the sidebar of each profile that shows the page.
+4. Build all four files: `mkdocs build -f <file>`.
 
 No password, key or token value goes on a page, in any branch.
