@@ -5,6 +5,16 @@ site_name: Your HomeTV manual
 exclude_docs: |
   /homeserver/
   /homesi/
+extra_javascript:
+  - assets/front-hometv.js
 nav:
-  - Home: index.md
-  - Your HomeTV: hometv/index.md
+- Home: hometv/index.md
+- Start here:
+  - Set up your HomeTV: hometv/start.md
+- How it works:
+  - One door for every button: how/one-door.md
+  - Updates: how/updates.md
+  - Three parts update together: how/pinned-set.md
+  - Your PIN: how/pin.md
+- Look up:
+  - Words used in this manual: glossary.md

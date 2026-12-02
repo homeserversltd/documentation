@@ -1,8 +1,19 @@
 # Your manual
 
-This manual is on your box.
+This manual is on your box. It works without the internet.
 
-Use the sidebar to find a page. Use the search box to find a word.
+The title at the top of this page names your box.
+
+## Where to go
+
+- **Start here** in the bar at the top: set up your box.
+- **Use your box** in the bar at the top: one page for each thing your box does.
+- **How it works**: the rules that are the same on every box.
+    - [One door for every button](how/one-door.md)
+    - [Updates](how/updates.md)
+    - [Three parts update together](how/pinned-set.md)
+    - [Your PIN](how/pin.md)
+- **Look up**: [Words used in this manual](glossary.md)
 
 !!! note "For the assistant"
     1. Read the index at `/api/v1/docs/llms.txt` on this box's Caduceus.
