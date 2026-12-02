@@ -5,7 +5,18 @@ site_name: Your HomeSI manual
 exclude_docs: |
   /homeserver/
   /hometv/
+extra_javascript:
+  - assets/front-homesi.js
 nav:
-  - Home: index.md
-  - Your HomeSI: homesi/index.md
+- Home: homesi/index.md
+- Start here:
+  - Set up your HomeSI: homesi/start.md
+- Use your box:
   - Add or Remove a Portal: admin/portals.md
+- How it works:
+  - One door for every button: how/one-door.md
+  - Updates: how/updates.md
+  - Three parts update together: how/pinned-set.md
+  - Your PIN: how/pin.md
+- Look up:
+  - Words used in this manual: glossary.md

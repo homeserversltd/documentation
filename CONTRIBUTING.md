@@ -405,3 +405,16 @@ When you add, move or remove a page:
 4. Build all four files: `mkdocs build -f <file>`.
 
 No password, key or token value goes on a page, in any branch.
+
+## The four parts
+
+Every profile shows the same four parts in the bar at the top.
+
+- **Start here**: set up the box. The first pages a person reads.
+- **Use your box**: one page for each thing the box does.
+- **How it works**: the rules that are the same on every box. These pages are in `docs/how/` and are shared.
+- **Look up**: the word list, and older pages that are not yet checked.
+
+Each profile's front page is `docs/<profile>/index.md`. The small file `docs/assets/front-<profile>.js` opens it when a reader lands on the root of the manual. The shared `docs/index.md` is what a reader without scripts sees, and what the assistant reads.
+
+A page that is not yet checked against the box says so in a warning at its top.
