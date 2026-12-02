@@ -36,7 +36,7 @@ This guide explains how to add a printer to your HomeServer network with static 
 ### Access HomeServer Configuration
 1. **SSH into your HomeServer**:
    ```bash
-   sshpass -p '2312' ssh root@192.168.123.1
+   ssh root@192.168.123.1
    ```
 
 2. **Edit Kea DHCP configuration**:
