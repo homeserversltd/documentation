@@ -1,18 +1,27 @@
 # One door for every button
 
-Your box has one control program. Its name is Caduceus.
+Ever wondered why a setting you change on your phone shows up the exact same way on your TV, your browser, and your assistant? Behind every screen on your box sits one quiet traffic director named **Caduceus**.
 
-Every screen sends its requests to Caduceus: the website, the settings window on a TV, the command line and your assistant. No screen changes the box by itself.
+```text
+  Your website ────────────┐
+  Your TV settings window ─┼──► [ Caduceus ] ──► does the work & answers clearly
+  Your assistant ──────────┤    (the one door)
+  The command line ────────┘
+```
 
-## What this means for you
+No screen sneaks around the back to change files on its own. Whether you click a button in a browser, tap a setting on your couch, or ask your assistant to check something, every single request walks through that same front door.
 
-- A button does the same thing on every screen. The same program does the work.
-- Caduceus gives one answer for each request. The answer says if the work was done. If the work was not done, the answer names the first thing that is missing.
-- A box can only do what it was built to do. Each kind of box is built with its own list of features. A feature that is not on the list is not on the box.
+## Why that makes life better
 
-## For the assistant
+- **Every screen agrees.** Because the same program does the work behind every button, a toggle does the exact same thing no matter where you press it.
+- **Clear answers, never silent shrugs.** Every time you ask Caduceus to do something, it replies with a straight answer: did it work, or if not, what exact thing was missing?
+- **Built just for your box.** Each kind of box (HomeServer, HomeSI, or HomeTV) is built with its own tailored list of features. If a feature does not belong on your box, it is simply not there — keeping your box light, calm, and predictable.
 
-1. Send each request to `/api/v1/<request path>` on this box's Caduceus.
-2. Read the answer. The field `ok` says if the work was done. The field `firstMissingSignal` names what is missing.
-3. Read `/api/v1/carapace` to learn which features this box has.
-4. Do not look for a second way in. There is none.
+!!! info "What's happening under the hood"
+    Think of Caduceus like a well-run post office counter. Every request arrives in the same envelope, gets checked for permission, goes to the right helper in the back room, and comes back with a stamped receipt.
+
+!!! note "For the assistant"
+    1. Send each request to `/api/v1/<request path>` on this box's Caduceus.
+    2. Read the answer: `ok` reports whether the work succeeded, and `firstMissingSignal` names the first missing requirement when it did not.
+    3. Read `/api/v1/carapace` to see the exact list of features this box was built with.
+    4. Use only this door; there is no secondary control path.

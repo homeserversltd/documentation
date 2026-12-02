@@ -1,27 +1,33 @@
 # Your PIN
 
-Your box has one PIN. The PIN protects the actions that change your box.
+Your box uses one personal **PIN** to protect the buttons that actually change how your box works. Reading your dashboard, browsing your media, or checking status stays wide open — and when you want to change a setting, your PIN confirms it is really you.
 
-## PIN in once
+## PIN in once, then enjoy the ride
 
-1. Open a screen that changes a setting.
-2. Type your PIN when the screen asks.
-3. You are in. The screen does not ask again for ordinary actions.
+Nobody likes typing a passcode ten times in a row just to tweak a few settings. Your box follows a simple **PIN-in-once** rhythm:
 
-A small number of large changes ask for the PIN again. The screen tells you when.
+1. Open any screen where you want to change a setting.
+2. Type your PIN when the box asks.
+3. **You're in!** Your screen remembers you for ordinary changes so you can get your work done smoothly.
 
-## Where your first PIN is
+Only a small handful of major changes will ask for your PIN a second time — and the screen will always tell you clearly when one comes up.
 
-Your first PIN is on the card that came with your box. Change it after setup.
+!!! info "Three different keys, three different jobs"
+    It helps to picture your box having three separate keys so each one stays simple:
 
-## Rules for the PIN
+    - **Your PIN** — unlocks box settings and administrative changes.
+    - **Your login password** — signs you into your user account.
+    - **Your vault key** — unlocks encrypted storage drives and stored passwords.
 
-- The PIN is not your login password. It is not the key of your storage.
-- No page of this manual shows a PIN, a password or a key.
-- Do not type the PIN into a chat, a note or a command line that other people can read.
+## Where to find your first PIN
 
-## For the assistant
+Your very first PIN is printed on the setup card that came in the box with your appliance. Once you finish setup, change it to a PIN you like and remember easily.
 
-1. A request that changes the box needs authority. Caduceus refuses it without the PIN.
-2. The answer names the reason: `exousia-pin-required`, `exousia-pin-wrong` or `exousia-pin-not-yet-provisioned`.
-3. Ask the owner to type the PIN on the box. Do not ask the owner to send the PIN to you.
+!!! tip "Keep your PIN private"
+    - No page in this manual will ever print a PIN, password, or key.
+    - Never paste your PIN into a chat, a shared note, or a command line where someone else might read it.
+
+!!! note "For the assistant"
+    1. Any request that changes the box requires authority; Caduceus refuses it without a valid PIN.
+    2. When refused, the response names the exact reason: `exousia-pin-required`, `exousia-pin-wrong`, or `exousia-pin-not-yet-provisioned`.
+    3. Ask the owner to enter the PIN directly on the box; never ask the owner to send the PIN in chat.

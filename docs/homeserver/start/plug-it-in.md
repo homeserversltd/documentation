@@ -1,53 +1,64 @@
 # Plug it in
 
-This page connects a new HomeServer to your modem and your home network.
+Time to give your HomeServer a spot on your shelf and connect it to your home. Once it sits between your modem and the rest of your gear, every device in your house gets fast, private local networking automatically.
 
 ## What is in the box
 
-- HomeServer
-- Power adapter
+Before you reach for cables, check that you have everything handy:
+
+- Your HomeServer
+- Power adapter (made specifically for your box)
 - Ethernet cable
 - Printed setup guide
-- Card with your first password and PIN
-- Prepared storage drive, if you bought one
+- Setup card with your first password and PIN
+- Prepared storage drive (if you ordered one with your box)
 
-## Safety
+!!! tip "Pick a happy home for your box"
+    Give your HomeServer a dry, shaded spot where air can move freely around it, away from heaters or direct sunlight. Always use the power adapter that came in the box, and unplug it during a big thunderstorm or if you are away for a long trip.
 
-- Keep the HomeServer dry.
-- Keep it away from heat and direct sunlight.
-- Use only the power adapter that came with it.
-- Put it where air can move around it.
-- Unplug it during a thunderstorm and when you will not use it for a long time.
+## How the cables connect
 
-## How the cables go
+Your HomeServer sits right between your internet modem and everything else in your house:
 
 ```text
- internet ──► modem ──► [WAN] HomeServer [LAN] ──► one of:
-                                                    - an access point
-                                                    - a switch
-                                                    - your old router, in bridge mode
+  internet ──► modem ──► [ WAN ] HomeServer [ LAN ] ──► your home gear:
+                                                         • a Wi-Fi access point
+                                                         • a network switch
+                                                         • or your old router in bridge mode
 ```
 
-The HomeServer goes between your modem and all your other devices.
+!!! info "What's happening under the hood"
+    The **WAN** port is the front door facing the outside internet (your modem). The **LAN** port is the hallway facing the inside of your home (your Wi-Fi and wired devices). Putting your HomeServer right here lets it hand out local addresses and serve `https://home.arpa` cleanly to every phone, tablet, and computer in your house.
 
-## Steps
+## Connect it step by step
 
-1. **If you keep your old router**, put it in bridge mode first.
-    1. Open the settings page of the router. The address is on the router. Many routers use `http://192.168.1.1`.
-    2. Make sure the Wi-Fi name and password are the ones you want. After bridge mode you can lose this settings page until you reset the router.
-    3. Turn on bridge mode. Save.
-2. **If you use a switch or an access point**, go to step 3.
-3. **Connect the HomeServer to the internet.**
-    1. Put one end of the Ethernet cable in the port marked WAN on the HomeServer.
-    2. Put the other end in your modem.
-4. **Connect the HomeServer to your network.**
-    1. Put one end of a second Ethernet cable in the port marked LAN on the HomeServer.
-    2. Put the other end in the WAN or internet port of your bridged router, or in any port of your switch or access point.
-5. **Connect the storage drive.** Put the drive in any USB port of the HomeServer. The HomeServer needs a storage drive for its main services.
-6. **Turn it on.**
-    1. Connect the power adapter to the HomeServer and to a wall outlet.
-    2. Press the power button.
-    3. Unplug your modem. Plug it in again. This makes the modem connect to the HomeServer.
-7. **Wait.** Give the HomeServer a few minutes to start. The lights come on.
+### 1. Prepare your Wi-Fi gear
 
-Next: [Open your HomeServer](open-your-homeserver.md)
+Choose the setup that matches what you have at home:
+
+=== "Using your old router for Wi-Fi"
+
+    Put your old router into **bridge mode** first so it acts purely as a Wi-Fi transmitter while your HomeServer runs the network:
+
+    1. Open your old router's settings page in a browser. The address is printed on a sticker on the router — many use `http://192.168.1.1`.
+    2. Double-check that your Wi-Fi name and password are set the way you want them. Once bridge mode is on, you usually cannot reach the old router's settings page again without resetting it.
+    3. Switch on **bridge mode** and save your changes.
+
+=== "Using a switch or dedicated access point"
+
+    No extra setup needed! Switches and standalone access points pass traffic right through, so you can jump straight to step 2.
+
+### 2. Wire up the HomeServer
+
+1. **Connect to the internet (WAN).** Plug one end of an Ethernet cable into the port marked **WAN** on your HomeServer, and plug the other end into your modem.
+2. **Connect to your home network (LAN).** Plug a second Ethernet cable into the port marked **LAN** on your HomeServer, and plug the other end into the WAN/internet port of your bridged router, or into any port on your switch or access point.
+3. **Plug in your storage drive.** Connect your USB storage drive to any USB port on the HomeServer. Your main services (movies, music, photos, files) live on this drive.
+
+### 3. Power it on
+
+1. Plug the power adapter into your HomeServer and into a wall outlet, then press the power button.
+2. **Give your modem a quick fresh start:** unplug your modem for a few seconds and plug it back in. That tells the modem to introduce itself to your new HomeServer.
+3. **Give it a couple of minutes to wake up.** You will see the lights come on as your HomeServer finishes starting its services.
+
+!!! example "Ready for the fun part?"
+    Once the lights settle, grab a phone or laptop on your home Wi-Fi and head to the next page: **[Open your HomeServer](open-your-homeserver.md)**.

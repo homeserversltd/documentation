@@ -1,47 +1,62 @@
-# Your HomeServer
+# Welcome to your HomeServer
 
-Your HomeServer is the gateway of your home network. It gives every device its address, keeps your files and runs your services.
+Your HomeServer is the heart of your home network — a quiet little machine that lives in your house, gives every phone and laptop its local address, keeps your files safe under your own roof, and runs your movies, music, photos, passwords, and books with nobody renting them back to you.
+
+```text
+  internet ──► modem ──► [ Your HomeServer ] ──► Wi-Fi & devices
+                                │
+                                ├──► your movies, music, photos & books
+                                ├──► your passwords & private files
+                                └──► https://home.arpa (your home dashboard)
+```
+
+!!! tip "This manual lives right on your box"
+    Everything you are reading right now is served directly from your HomeServer, so it works even if your internet is out.
 
 ## Start here
 
-Do these in order when your HomeServer is new.
+Setting up for the first time? Walk through these five quick stops in order and you will be up and running:
 
-1. [Plug it in](start/plug-it-in.md)
-2. [Open your HomeServer](start/open-your-homeserver.md)
-3. [Set up your storage](start/set-up-storage.md)
-4. [Set your PIN](../how/pin.md)
-5. [Turn on updates](../how/updates.md)
+1. [Plug it in](start/plug-it-in.md) — connect the cables and bring your HomeServer to life
+2. [Open your HomeServer](start/open-your-homeserver.md) — visit `https://home.arpa` and unlock your vault
+3. [Set up your storage](start/set-up-storage.md) — connect your drive so your services have a home
+4. [Set your PIN](../how/pin.md) — lock in your personal PIN for box changes
+5. [Turn on updates](../how/updates.md) — choose when and how your box stays fresh
 
 ## Use your box
 
-**Services**
+### Everyday services
 
-- [Jellyfin](services/jellyfin.md): films and television
-- [Navidrome](services/navidrome.md): music
-- [Piwigo](services/piwigo.md): photos
-- [Vaultwarden](services/vaultwarden.md): passwords
-- [File Browser](services/filebrowser.md): files in a browser
-- [Calibre Web](services/calibreweb.md): books
-- [Tailscale](services/tailscale.md): reach your home from away
-- [Transmission](services/transmission.md): downloads
-- [Yarr](services/yarr.md): news feeds
+Everything below runs privately inside your house:
 
-**Your screen**
+- [Jellyfin](services/jellyfin.md) — your personal cinema for movies and TV shows
+- [Navidrome](services/navidrome.md) — your music library, ready to stream anywhere at home
+- [Piwigo](services/piwigo.md) — your family photo albums, organized the way you like
+- [Vaultwarden](services/vaultwarden.md) — your private password vault, synced across your devices
+- [File Browser](services/filebrowser.md) — browse, upload, and share files right from a web browser
+- [Calibre Web](services/calibreweb.md) — your personal ebook shelf
+- [Tailscale](services/tailscale.md) — reach your HomeServer securely when you are away from home
+- [Transmission](services/transmission.md) — manage downloads straight onto your storage
+- [Yarr](services/yarr.md) — follow your favorite blogs and news feeds in one calm place
 
-- [Add or Remove a Portal](../admin/portals.md)
-- [Your own tab](../services/your-own-tab.md)
-- [Thyrsus: commit with your assistant](../services/thyrsus.md)
+### Making your screen your own
 
-Pages for the network, storage, backups, keys and settings are being written.
+- [Add or Remove a Portal](../admin/portals.md) — pin new tiles to your home dashboard
+- [Your own tab](../services/your-own-tab.md) — bring a new app tab right into your HomeServer
+- [Thyrsus: commit with your assistant](../services/thyrsus.md) — review and approve changes with your assistant
+
+*Guides for network, storage, backups, keys, and settings are on the way next.*
 
 ## How it works
 
-- [One door for every button](../how/one-door.md)
-- [Updates](../how/updates.md)
-- [Three parts update together](../how/pinned-set.md)
-- [Your PIN](../how/pin.md)
+Curious what makes your box tick? These four short reads pull back the curtain:
+
+- [One door for every button](../how/one-door.md) — why every screen, button, and assistant speaks the same language
+- [Updates](../how/updates.md) — how your box stays current without surprising you
+- [Three parts update together](../how/pinned-set.md) — how your box guarantees it never gets stuck half-updated
+- [Your PIN](../how/pin.md) — how one quick PIN keeps big changes safe
 
 ## Look up
 
-- [Words used in this manual](../glossary.md)
-- [If something does not work](start/if-something-does-not-work.md)
+- [Words used in this manual](../glossary.md) — plain-English meanings for the names you will see
+- [If something does not work](start/if-something-does-not-work.md) — calm, step-by-step checks when something feels off

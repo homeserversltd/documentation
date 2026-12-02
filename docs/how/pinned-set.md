@@ -1,24 +1,29 @@
 # Three parts update together
 
-Three parts of your box must always agree with each other:
+Ever had an app on your phone update and suddenly a button stops working because the other half wasn't ready yet? Your box prevents that whole headache with one simple design: its three core parts always travel together as a **pinned set**.
 
-1. Caduceus, the control program.
-2. The staff, the set of small programs that Caduceus calls to do the work.
-3. Your screen: the website on a HomeServer, the portal on a HomeSI, the desktop on a HomeTV.
+```text
+  ┌──────────────────────────────────────────────────────────┐
+  │                     The Pinned Set                       │
+  │                                                          │
+  │   Your Screen  ◄──►  Caduceus  ◄──►  The Staff           │
+  │   (buttons)          (the door)      (the helpers)       │
+  └──────────────────────────────────────────────────────────┘
+       All three pass checks? ──► Switch cleanly to the new set
+       Any one stumbles?      ──► Step right back to the working set
+```
 
-These three are a pinned set.
+## Meet the trio
 
-## The rule
+1. **Your screen** — the website on a HomeServer, the portal on a HomeSI, or the desktop on a HomeTV.
+2. **Caduceus** — the control program that receives every button press and request.
+3. **The staff** — the set of small, focused helper programs that Caduceus calls to carry out the work.
 
-- If one of the three gets an update, all three get the update.
-- All three must pass their checks before the new set is used.
-- If one fails, all three go back to the set that worked before.
-- Your box never runs a mix of old and new.
+## How the promise works
 
-## Why
+- **All for one.** Whenever any one of the three gets an update, all three arrive together as a tested, matched set.
+- **Checked before they go live.** All three must pass their checks before your box switches over to the new set.
+- **Instant safety net.** If even one of the three hits a snag, all three step right back to the working set from before. Your box never runs a mismatched mix of old and new.
 
-A button on the screen sends a request to Caduceus. Caduceus calls a staff program. If the screen is new and the staff is old, the button can ask for something the staff does not know. The pinned set stops that.
-
-## What you see
-
-If an update is red, your box still runs the last set that worked. You do not need to repair anything. Run the update again later.
+!!! tip "What if an update turns red?"
+    Relax — you do not need to repair or reinstall anything. A red update means the safety net did its job and kept your box running on its last known-good set. Simply try the update again later.

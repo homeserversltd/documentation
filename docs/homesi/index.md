@@ -1,26 +1,39 @@
-# Your HomeSI
+# Welcome to your HomeSI
 
-Your HomeSI runs your assistant and your local AI in your home.
+Your HomeSI is your personal AI companion and assistant, running right inside your home. Your conversations, your local models, and the tools your assistant uses all stay on hardware you own — fast, private, and always ready when you want a hand.
+
+```text
+  you (browser or desk) ──► [ Your HomeSI ] ──► local AI models & your assistant
+                                   │
+                                   └──► works alongside your HomeServer & HomeTV
+```
+
+!!! tip "This manual lives right on your HomeSI"
+    You can open this guide anytime from `/manual/` on your HomeSI — no internet connection required.
 
 ## Start here
 
-1. [Set up your HomeSI](start.md)
-2. [Set your PIN](../how/pin.md)
-3. [Turn on updates](../how/updates.md)
+Just unboxed your HomeSI? Start with these three quick steps:
+
+1. [Set up your HomeSI](start.md) — plug in, power on, and open your settings
+2. [Set your PIN](../how/pin.md) — set the personal PIN that protects changes to your box
+3. [Turn on updates](../how/updates.md) — let your HomeSI keep itself fresh on your schedule
 
 ## Use your box
 
-- [Add or Remove a Portal](../admin/portals.md)
+- [Add or Remove a Portal](../admin/portals.md) — customize the tiles on your HomeSI dashboard
 
-Pages for the things your HomeSI does are being written.
+*More guides covering everything your HomeSI can do are being written now.*
 
 ## How it works
 
-- [One door for every button](../how/one-door.md)
-- [Updates](../how/updates.md)
-- [Three parts update together](../how/pinned-set.md)
-- [Your PIN](../how/pin.md)
+Want to peek under the hood? These four short reads explain the core design shared by every box in your home:
+
+- [One door for every button](../how/one-door.md) — how your screen and your assistant share the exact same controls
+- [Updates](../how/updates.md) — how updates check in, apply cleanly, and leave your personal files alone
+- [Three parts update together](../how/pinned-set.md) — why your screen, control program, and helpers always travel as a matched set
+- [Your PIN](../how/pin.md) — how PIN-in-once keeps everyday use smooth and big changes safe
 
 ## Look up
 
-- [Words used in this manual](../glossary.md)
+- [Words used in this manual](../glossary.md) — quick, plain-English meanings for the names you will see

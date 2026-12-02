@@ -1,28 +1,30 @@
 # Words used in this manual
 
+Every craft has a few favorite names. Here are the ones you will meet around your box, in plain English.
+
 **Caduceus**
-:   The control program of your box. Every screen sends its requests to it. See [One door for every button](how/one-door.md).
+:   The traffic director of your box. Every button on your website, TV settings window, command line, and assistant talks to Caduceus so every screen stays in sync. See [One door for every button](how/one-door.md).
 
 **Feature**
-:   One thing a box was built to do. Each kind of box has its own list of features.
+:   A capability your box was built to offer. Each kind of box carries only the features that fit its job — nothing extra cluttering the shelf.
 
 **Harmonia**
-:   The update program of your box. See [Updates](how/updates.md).
+:   Your box's update keeper. When you run an update (or turn on automatic updates), Harmonia checks each part against the latest release and keeps everything tidy without touching your personal files. See [Updates](how/updates.md).
 
 **Manual**
-:   These pages. They are on your box and work without the internet.
+:   The pages you are reading right now! They live right on your box and work even when your internet is out.
 
 **PIN**
-:   The number that protects the actions that change your box. See [Your PIN](how/pin.md).
+:   Your personal numeric code for making changes to your box. You type it once to unlock your session, and only a handful of major changes will ask for it again. See [Your PIN](how/pin.md).
 
 **Pinned set**
-:   The three parts that update together: Caduceus, the staff and your screen. See [Three parts update together](how/pinned-set.md).
+:   The three core parts of your box that always travel together during an update: Caduceus, the staff, and your screen. Because they move as one set, your box never ends up half-old and half-new. See [Three parts update together](how/pinned-set.md).
 
 **Portal**
-:   A tile on your screen that opens a service or a page. See [Add or Remove a Portal](admin/portals.md).
+:   A tile on your home dashboard that opens a service, app, or webpage in one click. See [Add or Remove a Portal](admin/portals.md).
 
 **Profile**
-:   The kind of box: HomeServer, HomeSI or HomeTV. Your manual shows the pages for your profile.
+:   Which kind of box you have: HomeServer, HomeSI, or HomeTV. Your box automatically shows you the manual pages written for its profile.
 
 **Staff**
-:   The set of small programs that Caduceus calls to do the work.
+:   The collection of small, focused helper programs that Caduceus calls behind the scenes to do the real work on your box.

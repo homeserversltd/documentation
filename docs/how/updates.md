@@ -1,31 +1,33 @@
 # Updates
 
-Your box has one update program. Its name is Harmonia.
+Your box stays fresh through one calm, predictable update keeper named **Harmonia**. No surprise reboots in the middle of a movie, and no mysterious changes behind your back.
 
-## Updates are off until you turn them on
+## You are in the driver's seat
 
-A new box does not update by itself. You turn automatic updates on. You can also update one time, when you choose.
+Out of the box, automatic updates start **off** until you choose to turn them on. You can flip automatic updates on in your box's settings, or run a one-time update whenever the mood strikes.
 
-Find the update controls in the settings of your box.
+## What happens when an update runs
 
-## What one update does
+```text
+  1. Inspect each part ──► 2. Compare with latest release ──► 3. Update only what changed ──► 4. Green or Red report
+```
 
-1. Harmonia looks at each part of your box.
-2. It compares the part with the newest released version.
-3. If the part is different, Harmonia replaces it.
-4. Harmonia gives a result for the update. The result is green or red.
+1. **Check the shelf.** Harmonia looks over each piece installed on your box.
+2. **Compare notes.** It checks each piece against the newest released version.
+3. **Swap only what changed.** If something is newer, Harmonia updates it cleanly. If everything is already current, it leaves your box completely untouched.
+4. **Clear report.** At the end, Harmonia gives you a simple result — **green** if everything succeeded, or **red** if something needed to wait.
 
-An update with nothing new changes nothing.
+## What an update promises *never* to do
 
-## What an update does not do
+- **No surprise apps.** An update never installs brand-new programs that were not part of your box when it was built.
+- **Your edits stay yours.** If you customized a settings file and a newer template arrives, Harmonia shows you the difference and lets you say yes or no.
+- **Your files are off-limits.** Your movies, music, photos, documents, and backups are never touched or deleted by an update.
 
-- It does not install a program that was not on your box when it was made.
-- It does not change a settings file that you can edit. When a new version of that file is ready, Harmonia shows you the difference. You say yes or no.
-- It does not delete your files.
+!!! info "What's happening under the hood"
+    Harmonia treats every update as an all-or-nothing check. If anything along the way hits a snag — like a dropped internet connection — your box stays right on the working version you already had, ready to try again later.
 
-## For the assistant
-
-1. Read the state with `update/status`.
-2. Ask for a check with `update/check`.
-3. Start an update with `update/now`. A request that changes the box needs the owner's PIN.
-4. Read past updates with `update/history`.
+!!! note "For the assistant"
+    1. Read the current update state with `update/status`.
+    2. Check for available updates with `update/check`.
+    3. Trigger an update with `update/now` (requires the owner's PIN).
+    4. Read past update runs with `update/history`.

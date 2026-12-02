@@ -1,23 +1,28 @@
 # Open your HomeServer
 
+Now that your HomeServer is plugged in and humming, let's open its dashboard for the very first time.
+
 !!! warning "Not yet checked against the current screens"
-    These steps come from the printed setup guide. The website on your box has changed since that guide was printed. A name or a button can be different. This page will be checked and corrected.
+    These steps come from the printed setup guide. Your HomeServer's website has evolved since that booklet was printed, so a button name or label might look slightly different on screen. We are checking and updating every screen step.
 
-## Steps
+## Say hello at `https://home.arpa`
 
-1. Connect a computer or a phone to your home network.
-2. Open a web browser.
-3. Type `https://home.arpa` and press Enter. All the services of your HomeServer start from this address.
-4. Find the card that came with your HomeServer. Your first password and your first PIN are on it. They are also printed on the HomeServer.
-5. Type the PIN when the website asks.
-6. Unlock the vault with the key from the card. The vault keeps your passwords and the keys of your drives.
+1. Join your home network on a phone, tablet, or computer.
+2. Open any web browser, type `https://home.arpa` into the address bar, and press **Enter**.
+3. Grab the setup card that came in your HomeServer box — it holds your first password and your first PIN (they are also printed on the label on your box).
+4. Enter your PIN when the dashboard asks for it.
+5. Unlock your vault using the key from your setup card.
 
-## After every restart
+!!! info "What's happening under the hood"
+    Why `home.arpa`? The `.arpa` home address is a special neighborhood name reserved strictly for private home networks. Your HomeServer answers it right inside your house, so every service you run starts from one easy-to-remember front door.
 
-After the HomeServer restarts, do steps 5 and 6 again. The HomeServer then opens the vault and unlocks the drives that are connected.
+    And what is the **vault**? Think of it as the fireproof lockbox inside your HomeServer — it holds your passwords and the keys that unlock your encrypted storage drives.
 
-## Keep the card
+## After a restart
 
-The first password is made for your HomeServer alone. The company does not keep a copy. If you lose the card, read the label on the HomeServer.
+Whenever your HomeServer restarts (for example after a power outage), you will repeat steps 4 and 5 once: enter your PIN and unlock the vault. As soon as the vault is open, your HomeServer automatically unlocks any connected encrypted drives for you.
 
-Next: [Set up your storage](set-up-storage.md)
+!!! tip "Guard your setup card"
+    Your first password and PIN were generated uniquely for your HomeServer — nobody at the company keeps a copy. If you ever misplace the card, you can still read them from the label on the HomeServer itself.
+
+Next stop: **[Set up your storage](set-up-storage.md)** so your movies, music, photos, and files have a place to live.

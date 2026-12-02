@@ -1,25 +1,37 @@
-# Your HomeTV
+# Welcome to your HomeTV
 
-Your HomeTV is the box for your television.
+Your living room just got its own quiet little computer — built for the big screen, controlled from the couch, and completely yours. Watch the movies, shows, and media you already own with a clean, calm screen that belongs to your household instead of an ad network.
+
+```text
+  couch & remote ──► [ Your HomeTV ] ──► your television
+                            │
+                            └──► plays from your HomeServer & local network
+```
+
+!!! tip "Always here on your box"
+    This manual lives right on your HomeTV, so you can read it anytime — even when the internet is offline.
 
 ## Start here
 
-1. [Set up your HomeTV](start.md)
-2. [Set your PIN](../how/pin.md)
-3. [Turn on updates](../how/updates.md)
+Ready to get your living room set up? Walk through these three stops:
+
+1. [Set up your HomeTV](start.md) — connect power and network, then open your settings
+2. [Set your PIN](../how/pin.md) — set the personal PIN that protects your box settings
+3. [Turn on updates](../how/updates.md) — choose when your HomeTV checks for fresh releases
 
 ## Use your box
 
-
-Pages for the things your HomeTV does are being written.
+*Guides for everything your HomeTV can do on the big screen are being written now.*
 
 ## How it works
 
-- [One door for every button](../how/one-door.md)
-- [Updates](../how/updates.md)
-- [Three parts update together](../how/pinned-set.md)
-- [Your PIN](../how/pin.md)
+Curious how your HomeTV stays simple and reliable? These four short reads explain the design shared by every box in your home:
+
+- [One door for every button](../how/one-door.md) — why the TV settings window and your assistant use the exact same controls
+- [Updates](../how/updates.md) — how your HomeTV updates cleanly without touching your personal settings
+- [Three parts update together](../how/pinned-set.md) — why an update either succeeds as a matched set or steps right back to what worked
+- [Your PIN](../how/pin.md) — how one quick PIN keeps accidental changes out of your living room
 
 ## Look up
 
-- [Words used in this manual](../glossary.md)
+- [Words used in this manual](../glossary.md) — quick, plain-English meanings for the names you will see

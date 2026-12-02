@@ -1,12 +1,17 @@
 # Set up your HomeSI
 
-!!! warning "This page is not complete"
-    The printed setup guide for the HomeSI is not written yet. This page gives only the steps that are the same on every box.
+Let's get your HomeSI powered up, connected to your home network, and ready for you.
 
-## Steps
+!!! warning "Still growing this page"
+    A dedicated printed setup guide for the HomeSI is not written yet. The steps below cover the setup path shared by every box in your home, and we will expand this page as soon as the HomeSI guide is ready.
 
-1. Connect your HomeSI to power and to your home network.
-2. Turn it on.
-3. Open the settings of your HomeSI.
-4. Type your PIN when the screen asks. Your first PIN is on the card that came with your HomeSI. See [Your PIN](../how/pin.md).
-5. Turn on updates. See [Updates](../how/updates.md).
+## Getting started
+
+1. **Plug in power and network.** Connect your HomeSI to a wall outlet and plug an Ethernet cable into your home network.
+2. **Power it on.** Press the power button and give it a minute or two to wake up.
+3. **Open your HomeSI settings.** Once it is up on your network, open the HomeSI screen in your browser or on its display.
+4. **Enter your first PIN.** When the screen asks for your PIN, grab the card that came in the box with your HomeSI. Once you are in, change it to a PIN you will remember easily. See [Your PIN](../how/pin.md) for how PIN-in-once works.
+5. **Turn on updates.** Head to the update controls and switch automatic updates on so your HomeSI stays current on your terms. See [Updates](../how/updates.md) to see what happens during an update.
+
+!!! tip "Keep your setup card somewhere safe"
+    Your first PIN was generated uniquely for your box. After you change it to your own PIN, tuck the card away with your box paperwork just in case.
