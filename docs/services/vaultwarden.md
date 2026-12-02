@@ -1,3 +1,7 @@
+---
+needs: vaultwarden
+---
+
 # Vaultwarden Password Manager Guide
 
 ## Official Resources & Support

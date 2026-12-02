@@ -1,3 +1,7 @@
+---
+needs: transmission
+---
+
 # Transmission with PIA VPN Integration
 
 ## Official Resources & Support

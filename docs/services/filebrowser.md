@@ -1,3 +1,7 @@
+---
+needs: filebrowser
+---
+
 # File Browser Guide
 
 ## Official Resources & Support

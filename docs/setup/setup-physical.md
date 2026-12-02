@@ -1,3 +1,7 @@
+---
+needs: coronatio
+---
+
 # Physical Setup & Connection
 
 ## Hardware Requirements

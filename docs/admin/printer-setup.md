@@ -1,3 +1,7 @@
+---
+needs: unbound
+---
+
 # Printer Setup & Network Integration
 
 ## Overview

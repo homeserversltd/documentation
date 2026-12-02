@@ -1,3 +1,7 @@
+---
+needs: yarr
+---
+
 # Yarr RSS Reader Guide
 
 ## Official Resources & Support

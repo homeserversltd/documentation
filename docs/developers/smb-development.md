@@ -1,3 +1,7 @@
+---
+needs: samba
+---
+
 # SMB Development Workflow
 
 ## Overview

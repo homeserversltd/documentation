@@ -1,3 +1,7 @@
+---
+needs: nginx
+---
+
 # Certificate Management
 
 This section covers all aspects of SSL/TLS certificate management for your HomeServer, including installation, troubleshooting, and renewal procedures.

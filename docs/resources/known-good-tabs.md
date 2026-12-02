@@ -1,3 +1,7 @@
+---
+needs: coronatio
+---
+
 # Known Good Tabs - Quick Access Links
 
 This page provides direct access links to all your HomeServer services with convenient copy buttons for easy sharing and bookmarking.

@@ -1,3 +1,7 @@
+---
+needs: jellyfin
+---
+
 # Jellyfin Media Server Guide
 
 ## Official Resources & Support

@@ -1,3 +1,7 @@
+---
+needs: portals
+---
+
 # Add or remove a portal
 
 A portal is a tile on the Portals tab. Press it and you go to a page or a service in your home. You add and remove portals in Admin Mode, and a HomeServer can hide them too.

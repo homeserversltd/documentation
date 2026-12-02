@@ -1,3 +1,7 @@
+---
+needs: coronatio
+---
+
 # Developer Documentation
 
 Welcome to the HomeServer developer documentation! This section provides comprehensive guides for developing, configuring, and deploying HomeServer components.

@@ -1,3 +1,7 @@
+---
+needs: forgejo
+---
+
 # Gogs Git Server
 
 ## Official Resources & Support

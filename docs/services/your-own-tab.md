@@ -1,3 +1,7 @@
+---
+needs: xenia
+---
+
 # Your own tab, built and updated by your HomeServer
 
 Build your own tab as a Rust cartridge in the HomeServer's look; the HomeServer runs it for you. Or point a tab at a service you already run by giving its unit and port; you run that service and the HomeServer only displays it.

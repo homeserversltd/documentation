@@ -1,3 +1,7 @@
+---
+needs: nginx
+---
+
 # Locking everyone else out
 
 You can take back every box in your house with two changes per box: a new master password and a new PIN. After that, only the person who knows those two can change anything.

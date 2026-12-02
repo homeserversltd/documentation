@@ -385,3 +385,22 @@ Every improvement you make helps someone accomplish their goals and take control
 
 *HOMESERVER LLC - Professional Digital Sovereignty Solutions*
 
+
+## What a page needs
+
+Each box shows only the pages that apply to it. The box decides this when a page is asked for. No box keeps its own copy of the manual.
+
+A page that applies to one kind of box says so in its first three lines:
+
+```text
+---
+needs: jellyfin
+---
+```
+
+- The name is one feature of the box's Caduceus (`carapace/index.json` in the caduceus repo), or one module of the box's update profile (`profiles/<profile>/index.json` in the harmonia repo).
+- Use lower-case letters, digits and hyphens. Write one name only.
+- A page with no `needs` line shows on every box. Use this only for a page that is true on every box.
+- A name that no box has hides the page on every box.
+
+No password, key or token value goes on a page, in any branch.

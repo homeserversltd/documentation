@@ -1,3 +1,7 @@
+---
+needs: navidrome
+---
+
 # Navidrome Music Server Guide
 
 ## Official Resources & Support

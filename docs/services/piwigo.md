@@ -1,3 +1,7 @@
+---
+needs: piwigo
+---
+
 # Piwigo Photo Gallery Guide
 
 ## Official Resources & Support

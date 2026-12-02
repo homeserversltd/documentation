@@ -1,3 +1,7 @@
+---
+needs: luks
+---
+
 # Vault & Security Configuration
 
 ## Encryption Key Setup

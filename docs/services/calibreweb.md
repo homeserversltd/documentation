@@ -1,3 +1,7 @@
+---
+needs: calibreweb
+---
+
 # Calibre Web E-book Manager Guide
 
 ## Official Resources & Support

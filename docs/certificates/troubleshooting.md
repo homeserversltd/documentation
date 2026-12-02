@@ -1,3 +1,7 @@
+---
+needs: nginx
+---
+
 # CA Certificate Installation & Troubleshooting
 
 !!! info "Certificate Renewal"

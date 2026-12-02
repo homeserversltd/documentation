@@ -1,3 +1,7 @@
+---
+needs: coronatio
+---
+
 # HomeServer Platform Configuration (`homeserver.json`)
 
 ## Overview

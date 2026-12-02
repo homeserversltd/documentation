@@ -1,3 +1,7 @@
+---
+needs: nginx
+---
+
 # Certificate Renewal Guide
 
 ## 📅 Certificate Expiration Reminder

@@ -1,3 +1,7 @@
+---
+needs: tailscale
+---
+
 # Tailscale VPN Service Guide
 
 ## Official Resources & Support

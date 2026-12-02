@@ -1,3 +1,7 @@
+---
+needs: jellyfin
+---
+
 # DVD Format Conversion Guide
 
 ## Overview

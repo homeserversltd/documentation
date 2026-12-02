@@ -1,3 +1,7 @@
+---
+needs: coronatio
+---
+
 # Troubleshooting
 
 This section collects recurring issues and their resolutions. For NIC/network problems on specific hardware, see the footnote below.
