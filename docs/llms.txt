@@ -5,6 +5,7 @@
 - [Three parts update together](how/pinned-set.md)
 - [Your PIN](how/pin.md)
 - [How your backups work](how/backups.md)
+- [Controlling your screens with Sway](how/sway-control.md)
 - [Words used in this manual](glossary.md)
 - [Your HomeServer](homeserver/index.md)
 - [Plug it in](homeserver/start/plug-it-in.md)
