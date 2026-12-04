@@ -11,6 +11,7 @@ nav:
 - Home: homesi/index.md
 - Start here:
   - Set up your HomeSI: homesi/start.md
+  - Sign in to your Hermes Dashboard: homesi/sign-in.md
 - Use your box:
   - Add or Remove a Portal: admin/portals.md
 - How it works:

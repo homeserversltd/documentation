@@ -13,11 +13,12 @@ Your HomeSI is your personal AI companion and assistant, running right inside yo
 
 ## Start here
 
-Just unboxed your HomeSI? Start with these three quick steps:
+Just unboxed your HomeSI? Start with these four quick steps:
 
 1. [Set up your HomeSI](start.md) — plug in, power on, and open your settings
-2. [Set your PIN](../how/pin.md) — set the personal PIN that protects changes to your box
-3. [Turn on updates](../how/updates.md) — let your HomeSI keep itself fresh on your schedule
+2. [Sign in to your Hermes Dashboard](sign-in.md) — log in with `owner` and your box's skeleton key
+3. [Set your PIN](../how/pin.md) — set the personal PIN that protects changes to your box
+4. [Turn on updates](../how/updates.md) — let your HomeSI keep itself fresh on your schedule
 
 ## Use your box
 

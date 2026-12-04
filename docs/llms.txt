@@ -44,5 +44,6 @@
 - [DVD Ripping Guide](homeserver/reference/dvd-ripping.md)
 - [Your HomeSI](homesi/index.md)
 - [Set up your HomeSI](homesi/start.md)
+- [Sign in to your Hermes Dashboard](homesi/sign-in.md)
 - [Your HomeTV](hometv/index.md)
 - [Set up your HomeTV](hometv/start.md)

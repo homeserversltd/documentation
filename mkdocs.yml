@@ -56,6 +56,7 @@ nav:
 - HomeSI:
   - Your HomeSI: homesi/index.md
   - Set up your HomeSI: homesi/start.md
+  - Sign in to your Hermes Dashboard: homesi/sign-in.md
 - HomeTV:
   - Your HomeTV: hometv/index.md
   - Set up your HomeTV: hometv/start.md
