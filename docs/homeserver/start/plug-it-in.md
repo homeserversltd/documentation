@@ -6,11 +6,10 @@ Time to give your HomeServer a spot on your shelf and connect it to your home. O
 
 Before you reach for cables, check that you have everything handy:
 
-- Your HomeServer
+- Your HomeServer (with its password sticker on the unit)
 - Power adapter (made specifically for your box)
 - Ethernet cable
 - Printed setup guide
-- Setup card with your first password and PIN
 - Prepared storage drive (if you ordered one with your box)
 
 !!! tip "Pick a happy home for your box"

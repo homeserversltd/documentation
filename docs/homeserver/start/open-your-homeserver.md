@@ -9,9 +9,9 @@ Now that your HomeServer is plugged in and humming, let's open its dashboard for
 
 1. Join your home network on a phone, tablet, or computer.
 2. Open any web browser, type `https://home.arpa` into the address bar, and press **Enter**.
-3. Grab the setup card that came in your HomeServer box — it holds your first password and your first PIN (they are also printed on the label on your box).
+3. Check the sticker on your HomeServer — it holds your box's unique root password.
 4. Enter your PIN when the dashboard asks for it.
-5. Unlock your vault using the key from your setup card.
+5. Unlock your vault using the password from the sticker on your HomeServer.
 
 !!! info "What's happening under the hood"
     Why `home.arpa`? The `.arpa` home address is a special neighborhood name reserved strictly for private home networks. Your HomeServer answers it right inside your house, so every service you run starts from one easy-to-remember front door.
@@ -22,7 +22,7 @@ Now that your HomeServer is plugged in and humming, let's open its dashboard for
 
 Whenever your HomeServer restarts (for example after a power outage), you will repeat steps 4 and 5 once: enter your PIN and unlock the vault. As soon as the vault is open, your HomeServer automatically unlocks any connected encrypted drives for you.
 
-!!! tip "Guard your setup card"
-    Your first password and PIN were generated uniquely for your HomeServer — nobody at the company keeps a copy. If you ever misplace the card, you can still read them from the label on the HomeServer itself.
+!!! tip "Keep the sticker on your box safe"
+    Your box's password was generated uniquely for your HomeServer — nobody at the company keeps a copy. Keep your HomeServer and the sticker on it somewhere only people you trust can reach.
 
 Next stop: **[Set up your storage](set-up-storage.md)** so your movies, music, photos, and files have a place to live.

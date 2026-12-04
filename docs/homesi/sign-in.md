@@ -4,10 +4,10 @@ When you open your **Hermes Dashboard** from a browser on your home network, you
 
 ## Your first sign-in
 
-Every HomeSI leaves the bench with one unique **skeleton key** generated just for that box. You will find it on the setup card or sticker that came in the box with your HomeSI.
+Every HomeSI leaves the bench with one unique **skeleton key** generated just for that box. You will find it printed on the **sticker on your HomeSI**.
 
 - **Username:** `owner`
-- **Password:** your box's **skeleton key** (from your setup card)
+- **Password:** your box's **skeleton key** (from the sticker on your HomeSI)
 
 ```text
   HomeSI web screen (settings) ──► Enter Admin ──► Your PIN
@@ -32,7 +32,7 @@ Once you have signed in, you can switch the Hermes Dashboard to any password you
 Your username stays `owner`. Your HomeSI updates the dashboard configuration, rotates its session key so older browser sessions are signed out, and restarts the dashboard automatically.
 
 !!! tip "What if your HomeSI is ever reinstalled?"
-    A fresh reinstall resets the Hermes Dashboard password back to your box's skeleton key. Keep your original setup card somewhere safe with your box paperwork.
+    A fresh reinstall resets the Hermes Dashboard password back to your box's skeleton key — the password on the sticker on your HomeSI. Keep your box and its sticker somewhere safe.
 
 !!! info "What's happening under the hood"
     When your HomeSI is first set up, it creates one unique skeleton key for that machine and writes your dashboard login (`owner` plus that key) into Hermes's private configuration, along with a separate session-signing key derived for your box so you stay signed in across restarts. Nothing is shared with any cloud account — every check happens right on your HomeSI.

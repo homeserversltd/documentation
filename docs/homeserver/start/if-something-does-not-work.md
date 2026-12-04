@@ -29,4 +29,4 @@ Hit a snag? Take a breath — almost every hiccup during home network setup come
 
 ## You forgot the first password
 
-Your first password and PIN are printed on both the setup card that came in the box and the label right on your HomeServer. Because your box is privately yours, the company never keeps a copy of your password.
+Your first password is printed on the sticker right on your HomeServer. Because your box is privately yours, the company never keeps a copy of your password.

@@ -21,7 +21,7 @@ Only a small handful of major changes will ask for your PIN a second time — an
 
 ## Where to find your first PIN
 
-Your very first PIN is printed on the setup card that came in the box with your appliance. Once you finish setup, change it to a PIN you like and remember easily.
+Your very first PIN is printed on the sticker on your appliance (or in your box's quick-start guide). Once you finish setup, change it to a PIN you like and remember easily.
 
 !!! tip "Keep your PIN private"
     - No page in this manual will ever print a PIN, password, or key.
