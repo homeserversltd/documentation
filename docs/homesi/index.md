@@ -9,7 +9,7 @@ Your HomeSI is your personal AI companion and assistant, running right inside yo
 ```
 
 !!! tip "This manual lives right on your HomeSI"
-    You can open this guide anytime from `/manual/` on your HomeSI — no internet connection required.
+    You can open this guide anytime at `http://localhost:8005` directly on your HomeSI, or at `/manual/` from your HomeSI web screen — no internet connection required. If you also have a HomeServer on your network, you can always visit `https://docs.home.arpa` for your HomeServer's manual as well.
 
 ## Start here
 

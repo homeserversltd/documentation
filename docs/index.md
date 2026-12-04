@@ -2,6 +2,10 @@
 
 This manual is on your box. It works without the internet.
 
+- **HomeServer:** `https://docs.home.arpa`
+- **HomeSI:** `http://localhost:8005` on the box (or `/manual/` on your HomeSI web screen)
+- **HomeTV:** `http://localhost:8005` on the box
+
 The title at the top of this page names your box.
 
 ## Where to go

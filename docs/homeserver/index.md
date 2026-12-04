@@ -11,7 +11,7 @@ Your HomeServer is the heart of your home network — a quiet little machine tha
 ```
 
 !!! tip "This manual lives right on your box"
-    Everything you are reading right now is served directly from your HomeServer, so it works even if your internet is out.
+    Everything you are reading right now is served directly from your HomeServer at `https://docs.home.arpa`, so it works even if your internet is out. On a HomeSI or HomeTV, open `http://localhost:8005` right on the box (or `/manual/` on your HomeSI web screen).
 
 ## Start here
 

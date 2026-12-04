@@ -9,7 +9,7 @@ Your living room just got its own quiet little computer — built for the big sc
 ```
 
 !!! tip "Always here on your box"
-    This manual lives right on your HomeTV, so you can read it anytime — even when the internet is offline.
+    This manual lives right on your HomeTV at `http://localhost:8005`, so you can read it anytime — even when the internet is offline. If you also have a HomeServer on your network, you can always visit `https://docs.home.arpa` for your HomeServer's manual as well.
 
 ## Start here
 
