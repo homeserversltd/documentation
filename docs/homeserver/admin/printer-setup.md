@@ -75,7 +75,7 @@ Add a new reservation entry to the `reservations` array:
             {
                 "subnet": "192.168.123.0/24",
                 "pools": [
-                    { "pool": "192.168.123.50 - 192.168.123.250" }
+                    { "pool": "192.168.123.50 - 192.168.123.254" }
                 ],
                 "reservations": [
                     {
