@@ -35,6 +35,8 @@ That means your assistant (or your own scripts) can focus a window, switch works
     ```
 
 !!! note "For the assistant"
+    These steps are for an assistant inside the owner's own session; on a HomeSI, the assistant runs under its own account and has its own page in the HomeSI manual.
+
     1. Discover the live session sockets under `/run/user/$(id -u)/` before calling `swaymsg`, `wtype`, or `grim`:
        - `SWAYSOCK="$(command ls /run/user/$(id -u)/sway-ipc.*.sock 2>/dev/null | head -1)"`
        - `WAYLAND_DISPLAY="$(command ls /run/user/$(id -u)/wayland-* 2>/dev/null | grep -v '\.lock$' | head -1 | xargs -r basename)"`

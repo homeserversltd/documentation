@@ -45,5 +45,6 @@
 - [Your HomeSI](homesi/index.md)
 - [Set up your HomeSI](homesi/start.md)
 - [Sign in to your Hermes Dashboard](homesi/sign-in.md)
+- [Ask Hermes for a hand](homesi/ask-hermes.md)
 - [Your HomeTV](hometv/index.md)
 - [Set up your HomeTV](hometv/start.md)
