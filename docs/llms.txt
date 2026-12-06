@@ -4,6 +4,7 @@
 - [Updates](how/updates.md)
 - [Three parts update together](how/pinned-set.md)
 - [Your PIN](how/pin.md)
+- [Your own keys](how/keys.md)
 - [How your backups work](how/backups.md)
 - [Controlling your screens with Sway](how/sway-control.md)
 - [Words used in this manual](glossary.md)

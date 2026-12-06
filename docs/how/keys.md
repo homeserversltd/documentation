@@ -1,0 +1,106 @@
+# Your own keys
+
+Say you have a little script that fetches the morning forecast. It needs an API key, but the script itself doesn't need to carry the secret. Give the key a name like `garden_weather` and keep it in your box's encrypted vault instead of pasting it into a script or a plain-text `.env` file. Think of the vault as a locked drawer: your script keeps the label, not what's inside.
+
+This works the same way on HomeServer, HomeSI, and HomeTV. Your keys live alongside the box's internal keys in the vault, but the two sets stay separate. You can see and use only the keys you added.
+
+!!! info "What's happening under the hood"
+    When you store a key, your box encrypts it into `/vault/.keys/<name>.key`. Its register keeps the name and optional description, never the secret itself.
+
+    When a script reads a key on the box, the box opens a tiny RAM-only exchange for that one read. It hands the value to the script on standard output and wipes the exchange on exit. The read never writes the secret to disk. No HTTP endpoint returns a secret value.
+
+## Add, list, or remove a key
+
+=== "On screen"
+    Open the keys panel if your box shows it. On HomeServer, look for **Your Keys** under **Admin → Key Management**. On HomeSI and HomeTV, look in **Settings**. If the panel hasn't reached your box yet, use the terminal once the user-managed keys update is installed.
+
+    - **Add or replace:** Give your key a name, enter the value, and add a note if it helps you remember what the key is for. Save under the same name to replace the value. Enter your PIN on the box if prompted.
+    - **List:** Open the panel to see your key names and notes. You won't see the values or the box's internal keys.
+    - **Remove:** Choose the named key, then confirm **Delete**. Enter your PIN if prompted. This removes the copy on this box; it doesn't revoke the key with the service that issued it.
+
+=== "In a terminal"
+    Run these Bash commands in a terminal on the box itself. Use its loopback address, not a network address. Set the local address once for this terminal: use port `3014` on HomeServer or `8787` on HomeSI and HomeTV.
+
+    ```bash
+    box_api=http://127.0.0.1:3014  # HomeServer
+    # On HomeSI or HomeTV, use box_api=http://127.0.0.1:8787 instead.
+    ```
+
+    Adding, replacing, and deleting need your PIN. `<your-pin>` and `<your-secret-value>` are placeholders for what you type at the hidden prompts. Don't put real values in the command or in a file. The JSON goes to `curl` on standard input.
+
+    **Add or replace `garden_weather`:**
+
+    ```bash
+    python3 - <<'PY' | curl -q --noproxy '*' --fail-with-body -sS -X POST \
+      -H 'Content-Type: application/json' --data-binary @- \
+      "$box_api/api/v1/storage/keyman-vault/set-a-named-value-into-the-keyman-vault-with-an-optional-about-note"
+    from getpass import getpass
+    import json
+
+    print(json.dumps({
+        "name": "garden_weather",
+        "about": "Morning forecast",
+        "value": getpass("Key value: "),
+        "flags": {"exousia": {"pin": getpass("Box PIN: ")}},
+    }))
+    PY
+    ```
+
+    **List your keys:** No PIN is needed. The list gives you each key's name and note, if it has one, never its value.
+
+    ```bash
+    curl -q --noproxy '*' --fail-with-body -sS -X POST \
+      "$box_api/api/v1/storage/keyman-vault/list-the-user-managed-keys-in-the-secrets-register"
+    ```
+
+    **Remove `garden_weather`:**
+
+    ```bash
+    python3 - <<'PY' | curl -q --noproxy '*' --fail-with-body -sS -X POST \
+      -H 'Content-Type: application/json' --data-binary @- \
+      "$box_api/api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register"
+    from getpass import getpass
+    import json
+
+    print(json.dumps({
+        "name": "garden_weather",
+        "flags": {"exousia": {"pin": getpass("Box PIN: ")}},
+    }))
+    PY
+    ```
+
+## Use a key in your own script
+
+Run your script on the box where you stored the key, from an account that can use `sudo`. The `--raw` option gives your script just the value, with no JSON wrapper or added newline. Both examples hand it to `./fetch-forecast` on standard input. Replace that program with one you control that reads its key from standard input without printing or saving it.
+
+=== "Bash"
+    ```bash
+    #!/usr/bin/env bash
+    set +x  # Keep shell tracing from printing the value.
+    set -o pipefail
+    weather_key=$(sudo /usr/local/sbin/agathodaimon/cli.py keyman secret get garden_weather --raw) || exit 1
+    printf '%s' "$weather_key" | ./fetch-forecast
+    ```
+
+=== "Python"
+    ```python
+    import subprocess
+
+    weather_key = subprocess.run(
+        ["sudo", "/usr/local/sbin/agathodaimon/cli.py", "keyman", "secret", "get",
+         "garden_weather", "--raw"],
+        check=True,
+        stdout=subprocess.PIPE,
+    ).stdout
+    subprocess.run(["./fetch-forecast"], input=weather_key, check=True)
+    ```
+
+!!! tip "Change the value, not the script"
+    When your weather service gives you a new key, replace the value on screen under the same `garden_weather` name. The next time either script runs, it picks up the new value. No script edits needed.
+
+!!! note "For the assistant"
+    - Store or replace: `POST /api/v1/storage/keyman-vault/set-a-named-value-into-the-keyman-vault-with-an-optional-about-note` with `name`, optional `about`, and `value`.
+    - List: `POST /api/v1/storage/keyman-vault/list-the-user-managed-keys-in-the-secrets-register`. No PIN; entries contain only `name` and `about`.
+    - Delete: `POST /api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register` with `name`.
+    - Store and delete require the owner's explicit go-ahead. On loopback, use `flags.exousia.pin`; have the owner use the box's own prompt, never share a PIN or key in chat.
+    - Local script read only: `sudo /usr/local/sbin/agathodaimon/cli.py keyman secret get <name> --raw`. Keep stdout in the owner's local script, out of chat and logs. HTTP never returns secret values, and system keys stay hidden.
