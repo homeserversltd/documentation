@@ -1,186 +1,49 @@
-# HOMESERVER Documentation Repository
+![Owner Manual — Offline-first guides for every Sovereign 3 appliance](assets/hero.png)
 
-## Overview
+# HOMESERVER Owner Manual
 
-This repository contains the official documentation for the HOMESERVER platform—a professional-grade digital sovereignty solution that provides complete independence from Big Tech surveillance. This documentation is designed as a living, user-centric resource that is automatically distributed to all HOMESERVER devices worldwide.
+**The manual lives on the machine.** This repository is the MkDocs source for the owner manual served locally on every **Sovereign 3** appliance — HomeServer, HomeSI, and HomeTV — so you always have searchable, up-to-date answers on your own house network, even when the internet is down.
 
-**Repository:** [https://github.com/homeserversltd/documentation](https://github.com/homeserversltd/documentation)
+## Why a local manual
 
----
+Cloud support portals go stale, move behind logins, or vanish right when your router is offline and you actually need help.
 
-## What This Repository Contains
+Every Sovereign 3 appliance serves its own profile-filtered manual right from the box: **HomeServer** serves `mkdocs.homeserver.yml`, **HomeSI** serves `mkdocs.homesi.yml`, and **HomeTV** serves `mkdocs.hometv.yml`. You see only the pages that apply to the machine you own, updated alongside the appliance itself.
 
-### 📚 Complete Documentation Suite
-- **Setup Guides**: Physical setup, network configuration, security, and verification
-- **Service Documentation**: Comprehensive guides for all integrated services (Jellyfin, Vaultwarden, Gogs, etc.)
-- **Developer Resources**: Platform configuration, development workflows, API reference
-- **Certificate Management**: SSL/TLS installation, renewal, and troubleshooting
-- **Troubleshooting**: Common issues, service-specific problems, performance optimization
+## What the manual covers
 
-### 🎯 Target Audience
-- **HOMESERVER Customers**: Complete setup and usage guides
-- **System Administrators**: Advanced configuration and maintenance
-- **Developers**: Platform integration and customization
-- **Technical Users**: Deep-dive into system architecture and capabilities
+![What the owner manual covers: Start here, Use your box, How it works, Look up](assets/how-it-works.png)
 
----
+1. **Start here** — Plugging in, first-run walkthroughs, and setting up storage.
+2. **Use your box** — Portal setup and service guides (Jellyfin, Navidrome, Piwigo, Vaultwarden, File Browser, Calibre-Web, Tailscale, Transmission, Yarr, Gogs, and HomeSI portals).
+3. **How it works** — Plain-English guides to updates, your PIN, your own keys, backups, and Sway screen control.
+4. **Look up** — Glossary of terms and troubleshooting steps when something does not work.
 
-## Documentation Philosophy
+## Build locally
 
-### 1. Professional-Grade, Not Consumer Appliance
-- **Complexity as Feature**: Embrace technical requirements as quality signals
-- **System Administrator Level**: Assume technical competence in target audience
-- **Digital Sovereignty**: Position as "datacenter in a box" for privacy-conscious professionals
-- **Enterprise Integration**: Focus on complete digital stack ownership
-
-### 2. Always Up-to-Date, Locally Available
-- **Automatic Distribution**: Documentation bundled with every HOMESERVER software release
-- **Offline Access**: Users always have latest docs locally—no internet required after sync
-- **Global Reach**: Designed for worldwide audience with clear, precise technical language
-
-### 3. Extensible & Collaborative
-- **Easy Contribution**: Add or improve docs by editing Markdown files and updating navigation
-- **Infinite Extensibility**: Add unlimited documentation with flexible organization
-- **Git-Based Workflow**: Standard Git contribution model with pull requests and reviews
-
----
-
-## Repository Structure
-
-```
-docs/
-├── index.md                    # Landing page and overview
-├── setup/                      # Complete setup process
-│   ├── setup-physical.md      # Hardware and network setup
-│   ├── setup-network.md       # Network access configuration
-│   ├── setup-admin.md         # Administrative access
-│   ├── setup-security.md      # Vault and security configuration
-│   ├── setup-verification.md  # System verification
-│   └── setup-management.md    # Ongoing management
-├── services/                   # Service-specific documentation
-│   ├── jellyfin.md           # Media server guide
-│   ├── vaultwarden.md        # Password manager guide
-│   ├── gogs.md               # Git server guide
-│   ├── filebrowser.md        # File management guide
-│   ├── calibreweb.md         # E-book manager guide
-│   ├── navidrome.md          # Music server guide
-│   ├── piwigo.md             # Photo gallery guide
-│   ├── tailscale.md          # VPN service guide
-│   ├── transmission.md       # BitTorrent client guide
-│   └── yarr.md               # RSS reader guide
-├── developers/                 # Developer resources
-│   ├── index.md              # Developer overview
-│   ├── homeserver.json.md    # Platform configuration
-│   └── smb-development.md    # Development workflow
-├── certificates/               # Certificate management
-│   ├── index.md              # Certificate overview
-│   ├── renewal.md            # Certificate renewal guide
-│   └── troubleshooting.md    # Installation and troubleshooting
-├── admin/                     # System administration
-│   ├── basic-ssh-commands.md # SSH command reference
-│   ├── firewall-config.md    # Firewall configuration
-│   ├── network-troubleshooting.md # Network troubleshooting
-│   ├── vpn-setup.md          # VPN configuration
-│   ├── drive-management.md   # Drive management
-│   ├── nas-config.md         # NAS configuration
-│   ├── backup-strategies.md  # Backup strategies
-│   ├── encryption-setup.md   # Encryption configuration
-│   ├── updates-upgrades.md   # System updates
-│   ├── log-analysis.md       # Log analysis
-│   ├── performance-monitoring.md # Performance monitoring
-│   └── disaster-recovery.md  # Disaster recovery
-├── troubleshooting/            # Troubleshooting guides
-│   ├── common-issues.md      # Common problems
-│   ├── service-issues.md     # Service-specific problems
-│   ├── network-issues.md     # Network problems
-│   └── performance-issues.md # Performance problems
-└── reference/                 # Reference materials
-    ├── commands.md           # Command reference
-    ├── config-files.md       # Configuration files
-    ├── ports.md              # Port mappings
-    └── file-locations.md     # File locations
-```
-
----
-
-## How to Contribute
-
-### 1. Adding New Documentation
-1. **Create Your Markdown File**
-   - Place your new `.md` file in the appropriate `docs/` subdirectory
-   - Follow existing naming conventions and structure
-
-2. **Update Navigation**
-   - Edit `mkdocs.yml` and add your file to the `nav:` section
-   - Organize logically within existing categories or create new ones
-
-3. **Submit Pull Request**
-   - Fork the repository
-   - Make your changes
-   - Submit a pull request with clear description of changes
-
-### 2. Documentation Standards
-- **Technical Precision**: Use precise technical terminology
-- **User-Centric**: Focus on what users can accomplish
-- **Actionable Content**: Provide step-by-step instructions
-- **Consistent Structure**: Follow established patterns and organization
-
-### 3. Quality Guidelines
-- **Accuracy**: Verify all technical information
-- **Clarity**: Write for technical users who understand system administration
-- **Completeness**: Include troubleshooting and edge cases
-- **Maintainability**: Structure content for easy updates
-
----
-
-## Building and Testing
-
-### Local Development
 ```bash
-# Install MkDocs and Material theme
-pip install mkdocs mkdocs-material
-
-# Serve locally for testing
+# Preview the full combined manual
 mkdocs serve
 
-# Build static site
-mkdocs build
+# Or build a single appliance profile
+mkdocs build -f mkdocs.homeserver.yml
+mkdocs build -f mkdocs.homesi.yml
+mkdocs build -f mkdocs.hometv.yml
 ```
 
-### Integration with HOMESERVER
-- This repository is deployed as a git submodule in the main HOMESERVER repository
-- Documentation is automatically built and served by the MkDocs service
-- Changes are distributed to all devices through the HOMESERVER update system
+## Part of the Sovereign 3
 
----
+This manual documents the **Sovereign 3** appliance suite from **HOMESERVER LLC**:
 
-## License
+- **[Coronatio](https://github.com/HOMESERVERSLTD/coronatio)** — The Rust front-door portal for your house
+- **[Harmonia](https://github.com/HOMESERVERSLTD/harmonia)** — Self-healing updates for appliances you own
+- **[Caduceus](https://github.com/HOMESERVERSLTD/caduceus)** — One verified control plane across web, CLI, and desktop
+- **[Keyman](https://github.com/HOMESERVERSLTD/keyman)** — Local-only credential vault with zero cloud accounts
+- **[Noesis](https://github.com/HOMESERVERSLTD/noesis)** — Private AI workbench running on your own hardware
+- **[Rebis](https://github.com/HOMESERVERSLTD/rebis)** — Fail-closed network posture for appliances on the road
+- **[sbin](https://github.com/HOMESERVERSLTD/sbin)** — System administration toolkit behind your appliance
+- **[Vault](https://github.com/HOMESERVERSLTD/vault)** — Encrypted NAS storage and VPN-isolated services
+- **[Linker](https://github.com/HOMESERVERSLTD/linker)** — Terminal hardlink manager for your NAS library
+- **[xenia-kit](https://github.com/HOMESERVERSLTD/xenia-kit)** — Build custom tabs for your HomeServer in Rust
 
-This documentation is licensed under **GPL v3.0 (GNU General Public License version 3.0)**.
-
-**Key Points:**
-- Free and open source software
-- Freedom to use, study, share, and modify
-- Copyleft license ensuring derivatives remain free
-- Aligns with HOMESERVER's digital sovereignty mission
-
----
-
-## References
-
-- **Main Repository**: [HOMESERVER Platform](https://github.com/homeserversltd/homeserver)
-- **MkDocs Documentation**: [https://www.mkdocs.org/](https://www.mkdocs.org/)
-- **Material Theme**: [https://squidfunk.github.io/mkdocs-material/](https://squidfunk.github.io/mkdocs-material/)
-- **HOMESERVER Website**: [https://arpaservers.com](https://arpaservers.com)
-
----
-
-**This documentation empowers HOMESERVER customers worldwide with comprehensive, always-available guides for their digital sovereignty platform.**
-
-## For AI butlers
-
-This is the central documentation hub, primarily for AI butlers operating the Sovereign Three, with human readers using the illustrated guides as well. A butler reads each page through its own Caduceus at `/api/v1/docs/<page>`; the index is `/api/v1/docs/llms.txt` and `docs/llms.txt`, and the worn seal is `/api/v1/docs/seal`.
-
-## Branches
-
-`main` is the authoring branch. `master` is the frozen field-fleet copy and never moves. Forgejo is canonical; GitHub mirrors both branches, and GitHub's default branch stays `master` because the old updater clones the default branch and compares `VERSION`.
+Learn more at **[arpaservers.com](https://arpaservers.com)**.
