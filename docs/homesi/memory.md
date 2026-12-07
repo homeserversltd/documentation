@@ -12,8 +12,6 @@ On a HomeSI with Memory Edition enabled, two quiet local pieces keep that notebo
 !!! info "What's happening under the hood"
     Nap never deletes a memory or rewrites your words. Setting Mem0's built-in expiration date hides older duplicates and outdated facts from normal recall (`show_expired=False` by default), while keeping every record intact and reversible if you ever want to look back.
 
-If you prefer Mem0's hosted cloud consolidation (Dream), you can opt in through your Hermes dashboard at any time; local-only memory stays the default.
-
 ## What to expect with a large backlog of logs or transcripts
 
 Mem0 is built to digest normal conversations a turn at a time. If you suddenly feed it tens of thousands of historical chat transcripts or automated logs in one blast, three things happen in practice:
@@ -29,34 +27,55 @@ Mem0 is built to digest normal conversations a turn at a time. If you suddenly f
     - **Tag imported batches:** Attach a metadata tag such as `{"source": "transcript_backfill"}` when calling Mem0's `add()` so you can filter or hide an import later without touching live memories.
     - **Pace the import and cap Nap:** Feed batches steadily and set `max_batch` on Nap so every wake finishes quickly.
 
-## Filtering noise and capping Nap passes
+## How Nap filtering works and where it lives
 
-When you want Nap to sweep repetitive patterns out of recall automatically — or keep every wake fast during a big import — you can pass an optional `filter` object to `POST /api/v1/local-ai/nap`:
+There is no separate filter file to hunt for on disk. Your filter rules live right inside the `nap` routine's payload on Caduceus (or in a one-off `POST /api/v1/local-ai/nap` call). Whenever Qdrant records new memories, Caduceus wakes Nap and hands it that exact JSON `filter` object:
 
 ```json
 {
   "dry_run": true,
   "filter": {
-    "drop_patterns": ["health check", "status tick"],
+    "keep_patterns": ["important preference", "project notes"],
     "drop_sources": ["transcript_backfill"],
-    "keep_patterns": ["important preference"],
+    "drop_patterns": ["health check", "status tick"],
     "max_batch": 256
   }
 }
 ```
 
-- **`keep_patterns`** wins first: any memory containing one of these phrases (case-insensitive) is kept even if it matches a drop rule.
+- **`keep_patterns`** wins first: any memory containing one of these phrases (case-insensitive) is kept even if it also matches a drop rule.
 - **`drop_sources`** matches `metadata.source` or `metadata.channel` exactly.
 - **`drop_patterns`** matches case-insensitive substrings in the memory text.
 - **`max_batch`** caps how many unjudged memories one Nap wake inspects, keeping each pass well inside the 180-second window.
 
 Matched memories are softly expired (`nap_state: "filtered"`) *before* Nap runs similarity search or local-model judgment, so noisy entries burn zero model time. Omitting `filter` (or setting it to `null`) runs Nap's default uncapped pass with no filtering.
 
-!!! warning "Preview with `dry_run: true` first"
-    Run a dry-run pass before turning a new filter loose on your live store. A dry run writes nothing and lists every proposed `filtered`, `folded`, and `stale` mark in its reply.
+### Maintaining your filter and our recommendations for Nap
+
+- **Always preview with `dry_run: true` first.** A dry run writes nothing and returns every proposed `filtered`, `folded`, and `stale` mark so you can confirm your rules match only what you want hidden.
+- **Pair `drop_patterns` with `keep_patterns`.** Protect the topics you care about most in `keep_patterns` so a broad drop phrase never hides a real memory.
+- **Set `max_batch` (such as `256`) whenever you import logs.** That keeps every automatic wake short and predictable while Nap works through a backlog in calm bites.
+- **Keep your filter active on the `nap` routine.** Once a dry run looks right, ask Hermes to save the filter onto the registered `nap` routine so every future wake keeps your notebook tidy automatically.
+
+## Turning Nap off (and back on)
+
+You can pause Nap at any time — for example, while staging a big import or if you switch to Mem0's hosted Dream service — without turning off Mem0 itself. Hermes keeps remembering and recalling; only the local consolidation pass pauses. Ask Hermes to disable the `nap` routine, or re-enable it whenever you want local consolidation running again.
+
+## Free local Nap vs. paid Mem0 Dream
+
+HomeSI Memory Edition gives you two clear choices, and local-only is always the default:
+
+- **Nap (free, built in, 100% local):** Included with your HomeSI at no extra cost. Nap is a simple, lightweight local consolidation pass — it uses your box's own local model, metadata flags, and Mem0's native expiration dates to hide duplicates, contradictions, and filtered noise without sending anything off your network.
+- **Mem0 Dream (paid, hosted by Mem0):** If you want heavier frontier-model consolidation, synthesis, and hosted retrieval filtering, Mem0 offers **Dream** as a paid cloud service through the Mem0 providers (`app.mem0.ai`). Because Dream is hosted by Mem0, you pay Mem0 directly for a Platform API key and configure Hermes to use Platform mode (`hermes memory setup`).
+
+!!! tip "Switching to paid Mem0 Dream"
+    If you opt in to Mem0's paid Platform and Dream service, **turn Nap off** on your HomeSI so local consolidation and hosted Dream do not overlap. Your HomeSI never sends memories to Mem0's cloud unless you explicitly set up a Mem0 Platform API key.
 
 !!! note "For the assistant"
-    - Inspect Nap on a HomeSI through `POST /api/v1/local-ai/nap` (no admin PIN required; `exousia: false`).
-    - Pass `{"dry_run": true, "filter": {...}}` to preview `filtered`, `judged`, `folded`, `stale`, and `gist` counts without mutating Qdrant.
-    - Omitted or `null` `filter` selects primitive Nap behavior (`filtered: 0`, no batch cap). Unknown keys inside `filter` are skipped safely.
-    - Never delete or edit raw session transcripts; Nap soft-expires memories via Mem0's native `expiration_date` only.
+    - **Preview a filter (no writes):** `POST /api/v1/local-ai/nap` with `{"dry_run": true, "filter": {...}}` (`exousia: false`, no PIN required). Read `filtered`, `judged`, `folded`, `stale`, `gist`, and `marks[]`.
+    - **Persist a filter on the automatic `nap` routine:** `POST /api/v1/appliance/caduceus-pid2-routines/enable-one-routine-registration-from-its-envelope` with the `caduceus.pid2.routine.v1` envelope for `routine_id: "nap"` carrying `"payload": {"filter": {...}}` and `"keep": ["ok", "judged", "folded", "stale", "filtered", "gist", "firstMissingSignal"]`.
+    - **Turn Nap off:** `POST /api/v1/appliance/caduceus-pid2-routines/disable-one-routine-by-its-routine-id` with `{"id": "nap"}`.
+    - **Turn Nap back on:** re-send the `enable-one-routine-registration-from-its-envelope` call above.
+    - **Primitive behavior:** omitting `filter` or setting it to `null` runs uncapped default Nap (`filtered: 0`). Unknown keys inside `filter` are skipped safely.
+    - **Paid Dream opt-in:** help the owner configure Mem0 Platform mode only when they explicitly ask to connect their own `app.mem0.ai` account, never embed API keys in docs or logs, and disable the local `nap` routine when switching to hosted Dream.
+    - **Sacred transcripts:** never delete or edit raw session transcripts; Nap soft-expires memories via Mem0's native `expiration_date` only.
