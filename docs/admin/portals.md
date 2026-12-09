@@ -12,7 +12,7 @@ A portal is a tile on the Portals tab. Press it and you go to a page or a servic
 
 **Description** is one short line under the name. A HomeServer asks for one.
 
-**Address on your home network** is where the tile takes you at home, like `https://jellyfin.home.arpa`. A HomeServer needs it to start with `http://` or `https://`. A HomeSI also takes a page on the box itself, like `/manual/`.
+**Address** is where the tile takes you, on your home network or anywhere on the web, like `https://jellyfin.home.arpa`. A HomeServer needs it to start with `http://` or `https://`. A HomeSI also takes a page on the box itself, like `/manual/`.
 
 **Kind** says what sits behind the tile:
 
@@ -20,7 +20,7 @@ A portal is a tile on the Portals tab. Press it and you go to a page or a servic
 - **App on this box** is a standard systemd service that runs on the box all the time, and the box keeps an eye on it. Because systemd manages its lifecycle, it can be started, stopped, and restarted cleanly on its own without rebooting the box. On a HomeServer, Admin Mode shows buttons on its tile to start, stop and restart it, to turn it on or off at boot, and to check its status.
 - **Script-started** is a systemd one-shot started by a setup script whose changes aren't cleanly reversible on the fly. When you change or stop it, you have to restart the whole box to reset its state cleanly, and a HomeServer's tile says so.
 
-Under **More options**, an app or script-started portal takes two more answers. **Programs that run it** are the background programs behind the app, like `jellyfin`; separate several with commas. **Port** is the number the app listens on, like `8096`, from 1 to 65535. A HomeServer needs at least one program and a port for these two kinds. A HomeSI also has **Address from outside your home**, which it uses only when the home address is empty.
+**More options** appears for **App on this box** and **Script-started** portals, but not for **Just a link**. **Programs that run it** are the background programs behind the app, like `jellyfin`; separate several with commas. **Port** is the number the app listens on, like `8096`, from 1 to 65535. A HomeServer needs at least one program and a port for these two kinds.
 
 If the name is already taken, the form asks you to pick another. If Admin Mode has ended, it asks for your PIN again. If your box can't save the portal right then, the form says so and keeps what you typed, so you can try again in a moment.
 
