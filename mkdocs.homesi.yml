@@ -15,6 +15,7 @@ nav:
 - Use your box:
   - Add or Remove a Portal: admin/portals.md
   - Ask Hermes for a hand: homesi/ask-hermes.md
+  - Connect Hermes to Matrix: homesi/matrix.md
   - How Hermes remembers: homesi/memory.md
 - How it works:
   - One door for every button: how/one-door.md

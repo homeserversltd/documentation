@@ -28,6 +28,7 @@ nav:
       - File Browser: homeserver/services/filebrowser.md
       - Calibre Web: homeserver/services/calibreweb.md
       - Tailscale: homeserver/services/tailscale.md
+      - Agora (Matrix): homeserver/services/matrix.md
       - Transmission: homeserver/services/transmission.md
       - Yarr: homeserver/services/yarr.md
       - Gogs: homeserver/services/gogs.md
@@ -59,6 +60,7 @@ nav:
   - Set up your HomeSI: homesi/start.md
   - Sign in to your Hermes Dashboard: homesi/sign-in.md
   - Ask Hermes for a hand: homesi/ask-hermes.md
+  - Connect Hermes to Matrix: homesi/matrix.md
   - How Hermes remembers: homesi/memory.md
 - HomeTV:
   - Your HomeTV: hometv/index.md

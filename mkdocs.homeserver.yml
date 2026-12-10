@@ -23,6 +23,7 @@ nav:
     - File Browser: homeserver/services/filebrowser.md
     - Calibre Web: homeserver/services/calibreweb.md
     - Tailscale: homeserver/services/tailscale.md
+    - Agora (Matrix): homeserver/services/matrix.md
     - Transmission: homeserver/services/transmission.md
     - Yarr: homeserver/services/yarr.md
     - Gogs: homeserver/services/gogs.md
