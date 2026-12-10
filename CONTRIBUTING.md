@@ -2,7 +2,7 @@
 
 Welcome to the HOMESERVER documentation project! We're thrilled you're interested in helping make our documentation better. Whether you're fixing a typo, clarifying instructions, or adding entirely new guides, your contributions help users worldwide understand and get the most from their HOMESERVER platform.
 
-This central documentation hub serves primarily AI butlers operating the Sovereign Three, while human readers also use the illustrated guides. A butler reads pages through its own Caduceus at `/api/v1/docs/<page>`; the index is `/api/v1/docs/llms.txt` and `docs/llms.txt`, and the worn seal is `/api/v1/docs/seal`. `main` is the authoring branch; `master` is the frozen field-fleet copy and never moves. Forgejo is canonical, GitHub mirrors both branches, and GitHub's default remains `master` because the old updater clones the default branch and compares `VERSION`. The pool's `docs_nouns` check is the review every change must meet: navigation, routes, and verbs must pair.
+`main` is the default branch. People read the owner manual through MkDocs, and local assistants use [`docs/llms.txt`](docs/llms.txt) to find the Markdown guides. When you add, move, rename, or remove a page, keep the navigation in [`mkdocs.yml`](mkdocs.yml) and the titles, paths, and order in `docs/llms.txt` in sync.
 
 ## Why Documentation Matters
 
@@ -17,7 +17,7 @@ Great documentation is the bridge between powerful technology and empowered user
 **Very easy!** If you can edit a text file, you can contribute to this documentation.
 
 - **No complex setup**: Just edit Markdown files
-- **No CLA required**: Your contributions are covered under GPL-3.0
+- **Contributor agreement required**: You must sign a Contributor License Agreement (CLA). Contributions are licensed under the **Business Source License 1.1**, which converts to **AGPL v3.0** three years after each version's release. See [license](license).
 - **Quick turnaround**: Documentation improvements are typically reviewed within days
 - **All skill levels welcome**: From fixing typos to writing comprehensive guides
 
@@ -46,49 +46,26 @@ Great documentation is the bridge between powerful technology and empowered user
 
 ## Getting Started
 
-### The Simple Way (Edit on GitHub)
+### Edit and Preview Locally
 
-1. **Find the page** you want to edit on GitHub
-2. **Click the pencil icon** (Edit this file)
-3. **Make your changes** in the browser editor
-4. **Scroll down** and describe what you changed
-5. **Click "Propose changes"** to create a pull request
-
-That's it! No git commands, no local setup needed.
-
-### The Developer Way (Local Editing)
-
-If you're making larger changes or want to preview locally:
-
-1. **Fork this repository** on GitHub
-
-2. **Clone your fork**:
+1. **Clone the repository**:
    ```bash
-   git clone git@github.com:YOUR_USERNAME/documentation.git
+   git clone --branch main https://github.com/HOMESERVERSLTD/documentation.git
    cd documentation
    ```
 
-3. **Install MkDocs** (for local preview):
+2. **Install MkDocs** (for local preview):
    ```bash
    pip install mkdocs mkdocs-material
    ```
 
-4. **Start the preview server**:
+3. **Start the preview server**:
    ```bash
    mkdocs serve
    ```
    Visit http://localhost:8000 to see your changes live
 
-5. **Make your edits** in the `docs/` directory
-
-6. **Commit and push**:
-   ```bash
-   git add .
-   git commit -m "Brief description of changes"
-   git push origin main
-   ```
-
-7. **Create a pull request** on GitHub
+4. **Make your edits** in the `docs/` directory and check them in the local preview.
 
 ## Documentation Structure
 
@@ -242,16 +219,13 @@ Improve Jellyfin documentation
 - Clarify library setup steps
 ```
 
-## Pull Request Process
+## Submitting Changes
 
-### Submitting Your PR
+1. **Contact [HOMESERVER LLC](mailto:owner@arpaservers.com)** to arrange the required contributor agreement and ask where to send your changes.
+2. **Give your submission a clear title** and describe what you changed, why, and what you checked.
+3. **Respond to feedback** from the maintainers.
 
-1. **Fork and make changes** (see Getting Started above)
-2. **Create a pull request** with a clear title
-3. **Describe what you changed** and why
-4. **Wait for review** (typically 1-3 days)
-
-### PR Description Template
+### Submission Template
 
 Feel free to use this template:
 
@@ -271,15 +245,11 @@ Why are these changes needed? What problem do they solve?
 
 ### Review Process
 
-1. **Automated checks**: The pool's `docs_nouns` reviews every change: navigation, routes, and verbs must pair; every nav page must exist and `llms.txt` titles/order must match; route and staff-verb invocations must reach actual bottoms.
-2. **Maintainer review**: A HOMESERVER maintainer reviews your changes
-3. **Feedback**: We may suggest minor improvements
-4. **Merge**: Once approved, we'll merge your contribution
-5. **Deployment**: Changes are automatically built and distributed to all HOMESERVER devices
+Maintainers check your changes for accuracy and working links, and make sure the navigation and assistant index list the same pages in the same order. They may ask for revisions before accepting a contribution.
 
 ### Response Time
 
-We aim to review documentation PRs within **3 days**. Simple fixes (typos, broken links) are often merged within 24 hours.
+We aim to review documentation submissions within **3 days**. Simple fixes (typos, broken links) are often accepted within 24 hours.
 
 ## Documentation Philosophy
 
@@ -336,14 +306,14 @@ Looking for ideas? These areas could use attention:
 ### Questions About Contributing?
 
 - **Check existing docs**: Browse the repository for examples
-- **Open an issue**: Ask questions using GitHub issues
-- **Draft PR**: Start a draft PR and ask for feedback early
+- **Ask a question**: Contact the maintainers if you're unsure what to change
+- **Share a draft**: Ask for feedback early
 
 ### Questions About Content?
 
 - **Test it yourself**: Set up HOMESERVER and verify the process
 - **Ask maintainers**: We're happy to help you get details right
-- **Flag uncertainty**: If you're not sure about something, mention it in your PR
+- **Flag uncertainty**: If you're not sure about something, mention it in your submission
 
 ## Recognition
 
@@ -357,7 +327,7 @@ Documentation contributors are valued members of the HOMESERVER community:
 ## Common Questions
 
 **Q: I found an error but I'm not sure how to fix it. Should I still report it?**  
-A: Absolutely! Open an issue describing what's wrong. Someone else may have the knowledge to fix it.
+A: Yes. Tell the maintainers which page is wrong and describe what you found.
 
 **Q: English isn't my first language. Can I still contribute?**  
 A: Yes! We'll help with any language polish needed. Your technical knowledge and user perspective are valuable.
@@ -366,16 +336,16 @@ A: Yes! We'll help with any language polish needed. Your technical knowledge and
 A: Only if it's clearly licensed for reuse (like CC-BY or public domain). Always attribute sources.
 
 **Q: I disagree with how something is explained. Should I change it?**  
-A: Open an issue first to discuss your concerns. If it's a genuine improvement, we'll support the change.
+A: Discuss it with the maintainers first. Explain what was unclear and how you would improve it.
 
 **Q: How technical should documentation be?**  
 A: Match the audience. Setup guides should be accessible, developer docs can be more technical.
 
 ## License
 
-All documentation contributions are licensed under **GPL-3.0**. By contributing, you agree that your work can be freely used, modified, and distributed under this license.
+Documentation contributions are licensed under this repository's **Business Source License 1.1**. Each version converts to the **GNU Affero General Public License v3.0 (AGPL v3.0)** three years after its release. See [license](license) for the full terms.
 
-No CLA is required for documentation contributions.
+All contributors must sign a Contributor License Agreement (CLA) that grants HOMESERVER LLC certain rights to their contributions while maintaining their copyright.
 
 ---
 

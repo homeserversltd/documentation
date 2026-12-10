@@ -15,7 +15,7 @@ Every Sovereign 3 appliance serves its own profile-filtered manual right from th
 ![What the owner manual covers: Start here, Use your box, How it works, Look up](assets/how-it-works.png)
 
 1. **Start here** — Plugging in, first-run walkthroughs, and setting up storage.
-2. **Use your box** — Portal setup and service guides (Jellyfin, Navidrome, Piwigo, Vaultwarden, File Browser, Calibre-Web, Tailscale, Transmission, Yarr, Gogs, and HomeSI portals).
+2. **Use your box** — Portal setup and service guides (Jellyfin, Navidrome, Piwigo, Vaultwarden, File Browser, Calibre-Web, Tailscale, Forgejo, Yarr, and HomeSI portals).
 3. **How it works** — Plain-English guides to updates, your PIN, your own keys, backups, and Sway screen control.
 4. **Look up** — Glossary of terms and troubleshooting steps when something does not work.
 
@@ -42,8 +42,11 @@ This manual documents the **Sovereign 3** appliance suite from **HOMESERVER LLC*
 - **[Noesis](https://github.com/HOMESERVERSLTD/noesis)** — Private AI workbench running on your own hardware
 - **[Rebis](https://github.com/HOMESERVERSLTD/rebis)** — Fail-closed network posture for appliances on the road
 - **[sbin](https://github.com/HOMESERVERSLTD/sbin)** — System administration toolkit behind your appliance
-- **[Vault](https://github.com/HOMESERVERSLTD/vault)** — Encrypted NAS storage and VPN-isolated services
 - **[Linker](https://github.com/HOMESERVERSLTD/linker)** — Terminal hardlink manager for your NAS library
 - **[xenia-kit](https://github.com/HOMESERVERSLTD/xenia-kit)** — Build custom tabs for your HomeServer in Rust
 
 Learn more at **[arpaservers.com](https://arpaservers.com)**.
+
+## License
+
+Licensed under the **Business Source License 1.1**, automatically converting to **GNU Affero General Public License v3.0 (AGPL v3.0)** three years after each version's release. See [license](license). For commercial licensing or upfitter inquiries, contact `owner@arpaservers.com`.
