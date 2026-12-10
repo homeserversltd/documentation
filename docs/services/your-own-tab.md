@@ -127,7 +127,7 @@ steps:
         PY
 
   - name: ready-to-add
-    image: python:3.13-bookworm
+    image: bash
     commands:
       - |
         python3 - <<'PY'
