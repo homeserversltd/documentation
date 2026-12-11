@@ -63,6 +63,7 @@ nav:
   - Connect Hermes to Matrix: homesi/matrix.md
   - How Hermes remembers: homesi/memory.md
   - Nap and Dream: homesi/nap-and-dream.md
+  - Edit Hermes configuration: homesi/hermes-config.md
 - HomeTV:
   - Your HomeTV: hometv/index.md
   - Set up your HomeTV: hometv/start.md

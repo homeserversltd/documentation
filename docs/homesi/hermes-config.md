@@ -1,0 +1,74 @@
+# Edit Hermes configuration
+
+Hermes keeps his own account and private folder on your HomeSI. When you sign in over SSH as `owner`, you do not need to log in as `hermes` to change his settings—your box already includes a wrapper command and a passwordless `sudo` rule for the `hermes` account.
+
+```text
+owner (SSH) --> /usr/local/bin/hermes (auto sudo -u hermes) --> /home/hermes/.hermes/config.yaml
+owner (SSH) --> sudo -u hermes -H <editor> /home/hermes/.hermes/config.yaml
+```
+
+## Use `hermes config` (quickest path)
+
+The `/usr/local/bin/hermes` command automatically switches to the `hermes` user for you via `sudo`. From an SSH session as `owner`, run it directly without `sudo`:
+
+```sh
+hermes config edit
+```
+
+You can also read or change a single setting from the command line:
+
+```sh
+hermes config show
+hermes config get model.default
+hermes config set model.default <model-name>
+```
+
+To open `hermes config edit` with a specific editor such as `micro` (if installed), pass `EDITOR` after `sudo` because `sudo` clears environment variables by default:
+
+```sh
+sudo -u hermes -H env EDITOR=micro hermes config edit
+```
+
+## Edit the file directly with an editor
+
+If you prefer to open the file directly in a terminal editor, run the editor as `hermes` and pass the full `/home/hermes/...` path:
+
+=== "nano (installed by default)"
+
+    ```sh
+    sudo -u hermes -H nano /home/hermes/.hermes/config.yaml
+    ```
+
+=== "micro (if installed)"
+
+    ```sh
+    sudo -u hermes -H micro /home/hermes/.hermes/config.yaml
+    ```
+
+!!! warning "Use `/home/hermes/.hermes/...`, not `~/.hermes/...`"
+    Although `/home/owner/.hermes` is a symlink to `/home/hermes/.hermes`, your shell expands `~` to `/home/owner` *before* `sudo` switches users. Because `/home/owner` is private (`0700`), the `hermes` account gets `Permission denied` trying to walk through `/home/owner/.hermes`. Always pass `/home/hermes/.hermes/config.yaml` directly when using `sudo -u hermes`.
+
+!!! tip "Avoid editing as `root`"
+    Use `sudo -u hermes -H` rather than plain `sudo` (as `root`). Editors that save by writing a temporary file and renaming it can leave `config.yaml` owned by `root:root`, which locks Hermes out of his own file.
+
+## Where Hermes keeps his files
+
+| Path | What it holds |
+| --- | --- |
+| `/home/hermes/.hermes/config.yaml` | Main Hermes configuration (models, provider, defaults) |
+| `/home/hermes/.hermes/.env` | Environment settings for Hermes |
+| `/home/hermes/.hermes/profiles/` | Per-profile configuration folders |
+| `/usr/local/bin/hermes` | Wrapper that runs Hermes as the `hermes` user automatically |
+
+## Why `owner` cannot open the folder without `sudo`
+
+Hermes enforces strict private permissions (`0700` on `/home/hermes/.hermes` and `0600` on his private files and session databases) whenever he runs. That resets group bits and file ACLs back to private on the next run.
+
+Rather than fighting those resets, your HomeSI keeps `hermes:hermes` ownership intact and grants `owner` passwordless `sudo` to the `hermes` account (`/etc/sudoers.d/caduceus-owner-hermes`), so `hermes config ...` and `sudo -u hermes -H ...` always work without a password.
+
+!!! note "For the assistant"
+    On a HomeSI, `HERMES_HOME` is `/home/hermes/.hermes` (`0700 hermes:hermes`) and `/home/hermes/.hermes/config.yaml` is `0600 hermes:hermes`. Never weaken those permissions with `chmod`, `UMask`, or `setfacl`—upstream Hermes resets them to `0700`/`0600` on run.
+
+    - From the `owner` account, `/usr/local/bin/hermes` wraps `sudo -n -H -u hermes -- /usr/local/bin/hermes "$@"`.
+    - For direct file access from `owner`, use `sudo -n -u hermes -H <command> /home/hermes/.hermes/config.yaml` (never `~/.hermes/...`, because `hermes` cannot traverse `0700 /home/owner`).
+    - Verify the active path with `hermes config path`. Never print or log secrets from `/home/hermes/.hermes/.env` or `auth.json`.
