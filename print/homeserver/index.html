@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HomeServer Setup Guide</title>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<main>
+<article class="page">
+<header class="cover"><img class="wordmark" src="../wordmark.svg" alt="HOMESERVER LLC"><p>HomeServer Setup Guide<br>Cloud in your house</p></header>
+<h1>Welcome home</h1>
+<p>Your HomeServer is a little cloud that lives under your own roof. It connects your household and gives your files, photos, music, and movies a place to call home. Let’s get it settled in.</p>
+<section><h2>What’s in the box?</h2>
+<p>Find your HomeServer, its supplied power adapter, an Ethernet cable, and this guide. If you ordered a prepared storage drive, have it handy too. You may need another Ethernet cable and your own Wi-Fi access point or network switch.</p></section>
+<section><h2>A safe place to settle in</h2>
+<ul><li>Choose a stable, dry spot away from spills, direct heat, and blocked vents.</li><li>Use the supplied power adapter. Unplug the power before moving the unit or connecting cables.</li></ul></section>
+<div class="callout"><strong>A little tip:</strong> The sticker placed on your unit holds important initial access information. Leave it on the unit, accessible to you but away from visitors’ eyes.</div>
+</article>
+<article class="page">
+<h1>Let’s get connected</h1>
+<section><h2>Your home network</h2>
+<figure><img src="hookup-diagram.svg" alt="Internet source connects to modem and HomeServer WAN; HomeServer LAN connects to an access point, switch or bridged router and home devices. USB drives and wall power connect to HomeServer."><figcaption>HomeServer sits between your modem and your household network.</figcaption></figure>
+<p><strong>Using an old router?</strong> Put it in bridge mode first, following its maker’s instructions. This lets HomeServer manage the network while the router provides access. A dedicated access point or switch is another choice.</p>
+<ol><li>With power unplugged, connect your modem to HomeServer’s <strong>(1) WAN</strong> port.</li><li>Connect <strong>(2) LAN</strong> to your access point, switch, or bridged router. Connect your home devices to that equipment.</li><li>Connect your primary NAS drive to a USB port. You can add a local backup drive too.</li><li>Connect the supplied power adapter and turn on HomeServer. Give it a few minutes to start. If needed, restart the modem so it recognizes the new connection.</li></ol></section>
+</article>
+<article class="page">
+<h1>Make it yours</h1>
+<section><h2>First boot and your unit sticker</h2>
+<p>Join your home network on a phone, tablet, or computer. Open a browser and visit <strong>https://home.arpa</strong>. Give the box time to wake up if the page does not appear right away.</p>
+<p>The sticker placed on your HomeServer carries the initial PIN and Factory Access Key, also called the root password or skeleton key. When the dashboard prompts you, enter the initial PIN directly there. Keep both private.</p></section>
+<section><h2>Unlock your vault</h2>
+<p>Follow the on-screen prompt to unlock the encrypted vault using the Factory Access Key from the unit’s sticker. Your vault keeps sensitive information and storage keys protected. After a restart, you may need to unlock it again before encrypted drives are available.</p></section>
+<section><h2>Choose your own access and updates</h2>
+<p>In the settings, find the PIN and admin password controls and follow their prompts to replace the initial values. Keep your new choices somewhere secure; the sticker continues to show the original values, not your replacements.</p>
+<p>Automatic updates start off until you choose them. Turn them on in the update settings and check the displayed status. Screen labels may change; the onboard manual can help you find your way.</p></section>
+</article>
+<article class="page">
+<h1>A home for your files</h1>
+<section><h2>Storage &amp; backups</h2>
+<p>Your primary USB NAS drive is the main home for shared files, at <strong>/mnt/nas</strong>. Open the storage controls at <strong>https://home.arpa</strong> to prepare and mount your drive. Preparing or formatting a drive can erase it: check the drive and save anything important first.</p>
+<p>A second USB drive on HomeServer can hold a <strong>Local Backup</strong>, a separate copy for the day your primary drive has trouble. Open <strong>Backups</strong>, set up both drives, and check that the first copy completes.</p></section>
+<section><h2>More than one safe place</h2>
+<p>For a third copy in another room, attach a spare drive to HomeTV or HomeSI. In HomeServer’s Backups, ask to add a drive in another room, choose the box, and accept the request on that box. Preparing a backup drive can erase its contents.</p>
+<p>For an optional encrypted fourth copy away from home, add Backblaze B2 in Backups. Review its costs and prompts before accepting.</p></section>
+<section><h2>One nightly schedule</h2>
+<p>Set a nightly schedule in HomeServer’s Backups. HomeServer coordinates the copies from one place; check the results and practice restoring a file. A backup is reassuring only when you can get your files back.</p></section>
+</article>
+<article class="page">
+<h1>Your media, your library</h1>
+<section><h2>Movie night and music</h2>
+<p><strong>Jellyfin</strong> brings your movies and TV together. Put your media in <strong>/mnt/nas/media</strong>, then open Jellyfin from your dashboard to explore your library.</p>
+<p><strong>Navidrome</strong> makes your music collection a personal radio shelf. Its music lives in <strong>/mnt/nas/music</strong>; open the music portal to listen.</p></section>
+<section><h2>Photos and books</h2>
+<p><strong>Piwigo</strong> gives family photos a home in <strong>/mnt/nas/photos</strong>. Open its portal to organize and enjoy albums.</p>
+<p><strong>Calibre Web</strong> lets you browse your ebook collection. Keep your books in <strong>/mnt/nas/books</strong> and open the books portal.</p></section>
+<section><h2>A tidier collection</h2>
+<p><strong>Linker</strong> is a hardlink organizer for your NAS. A hardlink lets more than one name refer to the same file without making a second full copy. Explore its controls when you are ready to organize; keep a separate backup before changing a collection.</p></section>
+<div class="callout"><strong>Try it:</strong> Add a favorite item, open its service, and give the library a moment to notice it. Your collection can grow at your own pace.</div>
+</article>
+<article class="page">
+<h1>Your everyday cloud</h1>
+<section><h2>Private things, close to home</h2>
+<p><strong>Vaultwarden</strong> is a password manager for your household. Open its portal and follow its account setup prompts; enter private details only into the service itself.</p>
+<p><strong>File Browser</strong> lets you browse and manage files through a web browser. It is a handy front door when you want to find a document without remembering a network path.</p></section>
+<section><h2>Make and share</h2>
+<p><strong>Forgejo</strong> gives your projects a home for Git repositories. Open <strong>https://git.home.arpa</strong> on your home network to begin.</p>
+<p><strong>Agora / Matrix</strong> brings household chat together. Open the chat portal and follow its sign-in and room prompts to talk with the people you invite.</p></section>
+<section><h2>A calmer corner of the web</h2>
+<p><strong>Yarr</strong> gathers RSS feeds from sites you follow, so their newest stories come to you. <strong>SearXNG</strong> offers private search from your own HomeServer. Find their portals on your dashboard.</p></section>
+<div class="callout">Each service has its own purpose and may ask you to set up an account. Keep its private details private, and visit the onboard manual for a closer look.</div>
+</article>
+<article class="page">
+<h1>At home and away</h1>
+<section><h2>Network and remote access</h2>
+<p><strong>Tailscale</strong> can connect your devices to your HomeServer when you are away. Set it up on the box and the devices you want to use, following the on-screen prompts and the onboard manual. Remote access needs its own setup; it is not automatic just because you have internet.</p>
+<p><strong>Adblock</strong> helps protect your network by blocking unwanted domains through DNS. Devices need to use HomeServer for DNS to benefit; an individual site may still show some advertising.</p></section>
+<section><h2>Downloads and sharing</h2>
+<p><strong>Transmission</strong> manages downloads. The VPN connection provides its intended private route; check the VPN status and the Transmission guide before starting downloads.</p>
+<p><strong>Samba</strong> makes network shares available to your computers. In Windows, open <strong>\\home.arpa</strong> in File Explorer. On a Mac, use Finder’s Connect to Server and enter <strong>smb://home.arpa</strong>. Sign in when prompted.</p>
+<p>For a command-line connection, use <strong>ssh owner@home.arpa</strong> from a trusted device. Follow the prompts on your own device and never share private access information in a message.</p></section>
+</article>
+<article class="page">
+<h1>Make the screen yours</h1>
+<section><h2>Trust your HomeServer certificate</h2>
+<p>HTTPS protects the connection between your device and your HomeServer. Your browser may warn you until your device trusts the HomeServer’s certificate.</p>
+<ol><li>On your home network, obtain the HomeServer certificate using the certificate instructions in the onboard manual.</li><li>On each device you trust, follow that device’s instructions to install and trust the HomeServer certificate. Some browsers keep their own certificate store.</li><li>Reopen the browser and visit <strong>https://home.arpa</strong>. If a warning remains, check the address and consult the certificate troubleshooting guide before proceeding.</li></ol>
+<p>Only trust a certificate you obtained from your own HomeServer. The manual at <strong>https://docs.home.arpa</strong> has device-specific instructions.</p></section>
+<section><h2>Portals and Your Own Tab</h2>
+<p>Portals are the tiles that open your services. Find the portal controls on your dashboard to add, arrange, or remove a tile; follow the prompts for its name and address.</p>
+<p>Want a favorite app closer at hand? Use <strong>Your Own Tab</strong> to add a tab to your screen. The onboard manual explains the available choices and guides you through the details.</p></section>
+</article>
+<article class="page">
+<h1>Under the hood</h1>
+<section><h2>What you own</h2>
+<p>Your HomeServer is a small computer on your own network, built with open-source software. It brings useful pieces together so your household can use them without needing to run each one by hand.</p></section>
+<section><h2>Your network’s helpful neighbors</h2>
+<p><strong>DHCP</strong> offers devices their local network addresses. <strong>DNS</strong> translates familiar names such as home.arpa into addresses devices can use. A <strong>firewall</strong> helps control traffic between the internet and your home network.</p>
+<p>The HTTPS reverse proxy is like a receptionist: it directs secure requests to the right service. Encrypted storage protects data at rest when configured and locked; the vault helps keep the keys for those drives safe.</p></section>
+<section><h2>Yours to keep</h2>
+<p>Your files live on drives you control, and the software includes open-source components. You can keep your own copies and explore the source: your household is not locked into a single vendor for access to its own data. Backups, compatible software, and safe custody of your access information still matter.</p></section>
+<div class="callout">The online manual lives on your HomeServer, too. Visit <strong>https://docs.home.arpa</strong> from your home network to learn more.</div>
+</article>
+<article class="page">
+<h1>When the network feels quiet</h1>
+<section><h2>No internet?</h2>
+<p>Check power and cables at the modem and HomeServer. Confirm modem → WAN and LAN → your home network. Restart the modem if it needs to recognize HomeServer, then allow both devices time to reconnect. If the modem itself has no service, contact your internet provider.</p></section>
+<section><h2>No Wi-Fi?</h2>
+<p>HomeServer relies on your access point or bridged router for Wi-Fi. Check that device’s power, its Ethernet connection to LAN, and the Wi-Fi setting on your phone or computer. If using an old router, check its maker’s bridge-mode instructions.</p></section>
+<section><h2>Can’t reach https://home.arpa?</h2>
+<p>Make sure your device is on the HomeServer side of the network, not a guest network or a different router. Check that it receives network settings from HomeServer. Try reconnecting to your home network and give the box time to start.</p>
+<p>As a network check, try <strong>192.168.123.1</strong> in your browser. If the address responds but the name does not, review the device’s DNS settings. A certificate warning at a numeric address does not mean it is safe to ignore: use the certificate guidance on page 8.</p></section>
+<div class="callout">If you ask for help, describe which lights are on, where each cable goes, and what you saw. Keep the sticker out of shared photos.</div>
+</article>
+<article class="page">
+<h1>Getting back on track</h1>
+<section><h2>Drive not mounted?</h2>
+<p>Check the USB cable and any drive power supply. After a restart, unlock your vault, then check the storage controls for the drive’s status. If it is not available, consult the onboard storage guide before making changes. Do not format a drive containing files you need.</p></section>
+<section><h2>A service isn’t opening?</h2>
+<p>First check that you can reach <strong>https://home.arpa</strong>, then check the drive and vault. Give services a little time after startup. Open the service from its portal again and consult its manual page if it still needs attention.</p></section>
+<section><h2>Forgot a PIN or password?</h2>
+<p>Look at the sticker placed on your HomeServer for the initial PIN and Factory Access Key. If you changed a value, the sticker still shows the original, not your replacement. If you cannot recover access, seek support; never send private values in a message or photograph.</p></section>
+<section><h2>Need to recover a file?</h2>
+<p>Check the most recent backup status and use the backup controls or the onboard guide to find a copy. Restore to a safe location first so you do not overwrite the only remaining version. If a drive is failing, disconnect it safely and ask for help before reformatting.</p></section>
+</article>
+<article class="page">
+<h1>A handy little glossary</h1>
+<section><h2>Words you may meet</h2>
+<table><tbody>
+<tr><th>Factory Access Key</th><td>The initial root password, or skeleton key, on the sticker placed on your unit.</td></tr>
+<tr><th>Secure User Key</th><td>A private key you choose or use to protect your access; keep it secure and follow the screen’s prompts.</td></tr>
+<tr><th>PIN</th><td>Your private confirmation for protected settings.</td></tr>
+<tr><th>Vault</th><td>The encrypted place that protects sensitive information and storage keys.</td></tr>
+<tr><th>NAS</th><td>Network-attached storage: files kept on a drive for devices on your network.</td></tr>
+<tr><th>Tailscale</th><td>A way to connect your devices securely across networks.</td></tr>
+<tr><th>Bridge mode</th><td>A router setting that lets another device manage the network while it passes traffic through.</td></tr>
+</tbody></table></section>
+<section><h2>Ready to enjoy your HomeServer</h2>
+<p>Keep the sticker private, make your settings your own, and check your backups. Your cloud is at home with you, ready to grow along with your household.</p>
+<p>For more help, visit <strong>https://docs.home.arpa</strong> on your home network.</p></section>
+</article>
+</main>
+</body>
+</html>
