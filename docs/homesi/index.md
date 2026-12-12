@@ -1,6 +1,6 @@
 # Welcome to your HomeSI
 
-Your HomeSI is your personal AI companion and assistant, running right inside your home. Your conversations, your local models, and the tools your assistant uses all stay on hardware you own — fast, private, and always ready when you want a hand.
+Your HomeSI is your personal AI companion and assistant, running right inside your home. Your local models and the tools your assistant uses live on hardware you own. You can also choose a cloud model when that suits you.
 
 ```text
   you (browser or desk) ──► [ Your HomeSI ] ──► local AI models & your assistant
@@ -23,17 +23,27 @@ Just unboxed your HomeSI? Start with these four quick steps:
 ## Use your box
 
 - [Add or Remove a Portal](../admin/portals.md) — customize the tiles on your HomeSI dashboard
-
-*More guides covering everything your HomeSI can do are being written now.*
+- [Ask Hermes for a hand](ask-hermes.md) — invite your assistant to help with your screen
+- [Connect Hermes to Matrix](matrix.md) — chat with your assistant through Matrix
+- [How Hermes remembers](memory.md) — get to know your assistant's memory
+- [Nap and Dream](nap-and-dream.md) — care for memories over time
+- [Task board (Kanban)](kanban.md) — choose how your tasks are managed
+- [Edit Hermes configuration](hermes-config.md) — adjust your assistant's settings
+- [Local AI models](local-models.md) — explore the model shelf and choose a brain
+- [Secrets and your vault](secrets-and-vault.md) — keep named secrets in a safe place
+- [Your desktop, nearby or across the room](remote-desktop.md) — use a monitor or stream your desktop
 
 ## How it works
 
-Want to peek under the hood? These four short reads explain the core design shared by every box in your home:
+Want to peek under the hood? These short reads explain the core design shared by every box in your home:
 
 - [One door for every button](../how/one-door.md) — how your screen and your assistant share the exact same controls
 - [Updates](../how/updates.md) — how updates check in, apply cleanly, and leave your personal files alone
 - [Three parts update together](../how/pinned-set.md) — why your screen, control program, and helpers always travel as a matched set
 - [Your PIN](../how/pin.md) — how PIN-in-once keeps everyday use smooth and big changes safe
+- [Your own keys](../how/keys.md) — how named keys are stored and used
+- [How your backups work](../how/backups.md) — how copies help protect your files
+- [Controlling your screens with Sway](../how/sway-control.md) — how you and your assistant can work with screens
 
 ## Look up
 

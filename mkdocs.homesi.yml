@@ -20,11 +20,16 @@ nav:
   - Nap and Dream: homesi/nap-and-dream.md
   - Task board (Kanban): homesi/kanban.md
   - Edit Hermes configuration: homesi/hermes-config.md
+  - Local AI models: homesi/local-models.md
+  - Secrets and your vault: homesi/secrets-and-vault.md
+  - Your desktop, nearby or across the room: homesi/remote-desktop.md
 - How it works:
   - One door for every button: how/one-door.md
   - Updates: how/updates.md
   - Three parts update together: how/pinned-set.md
   - Your PIN: how/pin.md
   - Your own keys: how/keys.md
+  - How your backups work: how/backups.md
+  - Controlling your screens with Sway: how/sway-control.md
 - Look up:
   - Words used in this manual: glossary.md

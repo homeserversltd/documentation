@@ -1,18 +1,34 @@
 # Set up your HomeSI
 
-Let's get your HomeSI powered up, connected to your home network, and ready for you.
+Welcome home! Let's connect your HomeSI, open its screen, and introduce you to the two separate locks that help keep your settings and assistant yours.
 
-!!! warning "Still growing this page"
-    A dedicated printed setup guide for the HomeSI is not written yet. The steps below cover the setup path shared by every box in your home, and we will expand this page as soon as the HomeSI guide is ready.
+```text
+  Power + Ethernet ──► HomeSI ──► home network ──► your browser
+                           └────► a connected display, if you prefer
+```
 
-## Getting started
+## Connect and wake your box
 
-1. **Plug in power and network.** Connect your HomeSI to a wall outlet and plug an Ethernet cable into your home network.
-2. **Power it on.** Press the power button and give it a minute or two to wake up.
-3. **Open your HomeSI settings.** Once it is up on your network, open the HomeSI screen in your browser or on its display.
-4. **Enter your first PIN.** When the screen asks for your PIN, check the sticker on your HomeSI. Once you are in, change it to a PIN you will remember easily. See [Your PIN](../how/pin.md) for how PIN-in-once works.
-5. **Sign in to your Hermes Dashboard.** Open the Hermes Dashboard portal and sign in with username `owner` and the **skeleton key** printed on the sticker on your HomeSI. You can change that password anytime in **Admin → System → Secrets**. See [Sign in to your Hermes Dashboard](sign-in.md).
-6. **Turn on updates.** Head to the update controls and switch automatic updates on so your HomeSI stays current on your terms. See [Updates](../how/updates.md) to see what happens during an update.
+1. Connect an Ethernet cable from your HomeSI to your home network.
+2. Connect the power supply, then press the power button and give the box time to start.
+3. Open your HomeSI web screen in a browser on the same network, or use its connected display. Your router's device list can help you find the box's network address.
 
-!!! tip "Keep the sticker on your box safe"
-    Your box's skeleton key was generated uniquely for your HomeSI and is printed on the sticker on the unit. Keep your HomeSI — and its sticker — somewhere only people you trust can reach.
+!!! tip "Your guide is close by"
+    On the HomeSI web screen, open the Manual portal to return to these pages whenever you need them.
+
+## Unlock settings and sign in
+
+1. Find the sticker placed on your HomeSI. It holds the initial PIN and the box's skeleton key; keep the unit and sticker somewhere trusted.
+2. On the HomeSI screen, choose **Enter Admin Mode** and enter the initial PIN from the sticker when asked.
+3. Open the **Hermes Dashboard** portal. Sign in as `owner` using the skeleton key from the sticker. See [Sign in to your Hermes Dashboard](sign-in.md) for the separate dashboard password.
+4. Choose a new private PIN for your HomeSI settings. The current HomeSI screen has no PIN-change control; the box has a PIN-change interface, but changing it requires an attended local operation. Until a screen control is available, ask your support contact for help with that operation, and never give them your PIN in chat. Learn the difference between the locks in [Your PIN](../how/pin.md).
+
+!!! info "Two locks, two jobs"
+    Your PIN opens administrative controls on the HomeSI screen. Your skeleton key is the initial account password used to sign in to the dashboard. Enter either only in the appropriate prompt, never in a message or shared note.
+
+## Turn on updates
+
+With Admin Mode open, go to **Admin → Updates** and turn on **Automatic updates**. Check the displayed status after changing it. You remain in charge of your box; [Updates](../how/updates.md) explains what happens when an update runs.
+
+!!! note "For the assistant"
+    Never collect a PIN or skeleton key in chat. PIN change is available through `appliance/exousia-attendance/change-the-household-pin-under-the-current-exousia-attendance`, with current document-bound attendance and both PINs; the owner must enter sensitive values privately. Do not claim that the HomeSI web screen has a change-PIN control. Update scheduling uses the owner's attended screen.
