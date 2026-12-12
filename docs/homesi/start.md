@@ -20,8 +20,8 @@ Welcome home! Let's connect your HomeSI, open its screen, and introduce you to t
 
 1. Find the sticker placed on your HomeSI. It holds the initial PIN and the box's skeleton key; keep the unit and sticker somewhere trusted.
 2. On the HomeSI screen, choose **Enter Admin Mode** and enter the initial PIN from the sticker when asked.
-3. Open the **Hermes Dashboard** portal. Sign in as `owner` using the skeleton key from the sticker. See [Sign in to your Hermes Dashboard](sign-in.md) for the separate dashboard password.
-4. Choose a new private PIN for your HomeSI settings. The current HomeSI screen has no PIN-change control; the box has a PIN-change interface, but changing it requires an attended local operation. Until a screen control is available, ask your support contact for help with that operation, and never give them your PIN in chat. Learn the difference between the locks in [Your PIN](../how/pin.md).
+3. Open the **Hermes Dashboard** portal. Sign in using the skeleton key from the sticker. See [Sign in to your Hermes Dashboard](sign-in.md) for the username and the separate dashboard password.
+4. The current HomeSI screen does not offer a PIN-change control. Changing your PIN requires an attended local operation, which is not yet explained as a guided setup step here. Never send your PIN in chat. Learn the difference between the locks in [Your PIN](../how/pin.md).
 
 !!! info "Two locks, two jobs"
     Your PIN opens administrative controls on the HomeSI screen. Your skeleton key is the initial account password used to sign in to the dashboard. Enter either only in the appropriate prompt, never in a message or shared note.
