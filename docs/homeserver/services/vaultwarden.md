@@ -78,7 +78,7 @@
 - **Permissions:**
   - Access is managed by HomeServer. Only authorized users can create or manage vaults.
 - **homeserver.json:**
-  - Vaultwarden's configuration and permissions are defined in the `homeserver.json` file, ensuring seamless integration and access control. (See [Platform Configuration](homeserver.json.md))
+  - Vaultwarden's configuration and permissions are defined in the `homeserver.json` file, ensuring seamless integration and access control. (See [Platform Configuration](../developers/homeserver.json.md))
 
 ---
 

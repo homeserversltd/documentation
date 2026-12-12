@@ -2,9 +2,6 @@
 
 Hit a snag? Take a breath — almost every hiccup during home network setup comes down to a loose cable, a modem that hasn't met the HomeServer yet, or a browser trying the wrong address. Walk through whichever section fits what you are seeing.
 
-!!! warning "Not yet checked against the current screens"
-    These steps come from the printed setup guide. Your HomeServer's website has evolved since that booklet was printed, so a screen label might look slightly different. We are checking and updating every step.
-
 ## No internet
 
 1. **Check the clicks.** Give each Ethernet cable a gentle push until you feel it click into place.
@@ -20,12 +17,10 @@ Hit a snag? Take a breath — almost every hiccup during home network setup come
 
 ## `https://home.arpa` does not open
 
-1. **Check your device's local address.** Open your device's Wi-Fi or network details and look for its IP address — it should start with `192.168.123.`.
-    - **If it does not start with `192.168.123.`**, your device is still holding onto an old address from before. Toggle Wi-Fi off and on (or restart the device) so it asks your HomeServer for a fresh address.
-    - **If it does start with `192.168.123.`**, double-check that you typed `https://` at the very front of `https://home.arpa` so your browser does not treat it as a web search.
+1. **Check your connection.** Make sure your device is on your HomeServer's home network, then double-check that you typed `https://home.arpa` in the browser's address bar.
 2. **Give a freshly booted box a moment.** If you just powered on your HomeServer, wait two or three minutes while it finishes starting its services.
 3. **Restart the chain.** Restart your access point or switch so every device reconnects cleanly through your HomeServer.
-4. **Check bridge mode.** If devices still are not getting `192.168.123.` addresses, verify that your old router is truly in bridge mode and passing traffic straight through to your HomeServer.
+4. **Check bridge mode.** If devices still cannot connect, verify that your old router is in bridge mode and passing traffic through to your HomeServer.
 
 ## You forgot the first password
 

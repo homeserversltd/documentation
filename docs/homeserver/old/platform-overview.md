@@ -42,7 +42,7 @@ Each guide provides detailed, step-by-step instructions with troubleshooting tip
 
 ## Platform & Configuration
 
-- [Platform Configuration (homeserver.json)](../homeserver.json.md) — Learn how your HomeServer is structured and how easy it is to add or manage services.
+- [Platform Configuration (homeserver.json)](../developers/homeserver.json.md) — Learn how your HomeServer is structured and how easy it is to add or manage services.
 
 ## Adding New Services
 
@@ -70,7 +70,7 @@ Adding a new service to your HomeServer requires just a few steps:
 - **Easy Management** — Start/stop services from the admin panel
 
 ### Documentation
-- See [Platform Configuration](../homeserver.json.md) for detailed integration steps
+- See [Platform Configuration](../developers/homeserver.json.md) for detailed integration steps
 - Check existing service configs in `/etc/nginx/sites-available/` for reference
 - Review `/etc/homeserver.json` for port number management and collision avoidance
 
@@ -90,7 +90,7 @@ Your HomeServer comes with a suite of powerful, open-source services. Each is fu
 - **[File Browser](../services/filebrowser.md):** Modern web interface for file management
 
 ### Development & Version Control
-- **[Gogs](../services/gogs.md):** Self-hosted Git service with a GitHub-like interface
+- **[Forgejo](../services/forgejo.md):** Self-hosted Git service with a web interface
 
 ### Security & Remote Access
 - **[Vaultwarden](../services/vaultwarden.md):** Secure password manager (Bitwarden-compatible)

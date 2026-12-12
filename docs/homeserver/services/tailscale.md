@@ -107,7 +107,7 @@ Your HomeServer answers every `home.arpa` name at `192.168.123.1`. Away from hom
 - **Unified Access:**
   - All service portals (Jellyfin, Vaultwarden, Navidrome, etc.) are available via Tailscale URLs when remote.
 - **homeserver.json:**
-  - Tailscale configuration and service URLs are managed centrally, ensuring seamless integration. (See [Platform Configuration](homeserver.json.md))
+  - Tailscale configuration and service URLs are managed centrally, ensuring seamless integration. (See [Platform Configuration](../developers/homeserver.json.md))
 
 ---
 

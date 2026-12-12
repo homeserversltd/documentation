@@ -92,7 +92,7 @@ Navidrome supports the [Subsonic API](https://www.navidrome.org/docs/usage/clien
 - **Permissions:**
   - Access to the music library is managed by HomeServer. Only authorized users can upload or modify music files.
 - **homeserver.json:**
-  - Navidrome's configuration and permissions are defined in the `homeserver.json` file, ensuring seamless integration and access control. (See [Platform Configuration](homeserver.json.md))
+  - Navidrome's configuration and permissions are defined in the `homeserver.json` file, ensuring seamless integration and access control. (See [Platform Configuration](../developers/homeserver.json.md))
 
 ---
 

@@ -31,7 +31,11 @@ nav:
       - Agora (Matrix): homeserver/services/matrix.md
       - Transmission: homeserver/services/transmission.md
       - Yarr: homeserver/services/yarr.md
-      - Gogs: homeserver/services/gogs.md
+      - Forgejo: homeserver/services/forgejo.md
+      - SearXNG: homeserver/services/searxng.md
+      - Adblock: homeserver/services/adblock.md
+      - Linker: homeserver/services/linker.md
+      - Samba (Network Shares): homeserver/services/samba.md
     - Your screen:
       - Add or Remove a Portal: admin/portals.md
       - Your own tab: services/your-own-tab.md

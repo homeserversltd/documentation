@@ -18,7 +18,7 @@
 - **[Yarr](../services/yarr.md)**: RSS feed reader for following your favorite content
 
 ### Advanced Services
-- **[Gogs](../services/gogs.md)**: Self-hosted Git service for development projects
+- **[Forgejo](../services/forgejo.md)**: Self-hosted Git service for development projects
 - **[Calibre Web](../services/calibreweb.md)**: E-book management and reading
 - **[Transmission](../services/transmission.md)**: BitTorrent client with VPN integration
 

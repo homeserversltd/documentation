@@ -139,8 +139,7 @@ Controls which users/services can access which paths:
 
 ## 6. References
 - [Example homeserver.json](https://github.com/yourrepo/homeserver/blob/main/initialization/flask/inject/src/config/homeserver.json)
-- [Platform README](../README.md)
-- [Admin UI Documentation](admin-ui.md) *(if available)*
+- [Platform overview](../old/platform-overview.md)
 
 ---
 

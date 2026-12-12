@@ -36,8 +36,14 @@ Everything below runs privately inside your house:
 - [File Browser](services/filebrowser.md) — browse, upload, and share files right from a web browser
 - [Calibre Web](services/calibreweb.md) — your personal ebook shelf
 - [Tailscale](services/tailscale.md) — reach your HomeServer securely when you are away from home
+- [Agora (Matrix)](services/matrix.md) — chat with your household
 - [Transmission](services/transmission.md) — manage downloads straight onto your storage
 - [Yarr](services/yarr.md) — follow your favorite blogs and news feeds in one calm place
+- [Forgejo](services/forgejo.md) — keep your Git projects close to home
+- [SearXNG](services/searxng.md) — search the web from your household's own search page
+- [Adblock](services/adblock.md) — filter unwanted domains for devices on your network
+- [Linker](services/linker.md) — organize your NAS library without making extra copies
+- [Samba (Network Shares)](services/samba.md) — open shared files in your computer's file manager
 
 ### Making your screen your own
 
@@ -45,16 +51,18 @@ Everything below runs privately inside your house:
 - [Your own tab](../services/your-own-tab.md) — bring a new app tab right into your HomeServer
 - [Thyrsus: commit with your assistant](../services/thyrsus.md) — review and approve changes with your assistant
 
-*Guides for network, storage, backups, keys, and settings are on the way next.*
+Your storage and backups have a guide too, just below.
 
 ## How it works
 
-Curious what makes your box tick? These four short reads pull back the curtain:
+Curious what makes your box tick? These short reads pull back the curtain:
 
 - [One door for every button](../how/one-door.md) — why every screen, button, and assistant speaks the same language
 - [Updates](../how/updates.md) — how your box stays current without surprising you
 - [Three parts update together](../how/pinned-set.md) — how your box guarantees it never gets stuck half-updated
 - [Your PIN](../how/pin.md) — how one quick PIN keeps big changes safe
+- [Your own keys](../how/keys.md) — how your box keeps its secrets
+- [How your backups work](../how/backups.md) — how copies of your files find their way to safety
 
 ## Look up
 

@@ -97,7 +97,7 @@ Jellyfin supports a wide range of official and third-party apps:
 ## 5. Organizing Your Media Library
 
 - **Expected Folder Structure:**
-  - For best results, organize your media as follows (see also [jellyfinDoc.md](../../../docs/jellyfinDoc.md)):
+  - For best results, organize your media as follows:
 
     ```
     /TV Shows/
@@ -131,7 +131,7 @@ Jellyfin supports a wide range of official and third-party apps:
 - **Permissions:**
   - Access to the media library is managed by HomeServer. Only authorized users can upload or modify files.
 - **homeserver.json:**
-  - Jellyfin's configuration and permissions are defined in the `homeserver.json` file, ensuring seamless integration and access control. (See [Platform Configuration](homeserver.json.md))
+  - Jellyfin's configuration and permissions are defined in the `homeserver.json` file, ensuring seamless integration and access control. (See [Platform Configuration](../developers/homeserver.json.md))
 
 ---
 
