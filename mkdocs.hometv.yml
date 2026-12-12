@@ -11,11 +11,19 @@ nav:
 - Home: hometv/index.md
 - Start here:
   - Set up your HomeTV: hometv/start.md
+- Use your box:
+  - Your screen and top bar: hometv/screen-and-bar.md
+  - Display and projector: hometv/display-and-projector.md
+  - Sound in your room: hometv/sound.md
+  - Find your way around Settings: hometv/settings.md
+  - Travel and network: hometv/travel-network.md
 - How it works:
   - One door for every button: how/one-door.md
   - Updates: how/updates.md
   - Three parts update together: how/pinned-set.md
   - Your PIN: how/pin.md
   - Your own keys: how/keys.md
+  - How your backups work: how/backups.md
+  - Controlling your screens with Sway: how/sway-control.md
 - Look up:
   - Words used in this manual: glossary.md

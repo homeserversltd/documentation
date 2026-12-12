@@ -68,6 +68,11 @@ nav:
 - HomeTV:
   - Your HomeTV: hometv/index.md
   - Set up your HomeTV: hometv/start.md
+  - Your screen and top bar: hometv/screen-and-bar.md
+  - Display and projector: hometv/display-and-projector.md
+  - Sound in your room: hometv/sound.md
+  - Find your way around Settings: hometv/settings.md
+  - Travel and network: hometv/travel-network.md
 theme:
   name: material
   palette:

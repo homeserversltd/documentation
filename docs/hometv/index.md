@@ -21,16 +21,23 @@ Ready to get your living room set up? Walk through these three stops:
 
 ## Use your box
 
-*Guides for everything your HomeTV can do on the big screen are being written now.*
+- [Your screen and top bar](screen-and-bar.md) — find apps, workspaces, dictation, and screenshots
+- [Display and projector](display-and-projector.md) — make the picture fit your room
+- [Sound in your room](sound.md) — choose your speakers and try a test tone
+- [Find your way around Settings](settings.md) — discover the controls in one friendly place
+- [Travel and network](travel-network.md) — choose a network posture at home or away
 
 ## How it works
 
-Curious how your HomeTV stays simple and reliable? These four short reads explain the design shared by every box in your home:
+Curious how your HomeTV stays simple and reliable? These short reads explain the ideas shared by the boxes in your home:
 
 - [One door for every button](../how/one-door.md) — why the TV settings window and your assistant use the exact same controls
 - [Updates](../how/updates.md) — how your HomeTV updates cleanly without touching your personal settings
 - [Three parts update together](../how/pinned-set.md) — why an update either succeeds as a matched set or steps right back to what worked
 - [Your PIN](../how/pin.md) — how one quick PIN keeps accidental changes out of your living room
+- [Your own keys](../how/keys.md) — learn about the keys your box keeps
+- [How your backups work](../how/backups.md) — understand your backup choices
+- [Controlling your screens with Sway](../how/sway-control.md) — a closer look at the desktop
 
 ## Look up
 

@@ -2,16 +2,29 @@
 
 Let's get your HomeTV connected to your television and home network so you can kick back and enjoy it.
 
-!!! warning "Still growing this page"
-    A dedicated printed setup guide for the HomeTV is not written yet. The steps below cover the setup path shared by every box in your home, and we will add TV-specific tips as soon as that guide is ready.
+## Getting connected
 
-## Getting started
+```text
+  TV ◄── HDMI ── HomeTV ── Ethernet ──► home network
+                     │
+                   power
+```
 
-1. **Connect power, TV, and network.** Plug your HomeTV into your television, connect it to your home network, and plug in the power adapter.
-2. **Power it on.** Press the power button and switch your television to the HDMI input where your HomeTV is plugged in.
-3. **Open the HomeTV settings.** Once your screen comes up, open the settings window.
-4. **Enter your first PIN.** When the screen asks for your PIN, check the sticker on your HomeTV. Once you are in, switch it to a PIN you like. See [Your PIN](../how/pin.md) for how PIN-in-once works.
-5. **Turn on updates.** Open the update controls and turn automatic updates on so your HomeTV keeps itself fresh without interrupting movie night. See [Updates](../how/updates.md) to learn how updates work.
+1. Connect an HDMI cable from your HomeTV to your television, and remember which input you used.
+2. Connect an Ethernet cable from HomeTV to your home network.
+3. Connect the power adapter to HomeTV and a power outlet.
+4. Turn on your television and select the matching HDMI input.
+5. Press the HomeTV power button and give it a moment to start. The desktop and its top bar will appear on your TV.
+
+## Make it yours
+
+1. Open **Settings** from the app launcher on the top bar.
+2. When asked for the initial PIN, check the sticker placed on your HomeTV. Change the PIN to one you choose; [Your PIN](../how/pin.md) explains how it protects your settings.
+3. In Settings, open **Updates** and turn on **Automatic updates**. See [Updates](../how/updates.md) for what happens next.
+4. Explore [Settings](settings.md) and [Your screen and top bar](screen-and-bar.md) when you are ready.
+
+!!! tip "A blank screen?"
+    Check that both ends of the HDMI cable are snug and that your television is showing the input you connected.
 
 !!! tip "Keep the sticker on your box safe"
     Your box's root password was generated uniquely for your HomeTV and is printed on the sticker on the unit. Keep your box — and its sticker — somewhere only people you trust can reach.
