@@ -1,0 +1,32 @@
+@page {
+  size: A4;
+  margin: 16mm 17mm 17mm;
+  @bottom-center { content: counter(page); font: 9pt sans-serif; color: #555; }
+}
+* { box-sizing: border-box; }
+html { font-family: Arial, Helvetica, sans-serif; color: #171717; font-size: 11pt; }
+body { margin: 0; line-height: 1.43; }
+.page { break-after: page; }
+.page:last-child { break-after: auto; }
+.cover { background: #000; color: white; padding: 14mm 12mm 12mm; margin-bottom: 9mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.wordmark { display: block; width: 100%; max-width: 145mm; height: auto; }
+.cover p { color: white; margin: 6mm 0 0; font-size: 18pt; font-weight: bold; }
+h1 { font-size: 23pt; line-height: 1.15; margin: 0 0 5mm; }
+h2 { font-size: 14pt; line-height: 1.2; background: #f1f3f5; border-radius: 10px; padding: 3mm 4mm; margin: 5mm 0 3mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+h3 { font-size: 11pt; margin: 4mm 0 1mm; }
+h1, h2, h3 { break-after: avoid; }
+p { margin: 0 0 3mm; }
+ul, ol { margin: 2mm 0 4mm; padding-left: 7mm; }
+li { padding-left: 1mm; margin-bottom: 2mm; }
+li::marker { font-weight: bold; }
+section, figure, .callout, table { break-inside: avoid; }
+figure { margin: 3mm 0 4mm; }
+figure img { display: block; width: 100%; height: auto; }
+figcaption { font-size: 9pt; color: #444; margin-top: 2mm; }
+.callout { border-left: 3px solid #333; background: #f1f3f5; padding: 3mm 4mm; margin: 4mm 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.callout p:last-child { margin-bottom: 0; }
+table { border-collapse: collapse; width: 100%; font-size: 10pt; }
+th, td { border-bottom: 1px solid #bbb; padding: 2mm; text-align: left; vertical-align: top; }
+th { width: 30%; }
+a { color: inherit; overflow-wrap: anywhere; }
+.small { font-size: 9pt; color: #444; }

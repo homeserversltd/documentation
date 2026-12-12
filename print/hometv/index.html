@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HomeTV Setup Guide</title>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<main>
+<article class="page">
+<header class="cover"><img class="wordmark" src="../wordmark.svg" alt="HOMESERVER LLC"><p>HomeTV Setup Guide<br>Living room in your house</p></header>
+<h1>Welcome home</h1>
+<p>Your HomeTV brings the things you love to your big screen, with a little computer that belongs to your household. This guide will help you make it comfortable in your living room.</p>
+<section><h2>1. What you’ll need</h2>
+<p>Unpack your HomeTV and its power adapter. Have your television, an HDMI cable, and a way to control the screen ready. For a wired connection, you’ll also need an Ethernet cable.</p></section>
+<section><h2>2. A safe place to settle in</h2>
+<ul><li>Place HomeTV on a stable surface with room for air to circulate. Keep its vents clear.</li><li>Keep the unit and power adapter dry, away from spills and excessive heat.</li><li>Use the supplied adapter. Unplug power before moving the unit or connecting cables.</li></ul></section>
+<div class="callout"><strong>A little tip:</strong> Keep the sticker placed on your HomeTV accessible and away from visitors’ eyes. You may need it during setup.</div>
+</article>
+<article class="page">
+<h1>Let’s get connected</h1>
+<section><h2>3. Your living-room hookup</h2>
+<figure><img src="hookup-diagram.svg" alt="HomeTV connects to wall power, a home network and a television, with optional USB drive and Bluetooth audio."><figcaption>Solid lines show the main connections; the dashed line marks optional extras.</figcaption></figure>
+<ol><li>With power unplugged, connect HomeTV’s HDMI output to an HDMI input on your television.</li><li>For a wired network, connect an Ethernet cable between HomeTV and your router or network switch. Otherwise, choose Wi-Fi on the screen once the box starts.</li><li>Connect the supplied adapter to HomeTV, then plug it into wall power.</li><li>Turn on the television and choose the HDMI input you used. Turn on HomeTV.</li></ol></section>
+<div class="callout">A HomeServer on the same home network can be a cozy central home for your media and files. It is not required just to see your HomeTV screen.</div>
+</article>
+<article class="page">
+<h1>Make it yours</h1>
+<section><h2>4. First boot and your sticker</h2>
+<p>Give the first startup a moment. Once the screen appears, open the Settings window. If the screen asks for your initial PIN, look at the sticker placed on your HomeTV and enter it directly on the unit.</p>
+<p>The same sticker carries your root password, sometimes called the skeleton key. Keep it private and leave the sticker on the unit. Neither value needs to be written into this guide or shared in a message.</p></section>
+<section><h2>5. Change your PIN</h2>
+<ol><li>Open Settings and find the PIN controls.</li><li>Follow the on-screen prompts to replace the initial PIN with one you choose.</li><li>Keep the new PIN private. Enter it directly when the box asks for it.</li></ol>
+<p>Your PIN protects settings that change how the box works; ordinary browsing stays easy.</p></section>
+<section><h2>6. Turn on updates</h2>
+<p>Automatic updates start off until you choose them. Open the update controls in Settings, turn automatic updates on, and check the displayed status. Updates help keep the box fresh while your personal files remain yours.</p></section>
+<div class="callout">If you cannot find a control, the onboard manual at <strong>http://localhost:8005</strong> is ready to help on your HomeTV.</div>
+</article>
+<article class="page">
+<h1>Your living-room screen</h1>
+<section><h2>7. Find your way around</h2>
+<p>Your screen is organized by Sway, the window manager that keeps your apps and workspaces in order. A workspace is like another tabletop: you can leave a window on one and switch to another without closing it.</p>
+<p>The top bar helps you see where you are. Open an app to enjoy your media, and open the Settings window whenever you want to adjust the box. The controls you see depend on what is connected and available on your unit.</p></section>
+<section><h2>8. Windows and screenshots</h2>
+<p>Move between workspaces to find your open windows. A screenshot is a picture of what’s on your screen; it can be handy for remembering a setting or explaining a problem. Check the onboard manual for the screenshot controls available on your HomeTV.</p>
+<p>Before sharing a screenshot, take a moment to make sure it doesn’t reveal anything private.</p></section>
+<div class="callout"><strong>Try it:</strong> Open Settings, look around, and return to your media. Nothing needs changing just because you’re curious.</div>
+</article>
+<article class="page">
+<h1>Picture and sound</h1>
+<section><h2>9. Display, HDR and projectors</h2>
+<p>Open the display controls in Settings to see the connected screen and its available choices. Choose a resolution your television or projector supports; if the picture disappears, use a known working setting or consult the screen’s instructions.</p>
+<p>HDR can offer richer highlights and colors on compatible screens and content. Adaptive Sync can help a compatible screen match changing frame rates. Availability depends on the display, connection, and options presented by your HomeTV; neither feature is needed for an ordinary picture.</p>
+<p>With a projector, select the correct HDMI input and allow it time to warm up. Its own picture menu may have useful size and aspect settings.</p></section>
+<section><h2>10. Sound and Bluetooth audio</h2>
+<p>In the sound controls, choose the output you want to hear: your television over HDMI, or a connected audio device if available. Check volume and mute both on HomeTV and on the television or speakers.</p>
+<p>For Bluetooth speakers, put the speakers in pairing mode, then look for Bluetooth controls in Settings. Select the speakers if offered and follow the on-screen prompts. Keep the speakers nearby while connecting.</p></section>
+<div class="callout">If a device or option does not appear, check its power and connection first; not every screen or speaker supports every feature.</div>
+</article>
+<article class="page">
+<h1>At home and away</h1>
+<section><h2>11. Taking HomeTV on the road</h2>
+<p>Unplug power and cables before packing your HomeTV. At your destination, connect a screen and an available network as you did at home. Public and hotel networks may require additional sign-in through their own page.</p>
+<p>HomeTV has two network choices. <strong>Open Home</strong> uses an ordinary network connection. <strong>Armored (Tailscale Only)</strong> uses Tailscale; if that route is unavailable, HomeTV does not silently switch to direct internet. Choose the option that fits where you are, and consult the onboard manual for help setting up Tailscale before you travel.</p></section>
+<section><h2>12. Give your files a safe place</h2>
+<p>If you have a HomeServer, it can keep copies of folders you choose from HomeTV and coordinate backups. In Settings, look for <strong>Backups</strong> and <strong>Folders saved to HomeServer</strong> to choose what to save.</p>
+<p>A spare USB drive attached to HomeTV in another room can hold a third copy of your HomeServer’s files. When your HomeServer asks to use a drive, review the request in Backups before accepting. Preparing a drive can erase its contents, so choose carefully.</p></section>
+<div class="callout">A copy in another room helps when one drive or one spot in the house has a bad day. Check your backup status and make sure you can find the files you need.</div>
+</article>
+<article class="page">
+<h1>When something isn’t right</h1>
+<section><h2>13. A few friendly checks</h2>
+<h3>No picture on the television?</h3><p>Check that HomeTV and the television have power. Reseat the HDMI cable and choose the matching television input. Try another HDMI input or cable if you have one.</p>
+<h3>No sound?</h3><p>Check mute and volume on both devices. In Settings, check the selected sound output. For Bluetooth, confirm the speakers are on, connected, and selected.</p>
+<h3>No network?</h3><p>Check the Ethernet cable at both ends, or reconnect to Wi-Fi in the available network controls. See whether another device can reach your network. Away from home, check whether the network needs a browser sign-in.</p>
+<h3>Forgot your PIN or root password?</h3><p>Check the sticker placed on the HomeTV for the initial PIN and root password. If you changed a value, the sticker still shows the original, not your replacement. If you cannot recover access, seek support rather than sharing a private value.</p></section>
+<div class="callout">When asking for help, say what you expected, what you saw, and which cables or settings you already checked. Keep the sticker and any private information out of shared pictures.</div>
+</article>
+<article class="page">
+<h1>A handy little glossary</h1>
+<section><h2>14. Words you may meet</h2>
+<table><tbody>
+<tr><th>HDMI</th><td>A cable connection that carries picture and sound to your television.</td></tr>
+<tr><th>Ethernet</th><td>A cable connection to your home network.</td></tr>
+<tr><th>Wi-Fi</th><td>A wireless connection to your home network.</td></tr>
+<tr><th>Workspace</th><td>A place to group open windows on your screen.</td></tr>
+<tr><th>HDR</th><td>A picture format that can show a wider range of light and color on compatible equipment.</td></tr>
+<tr><th>Adaptive Sync</th><td>A display feature that can match the screen’s refresh to changing picture rates.</td></tr>
+<tr><th>Backup</th><td>A separate copy of files to help you recover them.</td></tr>
+<tr><th>PIN</th><td>Your private confirmation for protected settings.</td></tr>
+</tbody></table></section>
+<section><h2>15. You’re ready to enjoy HomeTV</h2>
+<p>Connect your screen and network, keep the unit’s sticker private, choose your PIN, and turn on updates. Explore at your own pace; your HomeTV is here to make the living room feel more like yours.</p>
+<p>For more help, open <strong>http://localhost:8005</strong> on HomeTV. If you also have a HomeServer, its manual is at <strong>https://docs.home.arpa</strong> on your home network.</p></section>
+</article>
+</main>
+</body>
+</html>

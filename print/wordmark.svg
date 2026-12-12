@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="690" height="80" viewBox="0 0 690 80" role="img" aria-label="HOMESERVER LLC">
+  <rect width="690" height="80" fill="#000"/>
+  <defs>
+    <path id="h" d="M4 10 V65 M4 37 H37 M37 10 V65"/>
+    <path id="o" d="M12 10 H29 L37 18 V57 L29 65 H12 L4 57 V18 Z"/>
+    <path id="m" d="M4 65 V10 L21 38 L38 10 V65"/>
+    <path id="e" d="M37 10 H4 V65 H37 M4 37 H32"/>
+    <path id="s" d="M37 10 H11 L4 17 V30 L11 37 H30 L37 44 V58 L30 65 H4"/>
+    <path id="r" d="M4 65 V10 H29 L37 18 V30 L29 37 H4 M23 37 L38 65"/>
+    <path id="v" d="M4 10 L21 65 L38 10"/>
+    <path id="l" d="M4 10 V65 H37"/>
+    <path id="c" d="M37 10 H12 L4 18 V57 L12 65 H37"/>
+  </defs>
+  <g fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="miter" stroke-linecap="square">
+    <use href="#h" x="0"/><use href="#o" x="50"/><use href="#m" x="100"/><use href="#e" x="150"/><use href="#s" x="200"/><use href="#e" x="250"/><use href="#r" x="300"/><use href="#v" x="350"/><use href="#e" x="400"/><use href="#r" x="450"/><use href="#l" x="530"/><use href="#l" x="580"/><use href="#c" x="630"/>
+  </g>
+</svg>
