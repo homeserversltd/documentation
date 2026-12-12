@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HomeSI Setup Guide</title>
+<link rel="stylesheet" href="../theme.css">
+</head>
+<body>
+<main>
+<article class="page">
+<header class="cover"><img class="wordmark" src="../wordmark.svg" alt="HOMESERVER LLC"><p>HomeSI Setup Guide<br>Intelligence in your house</p></header>
+<h1>Welcome home</h1>
+<p>Meet your personal AI companion and assistant, running on hardware you own. HomeSI is a helpful neighbor for your questions, projects, and everyday discoveries, with a home of its own right in your house.</p>
+<section><h2>1. What you’ll need</h2>
+<p>Unpack HomeSI and its supplied power adapter. Have an Ethernet cable and a home network ready. You can use a laptop or phone on that network, or connect a display and keyboard to HomeSI.</p></section>
+<section><h2>2. A safe place to settle in</h2>
+<ul><li>Choose a stable, dry spot with room for air to circulate; keep the vents clear.</li><li>Keep the unit and adapter away from spills and excessive heat.</li><li>Use the supplied adapter, and unplug power before moving the unit or connecting cables.</li></ul></section>
+<div class="callout"><strong>A little tip:</strong> Keep the sticker placed on your HomeSI accessible but away from visitors’ eyes. You’ll need it for your first sign-in.</div>
+</article>
+<article class="page">
+<h1>Let’s get connected</h1>
+<section><h2>3. Desk &amp; network hookup</h2>
+<figure><img src="hookup-diagram.svg" alt="Wall power and Ethernet connect to HomeSI. The home network can include a HomeServer, laptop or phone. A display and keyboard or USB backup drive can also connect to HomeSI."><figcaption>Solid lines are the main connections; dashed lines show optional extras.</figcaption></figure>
+<ol><li>With power unplugged, connect Ethernet from HomeSI to your router or network switch.</li><li>If you want to use the desktop at the unit, connect a display and keyboard. A USB backup drive can be connected later.</li><li>Connect the supplied power adapter to HomeSI, then plug it into wall power.</li><li>Press the power button. If using a display, turn it on and choose the matching input.</li></ol></section>
+<div class="callout">A HomeServer can join the same network and keep copies of folders you choose. It is optional for getting to know HomeSI.</div>
+</article>
+<article class="page">
+<h1>Make it yours</h1>
+<section><h2>4. First boot and the sticker on your unit</h2>
+<p>Give HomeSI a minute or two to wake up. On your router’s connected-device list, look for HomeSI and open its network address in a browser on the same network. Or use its connected display. When asked for the initial PIN, look at the sticker placed on your HomeSI and enter it directly on the screen.</p>
+<p>The sticker also carries the skeleton key for your first Hermes Dashboard sign-in. Keep it private; don’t share either value in a message.</p></section>
+<section><h2>5. Change your PIN</h2>
+<p>Enter Admin on the HomeSI screen, find the PIN controls, and follow the prompts to choose a new PIN. Your PIN protects settings that change how your box works.</p></section>
+<section><h2>6. Sign in to Hermes and turn on updates</h2>
+<p>Open the <strong>Hermes Dashboard</strong> portal. Sign in as <strong>owner</strong>, using the skeleton key from the sticker as your initial password. You can change the dashboard password anytime in <strong>Admin → System → Secrets</strong>.</p>
+<p>Automatic updates start off until you choose them. In the update controls, turn them on and check the displayed status.</p></section>
+</article>
+<article class="page">
+<h1>Talk to your assistant</h1>
+<section><h2>7. Say hello to Hermes</h2>
+<p>Open the Hermes Dashboard, start a conversation, and ask a question in your own words. You might ask for a dinner idea, help organizing a project, or an explanation of something you’re curious about. Give Hermes context and tell him when you’d like a different answer.</p></section>
+<section><h2>8. Chat from Matrix, if you like</h2>
+<p>Give Hermes a separate Matrix chat account. On your HomeSI web screen, enter Admin and open <strong>Admin → System → Matrix</strong>. Follow the Matrix Connection prompts, choose who may talk to Hermes, and check for <strong>Connected</strong>. Then send the account a hello from your usual Matrix app.</p>
+<p>Enter private connection details only in the HomeSI dialog, never in a chat message. The onboard manual has the full walkthrough.</p></section>
+<section><h2>9. A notebook that can remember</h2>
+<p>Hermes can remember useful preferences and corrections across conversations. With Memory Max, local memories are like a searchable notebook. <strong>Nap</strong> quietly tidies local memories, setting aside duplicates and outdated notes without deleting their records.</p>
+<p><strong>Dream</strong> is an optional paid Mem0 cloud service for consolidation, not a local Nap. You can use either or both; Nap does not upload memories to Dream.</p></section>
+<div class="callout"><strong>Try it:</strong> Tell Hermes a preference you would like him to remember, then ask about it in a later conversation.</div>
+</article>
+<article class="page">
+<h1>Your models and private details</h1>
+<section><h2>10. Local AI models</h2>
+<p>HomeSI can run AI models on your own box. Think of the model slots as different jobs on a small team: each one helps your assistant in a different way.</p>
+<table><tbody>
+<tr><th>Brain</th><td>The language model that helps Hermes understand and respond.</td></tr>
+<tr><th>Ear</th><td>A speech model that turns spoken audio into text.</td></tr>
+<tr><th>Embed</th><td>A model that turns meaning into a form useful for finding related notes.</td></tr>
+<tr><th>Rerank</th><td>A model that helps order possible matches by relevance.</td></tr>
+</tbody></table>
+<p>Explore the local model controls on your HomeSI screen. Available choices depend on the models installed and the resources on your unit; you can take your time finding what fits.</p></section>
+<section><h2>11. Secrets &amp; your vault</h2>
+<p>Some services need private details to connect. Your encrypted vault gives those details a protected home. For the Hermes Dashboard login, open <strong>Admin → System → Secrets</strong>. To manage keys you add yourself, look for the keys panel in <strong>Settings</strong> if it is available. Follow the prompts and enter sensitive values directly on your box.</p>
+<p>Keep your sticker and any replacement credentials private. Don’t paste them into a conversation or include them in a screenshot.</p></section>
+<div class="callout">Local models keep their work on your box; a service you choose to connect separately may have its own privacy terms.</div>
+</article>
+<article class="page">
+<h1>Your desktop and your copies</h1>
+<section><h2>12. Your HomeSI desktop</h2>
+<p>Connect a monitor and keyboard to use the desktop at HomeSI, or visit it from another device on your home network. The desktop uses Sway to arrange windows and workspaces, like a set of tabletops you can switch between.</p>
+<p>To stream the desktop, open Moonlight on your laptop or phone and connect to HomeSI’s Sunshine host. Follow the pairing prompts on the devices. Keep both devices on your home network and use the local display if you need to check the host.</p></section>
+<section><h2>13. Backups with HomeServer</h2>
+<p>A backup is a separate copy for the day a drive or device has trouble. If you have a HomeServer, enter <strong>Admin Mode</strong> on the HomeSI web screen and open <strong>Backups</strong>. Under <strong>Folders saved to HomeServer</strong>, choose the HomeSI folders you want copied; you can also request a copy now.</p>
+<p>An optional spare USB drive attached to HomeSI can hold an additional copy of your HomeServer’s files in another room. With a primary drive and local backup on HomeServer, it can be your third copy. Review the request in Backups before accepting; preparing a drive can erase its contents, so check that it is the right one first.</p></section>
+<div class="callout">Check backup status from time to time and make sure you can find and restore the files that matter to you.</div>
+</article>
+<article class="page">
+<h1>When something isn’t right</h1>
+<section><h2>14. A few friendly checks</h2>
+<h3>Can’t reach the web screen?</h3><p>Check that HomeSI is powered on and that Ethernet is seated at both ends. Make sure your phone or laptop is on the same home network. Give the box time to start, then try again or use a connected display.</p>
+<h3>Hermes isn’t answering?</h3><p>Check your network and reopen the Hermes Dashboard. If using Matrix, check the connection status in <strong>Admin → System → Matrix</strong> and make sure your account is allowed to talk to Hermes. Allow a moment after a restart.</p>
+<h3>Forgot your PIN or skeleton key?</h3><p>Look at the sticker placed on your HomeSI for the initial values. If you changed one, the sticker still shows the original, not your replacement. If you cannot recover access, seek support rather than sharing a private value.</p>
+<h3>Desktop stream not connecting?</h3><p>Check that HomeSI and your Moonlight device are on the same network. Confirm HomeSI is awake, then check Sunshine and the pairing prompts on the local display before trying again.</p></section>
+<div class="callout">When asking for help, describe what you expected, what you saw, and what you already checked. Keep your sticker and private information out of shared pictures.</div>
+</article>
+<article class="page">
+<h1>A handy little glossary</h1>
+<section><h2>15. Words you may meet</h2>
+<table><tbody>
+<tr><th>Ethernet</th><td>A cable connection to your home network.</td></tr>
+<tr><th>Hermes</th><td>Your HomeSI assistant, ready for a conversation.</td></tr>
+<tr><th>Matrix</th><td>A chat network that can connect you and Hermes.</td></tr>
+<tr><th>Model</th><td>Software that helps with a particular AI task.</td></tr>
+<tr><th>Nap / Dream</th><td>Local memory cleanup / optional cloud consolidation.</td></tr>
+<tr><th>Sunshine / Moonlight</th><td>The desktop streaming host / the app you connect from.</td></tr>
+<tr><th>Backup</th><td>A separate copy of files to help you recover them.</td></tr>
+<tr><th>PIN</th><td>Your private confirmation for protected settings.</td></tr>
+</tbody></table></section>
+<section><h2>16. You’re ready to enjoy HomeSI</h2>
+<p>Keep the unit’s sticker private, make your settings your own, and explore with Hermes at your own pace. Your assistant is here to lend a hand whenever curiosity calls.</p>
+<p>For more help, open <strong>/manual/</strong> from your HomeSI web screen, or <strong>http://localhost:8005</strong> on HomeSI itself. If paired with a HomeServer, its manual is at <strong>https://docs.home.arpa</strong> on your home network.</p></section>
+</article>
+</main>
+</body>
+</html>

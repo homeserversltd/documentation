@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="400" viewBox="0 0 900 400" role="img" aria-labelledby="title desc">
+<title id="title">HomeSI desk and network connections</title>
+<desc id="desc">Wall power and the home network connect to HomeSI. The network can also connect a HomeServer, laptop or phone. A display and keyboard or USB backup drive can optionally connect to HomeSI.</desc>
+<g fill="#fff" stroke="#111" stroke-width="4">
+  <rect x="325" y="140" width="250" height="110" rx="15"/>
+  <rect x="20" y="45" width="200" height="80" rx="12"/>
+  <rect x="655" y="25" width="225" height="120" rx="12"/>
+  <rect x="75" y="290" width="250" height="80" rx="12"/>
+  <rect x="575" y="290" width="250" height="80" rx="12"/>
+</g>
+<g stroke="#111" stroke-width="4" fill="none">
+  <path d="M220 85 H270 V175 H325"/>
+  <path d="M575 175 H610 V85 H655"/>
+  <path d="M390 250 V270 H200 V290" stroke-dasharray="10 7"/>
+  <path d="M510 250 V270 H700 V290" stroke-dasharray="10 7"/>
+</g>
+<g fill="#111" font-family="Arial, sans-serif" text-anchor="middle">
+  <text x="450" y="201" font-size="30" font-weight="bold">HomeSI</text>
+  <text x="120" y="77" font-size="23" font-weight="bold">Wall power</text>
+  <text x="120" y="103" font-size="17">supplied adapter</text>
+  <text x="767" y="58" font-size="23" font-weight="bold">Home network</text>
+  <text x="767" y="83" font-size="16">HomeServer (optional)</text>
+  <text x="767" y="106" font-size="16">Laptop or phone: browser</text>
+  <text x="767" y="128" font-size="16">or Moonlight</text>
+  <text x="200" y="322" font-size="19" font-weight="bold">Display + keyboard</text>
+  <text x="200" y="347" font-size="16">optional</text>
+  <text x="700" y="322" font-size="19" font-weight="bold">USB backup drive</text>
+  <text x="700" y="347" font-size="16">optional</text>
+  <text x="545" y="125" font-size="16">Ethernet</text>
+</g>
+</svg>
