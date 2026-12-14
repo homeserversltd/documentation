@@ -104,7 +104,7 @@ Each profile needs its own Matrix bot account, separate from every human login.
     Do not reuse a family member's Matrix username as the bot's `MATRIX_USER_ID`. Hermes ignores messages sent by its own Matrix account to avoid reply loops. Create one account for the person (for example `@alex:home.arpa`) and a separate account for the bot (for example `@household-bot:home.arpa`).
 
 1. Open [Agora](https://agora.home.arpa) on your HomeServer and create a dedicated bot account (such as `@household-bot:home.arpa`).
-2. While signed in as the bot in Element Web, open **All settings → Help & About → Access Token** and copy the token. Keep that session signed in (signing out can invalidate the token).
+2. While signed in as the bot in Agora (Cinny), open **Settings → About** (or **Settings → Account**) and copy the **Access Token**. Keep that session signed in (signing out can invalidate the token).
 3. Create a private room (for example **Household**), invite the family members who should use it, and invite the bot account. Copy the room's internal ID (for example `!roomid:home.arpa` from **Room settings → Advanced**).
 4. Add the bot's credentials to `~/.hermes/profiles/household/.env` (`chmod 600`):
 

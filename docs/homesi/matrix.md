@@ -9,10 +9,10 @@ Agora bot account --> Matrix Connection on HomeSI --> Chat with Hermes
 ## Give Hermes a chat account
 
 1. Open [Agora](https://agora.home.arpa) on your HomeServer. Select **Create Account** and make a separate account for Hermes. If your household uses a different Matrix homeserver, create the account there instead.
-2. While signed in to that account in Element Web, select your profile icon. Go to **All settings → Help & About → Access Token** and copy the token.
+2. While signed in to that account in Agora (Cinny), open **Settings → About** (or **Settings → Account**) and copy the **Access Token**.
 
 !!! info "The token is the key to the bot account"
-    The token lets Hermes use the bot account without knowing its password. Paste it only into the **Matrix Connection** dialog on your HomeSI, not into a message. Keep the bot's Element session signed in; signing out can invalidate its token.
+    The token lets Hermes use the bot account without knowing its password. Paste it only into the **Matrix Connection** dialog on your HomeSI, not into a message. Keep the bot's browser session signed in; signing out can invalidate its token.
 
 ## Connect from your HomeSI
 
