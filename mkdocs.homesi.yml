@@ -23,6 +23,8 @@ nav:
   - Local AI models: homesi/local-models.md
   - Secrets and your vault: homesi/secrets-and-vault.md
   - Your desktop, nearby or across the room: homesi/remote-desktop.md
+  - 'Thyrsus: commit with your assistant': services/thyrsus.md
+  - Your own tab: services/your-own-tab.md
 - How it works:
   - One door for every button: how/one-door.md
   - Updates: how/updates.md

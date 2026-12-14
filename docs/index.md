@@ -20,5 +20,11 @@ The title at the top of this page names your box.
 - **Look up**: [Words used in this manual](glossary.md)
 
 !!! note "For the assistant"
-    1. Read the index at `/api/v1/docs/llms.txt` on this box's Caduceus.
-    2. Read one page at `/api/v1/docs/<page>`.
+    1. Search this box's manual with `GET /api/v1/docs/search?q=<topic>`.
+    2. Follow the returned `doors` and read a page using its `read_url` (`GET /api/v1/docs/<page>`).
+
+## See also
+
+- [One door for every button](how/one-door.md)
+- [Updates](how/updates.md)
+- [Words used in this manual](glossary.md)

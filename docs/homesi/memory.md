@@ -41,3 +41,9 @@ In **Memory Max → Manage…**, clear **Automatic local cleanup (Nap)** to paus
 
 !!! note "For the assistant"
     Preview filter changes with a dry run before applying them; see [Nap and Dream](nap-and-dream.md) for the exact calls. Never delete or edit raw session transcripts.
+
+## See also
+
+- [Nap and Dream](nap-and-dream.md)
+- [Local AI models](local-models.md)
+- [Ask Hermes for a hand](ask-hermes.md)

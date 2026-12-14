@@ -25,3 +25,9 @@ No screen sneaks around the back to change files on its own. Whether you click a
     2. Read the answer: `ok` reports whether the work succeeded, and `firstMissingSignal` names the first missing requirement when it did not.
     3. Read `/api/v1/carapace` to see the exact list of features this box was built with.
     4. Use only this door; there is no secondary control path.
+
+## See also
+
+- [Your manual](../index.md)
+- [Updates](updates.md)
+- [Words used in this manual](../glossary.md)

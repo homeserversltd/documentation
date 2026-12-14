@@ -27,3 +27,9 @@ In **Admin → System → Secrets & Access**, choose **Admin Password**. Enter t
 
 !!! note "For the assistant"
     List names and notes with `storage/keyman-vault/list-the-user-managed-keys-in-the-secrets-register`; store or replace with `storage/keyman-vault/set-a-named-value-into-the-keyman-vault-with-an-optional-about-note`; remove with `storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register`. Change the admin password with `storage/keyman-vault/set-the-keyman-admin-password-from-an-old-password-to-a-new-password`. Related routes: `keyman/admin-password`, `keyman/secret`, `storage/vault/status`, `storage/vault/unlock`, `storage/vault/auto-decrypt`, `storage/vault/policy/read`, `storage/vault/policy/write`. Mutations require the owner's explicit request and appropriate attendance. The owner enters credentials directly in the box's screen. Never ask for, read back, print, or log secret values, passwords, or PINs.
+
+## See also
+
+- [Your own keys](../how/keys.md)
+- [Edit Hermes configuration](hermes-config.md)
+- [Connect Hermes to Matrix](matrix.md)

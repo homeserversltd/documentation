@@ -72,3 +72,9 @@ Rather than fighting those resets, your HomeSI keeps `hermes:hermes` ownership i
     - From the `owner` account, `/usr/local/bin/hermes` wraps `sudo -n -H -u hermes -- /usr/local/bin/hermes "$@"`.
     - For direct file access from `owner`, use `sudo -n -u hermes -H <command> /home/hermes/.hermes/config.yaml` (never `~/.hermes/...`, because `hermes` cannot traverse `0700 /home/owner`).
     - Verify the active path with `hermes config path`. Never print or log secrets from `/home/hermes/.hermes/.env` or `auth.json`.
+
+## See also
+
+- [Local AI models](local-models.md)
+- [Secrets and your vault](secrets-and-vault.md)
+- [Ask Hermes for a hand](ask-hermes.md)

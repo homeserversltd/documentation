@@ -28,3 +28,9 @@ In the **SI** tab, find **Assistant model** and choose **Change model…**. Load
 
 !!! note "For the assistant"
     Read `local-ai/card`, `local-ai/library`, `local-ai/memory`, `local-ai/edition`, `local-ai/nap`, `local-ai/query`, and `local-ai/runtime/status`. Slots: `local-ai/slot/brain`, `local-ai/slot/ear`, `local-ai/slot/embed`, `local-ai/slot/rerank`. Read the assistant's choice with `hermes/model/read-hermes-local-brain`; change it only at the owner's request with `hermes/model/set-hermes-local-brain`. Check the result and runtime status; do not evict a loaded model without the owner's permission.
+
+## See also
+
+- [Ask Hermes for a hand](ask-hermes.md)
+- [How Hermes remembers](memory.md)
+- [Edit Hermes configuration](hermes-config.md)

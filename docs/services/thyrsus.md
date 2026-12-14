@@ -44,3 +44,8 @@ Read `ok`, `pr_url`, and `firstMissingSignal`, just as above.
 Only with the same explicit instruction to merge this proposal this turn may the
 assistant use `POST /api/v1/thyrsus/admit`, with `repo` and `pr`.
 Read `ok` and `merged_sha`.
+
+## See also
+
+- [Your own tab](your-own-tab.md)
+- [One door for every button](../how/one-door.md)

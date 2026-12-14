@@ -60,3 +60,8 @@ The filter editor comes with a HomeSI update. On a Memory Max box with its secon
     - `GET /api/v1/local-ai/nap` reads Nap status and the saved `filter` (or `null`). Use it again after a settings change to confirm what was saved.
     - `PUT /api/v1/local-ai/nap` accepts `enabled` (boolean) and/or `filter` (the JSON object above or `null`); send at least one. A filter-only update does not turn automatic Nap on. Older releases accept `enabled` only.
     - `POST /api/v1/local-ai/nap` runs one pass. Set `dry_run: true` in the request payload to preview counts without changing memories, or `dry_run: false` to apply the pass. An optional `filter` in that payload is for this pass only.
+
+## See also
+
+- [How Hermes remembers](memory.md)
+- [Local AI models](local-models.md)

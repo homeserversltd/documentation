@@ -37,3 +37,8 @@ From your own allowed account in Agora, start a direct message with that ID. If 
 
     - `POST /api/v1/hermes/matrix/read-hermes-matrix-connection` reads connection status without returning secrets.
     - `POST /api/v1/hermes/matrix/connect-hermes-to-matrix-homeserver` changes the connection. Use it only at the owner's request; it requires the owner to confirm with their PIN if PIN protection is enabled.
+
+## See also
+
+- [Ask Hermes for a hand](ask-hermes.md)
+- [Secrets and your vault](secrets-and-vault.md)

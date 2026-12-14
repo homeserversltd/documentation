@@ -51,3 +51,9 @@ What you say to Hermes stays in your house.
         ```sh
         sudo -n -u owner /usr/bin/swaymsg -s "$sock" exec "rm -f /tmp/<name>"
         ```
+
+## See also
+
+- [Local AI models](local-models.md)
+- [How Hermes remembers](memory.md)
+- [Connect Hermes to Matrix](matrix.md)

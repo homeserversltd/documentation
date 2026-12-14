@@ -38,3 +38,8 @@ Each switch stops the outgoing manager before starting the incoming one. If the 
 
 !!! note "For the assistant"
     Change the manager only at the owner's request. The PIN-gated `POST /api/v1/hermes/kanban/manager` accepts `{}` to read `position`, `dispatch_in_gateway`, and `routine_enabled` from the final `after` stage of the chord receipt. To switch, send `{"position": "ours"}`, `{"position": "theirs"}`, or `{"position": "none"}`. Read the final state after the move; `mixed` can be reconciled by selecting a mode and saving again.
+
+## See also
+
+- [Ask Hermes for a hand](ask-hermes.md)
+- [Edit Hermes configuration](hermes-config.md)
