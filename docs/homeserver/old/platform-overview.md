@@ -42,7 +42,7 @@ Each guide provides detailed, step-by-step instructions with troubleshooting tip
 
 ## Platform & Configuration
 
-- [Platform Configuration (homeserver.json)](../developers/homeserver.json.md) — Learn how your HomeServer is structured and how easy it is to add or manage services.
+- [Platform configuration](../developers/config.json.md) — Learn where household configuration lives and how to manage portals.
 
 ## Adding New Services
 
@@ -60,7 +60,7 @@ Adding a new service to your HomeServer requires just a few steps:
 3. **Configure Nginx** — Create a new site config and symlink to enabled
 4. **Enable Remote Access** — Add Tailscale configuration with +1 prefix for remote URLs
 5. **Add DNS Entry** — Point your new URL to 192.168.123.1 in unbound
-6. **Register in HomeServer** — Use the admin portal to add the service with its port number
+6. **Register in HomeServer** — Use the Portals tab in Admin Mode to add a link, or use Caduceus `PUT /api/v1/portals/{slug}`. The portal links to the service; it does not install it.
 
 ### Integration Benefits
 - **Unified Dashboard** — All services appear in your HomeServer interface
@@ -70,9 +70,9 @@ Adding a new service to your HomeServer requires just a few steps:
 - **Easy Management** — Start/stop services from the admin panel
 
 ### Documentation
-- See [Platform Configuration](../developers/homeserver.json.md) for detailed integration steps
+- See [Platform configuration](../developers/config.json.md) for the portal registry and its Caduceus doors
 - Check existing service configs in `/etc/nginx/sites-available/` for reference
-- Review `/etc/homeserver.json` for port number management and collision avoidance
+- The HomeServer portal list is held in `/etc/appliance/config.json`; use Caduceus `GET /api/v1/portals` to read it rather than editing the file.
 
 ---
 

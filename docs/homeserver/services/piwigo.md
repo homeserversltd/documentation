@@ -162,8 +162,8 @@
 - **Permissions:**
   - Access control managed through HomeServer authentication
   - Consistent user management across all services
-- **homeserver.json:**
-  - Piwigo's configuration and permissions are defined in the `homeserver.json` file, ensuring seamless integration and access control.
+- **Portal configuration:**
+  - The portal list lives in `/etc/appliance/config.json` and is managed through Caduceus `/api/v1/portals`. See [Platform configuration](../developers/config.json.md).
 
 ---
 

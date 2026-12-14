@@ -91,8 +91,8 @@ Navidrome supports the [Subsonic API](https://www.navidrome.org/docs/usage/clien
   - Navidrome appears in your HomeServer portal as "Music" with a direct link.
 - **Permissions:**
   - Access to the music library is managed by HomeServer. Only authorized users can upload or modify music files.
-- **homeserver.json:**
-  - Navidrome's configuration and permissions are defined in the `homeserver.json` file, ensuring seamless integration and access control. (See [Platform Configuration](../developers/homeserver.json.md))
+- **Portal configuration:**
+  - The portal list lives in `/etc/appliance/config.json` and is managed through Caduceus `/api/v1/portals`. See [Platform configuration](../developers/config.json.md).
 
 ---
 

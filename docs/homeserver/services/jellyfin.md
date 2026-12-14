@@ -130,8 +130,8 @@ Jellyfin supports a wide range of official and third-party apps:
   - Jellyfin is available as a portal in your HomeServer dashboard for one-click access.
 - **Permissions:**
   - Access to the media library is managed by HomeServer. Only authorized users can upload or modify files.
-- **homeserver.json:**
-  - Jellyfin's configuration and permissions are defined in the `homeserver.json` file, ensuring seamless integration and access control. (See [Platform Configuration](../developers/homeserver.json.md))
+- **Portal configuration:**
+  - The portal list lives in `/etc/appliance/config.json` and is managed through Caduceus `/api/v1/portals`. See [Platform configuration](../developers/config.json.md).
 
 ---
 

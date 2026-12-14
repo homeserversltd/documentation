@@ -59,6 +59,6 @@ nav:
     - Certificate Troubleshooting: homeserver/certificates/troubleshooting.md
     - Security Best Practices: homeserver/certificates/security-best-practices.md
     - Platform (developers): homeserver/developers/index.md
-    - Configuration file: homeserver/developers/homeserver.json.md
+    - Configuration file: homeserver/developers/config.json.md
     - Development Workflow: homeserver/developers/smb-development.md
     - DVD Ripping Guide: homeserver/reference/dvd-ripping.md

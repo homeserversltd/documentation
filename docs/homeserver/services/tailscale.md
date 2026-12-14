@@ -106,8 +106,8 @@ Your HomeServer answers every `home.arpa` name at `192.168.123.1`. Away from hom
   - Tailscale is preconfigured and managed by your HomeServer. No manual setup required for most users.
 - **Unified Access:**
   - All service portals (Jellyfin, Vaultwarden, Navidrome, etc.) are available via Tailscale URLs when remote.
-- **homeserver.json:**
-  - Tailscale configuration and service URLs are managed centrally, ensuring seamless integration. (See [Platform Configuration](../developers/homeserver.json.md))
+- **Portal configuration:**
+  - The portal list lives in `/etc/appliance/config.json` and is managed through Caduceus `/api/v1/portals`. See [Platform configuration](../developers/config.json.md).
 
 ---
 
