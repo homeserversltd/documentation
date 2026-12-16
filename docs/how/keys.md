@@ -9,6 +9,22 @@ This works the same way on HomeServer, HomeSI, and HomeTV. Your keys live in the
 
     When a script reads a key on the box, the box opens a tiny RAM-only exchange for that one read. It hands the value to the script on standard output and wipes the exchange on exit. The read never writes the secret to disk. No HTTP endpoint returns a secret value.
 
+For a local script, the journey looks like this:
+
+```text
+Your script / service ──► staff CLI (agathodaimon/cli.py keyman)
+                                  │
+                    ┌─────────────┴──────────────┐
+                    ▼                            ▼
+      encrypted /vault/.keys/<name>.key    RAM-only /mnt/keyexchange
+             (stored at rest)                    │
+                                                 ▼
+                                     stdout ──► your script
+                                  (exchange wiped on exit)
+```
+
+To store or replace a value, the script sends it to the CLI on standard input; the vault keeps it encrypted at rest. For a read, the exchange leaves no plaintext on disk, and HTTP never returns the secret.
+
 ## Add, list, or remove a key
 
 === "On screen"
@@ -98,9 +114,36 @@ Run your script on the box where you stored the key, from an account that can us
 !!! tip "Change the value, not the script"
     When your weather service gives you a new key, replace the value on screen under the same `garden_weather` name. The next time either script runs, it picks up the new value. No script edits needed.
 
+## Press `--help` on the box
+
+The built-in help is ready when you want to explore, so you don't have to guess options or handle the exchange yourself. These commands show help without changing your vault.
+
+For the staff CLI, start here; the other two commands show the user-key and system/service-key options:
+
+```bash
+sudo /usr/local/sbin/agathodaimon/cli.py keyman --help
+sudo /usr/local/sbin/agathodaimon/cli.py keyman secret --help
+sudo /usr/local/sbin/agathodaimon/cli.py keyman newkey --help
+```
+
+The vault binary has its own help, including help for each subcommand. Replace `<subcommand>` with a name such as `newkey` or `export`:
+
+```text
+sudo /vault/keyman/keyman --help
+sudo /vault/keyman/keyman <subcommand> --help
+```
+
+## Rules for integrated scripts
+
+- Keep only the key's label in your script. Never paste secrets into scripts, `.env` files, command-line arguments, URLs, or logs.
+- When storing or replacing a secret, pass it on standard input (`stdin`). For local reads of your own keys, use `cli.py keyman secret get <name> --raw` and keep `set +x` in Bash.
+- Let the Keyman CLI manage the RAM-only `/mnt/keyexchange` lifecycle. Never mount or persist it yourself.
+- Keep the two namespaces separate: your scripts use **Your Keys** (`keyman secret`); system-managed keys such as `forgejo_token` stay separate in the same encrypted vault.
+
 !!! note "For the assistant"
     - Store or replace: `POST /api/v1/storage/keyman-vault/set-a-named-value-into-the-keyman-vault-with-an-optional-about-note` with `name`, optional `about`, and `value`.
     - List: `POST /api/v1/storage/keyman-vault/list-the-user-managed-keys-in-the-secrets-register`. No PIN; entries contain only `name` and `about`.
     - Delete: `POST /api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register` with `name`.
     - Store and delete require the owner's explicit go-ahead. On loopback, use `flags.exousia.pin`; have the owner use the box's own prompt, never share a PIN or key in chat.
+    - Discover local CLI options with `cli.py keyman --help` and `/vault/keyman/keyman <subcommand> --help`.
     - Local script read only: `sudo /usr/local/sbin/agathodaimon/cli.py keyman secret get <name> --raw`. Keep stdout in the owner's local script, out of chat and logs. HTTP never returns secret values, and system keys stay hidden.
