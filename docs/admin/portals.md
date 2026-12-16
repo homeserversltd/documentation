@@ -27,3 +27,6 @@ If the name is already taken, the form asks you to pick another. If Admin Mode h
 ## Hide or delete a portal
 
 On a HomeServer, the eye on a tile hides or shows it. A portal you added has a **Delete portal** button, and the box asks you to confirm before it goes. The portals that come with your box can't be deleted.
+
+!!! note "For the assistant"
+    List portals with `GET /api/v1/portals`. Add or update one with `PUT /api/v1/portals/{slug}`, or delete an owner-added portal with `DELETE /api/v1/portals/{slug}`. Factory portals cannot be deleted. Never change portals without the owner's word; read the list again after a change.

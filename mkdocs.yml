@@ -40,25 +40,11 @@ nav:
       - Add or Remove a Portal: admin/portals.md
       - Your own tab: services/your-own-tab.md
       - 'Thyrsus: commit with your assistant': services/thyrsus.md
+  - How it works:
+    - Locking everyone else out: homeserver/certificates/security-best-practices.md
+    - Trust your HomeServer certificate: homeserver/certificates/index.md
   - Look up:
-    - Older pages, not yet checked:
-      - Platform overview: homeserver/old/platform-overview.md
-      - Physical Setup: homeserver/setup/setup-physical.md
-      - Network Access: homeserver/setup/setup-network.md
-      - Admin Authentication: homeserver/setup/setup-admin.md
-      - Security Configuration: homeserver/setup/setup-security.md
-      - System Verification: homeserver/setup/setup-verification.md
-      - Ongoing Management: homeserver/setup/setup-management.md
-      - Printer Setup: homeserver/admin/printer-setup.md
-      - Known Good Tabs: homeserver/resources/known-good-tabs.md
-      - Certificate Overview: homeserver/certificates/index.md
-      - Certificate Renewal: homeserver/certificates/renewal.md
-      - Certificate Troubleshooting: homeserver/certificates/troubleshooting.md
-      - Security Best Practices: homeserver/certificates/security-best-practices.md
-      - Platform (developers): homeserver/developers/index.md
-      - Configuration file: homeserver/developers/config.json.md
-      - Development Workflow: homeserver/developers/smb-development.md
-      - DVD Ripping Guide: homeserver/reference/dvd-ripping.md
+    - Configuration file: homeserver/developers/config.json.md
 - HomeSI:
   - Your HomeSI: homesi/index.md
   - Set up your HomeSI: homesi/start.md
