@@ -1,130 +1,18 @@
-# Vaultwarden Password Manager Guide
+# Vaultwarden
 
-## Official Resources & Support
+Vaultwarden gives your household a place on your HomeServer for a password vault. It works with compatible Bitwarden apps and browser extensions, so you can keep useful logins together instead of remembering each one.
 
-!!! info "Service-Specific Issues"
-    **Experiencing issues with Vaultwarden functionality?** Please create an issue ticket with the original developers so they can fix it for everyone. HomeServer LLC provides the integration and hosting platform only.
+## Open your vault
 
-### Official Links
-- **Original Project**: [Vaultwarden on GitHub](https://github.com/dani-garcia/vaultwarden)
-- **Maintainer**: [dani-garcia](https://github.com/dani-garcia)
-- **License**: GPL v3
-- **Official Documentation**: [Vaultwarden Documentation](https://github.com/dani-garcia/vaultwarden/wiki)
+On your home network, open [home.arpa](https://home.arpa) and choose the vault portal, or visit [vault.home.arpa](https://vault.home.arpa). Follow the app's prompts for your account.
 
-## Quick Access
+When a compatible app asks for a self-hosted server address, use `https://vault.home.arpa`. Away from home, connect through [Tailscale with split DNS](tailscale.md) to reach that same address.
 
-### Local Network Access
-- **Web Interface**: [https://vault.home.arpa](https://vault.home.arpa)
-- **Direct IP Access**: [https://vault.home.arpa](https://vault.home.arpa)
+!!! tip "Keep your vault safe"
+    Choose a strong master password you can remember, and do not share it in chat. Keep a separate backup of your vault and protect any export carefully.
 
-### Remote Access (via Tailscale)
-- **Remote URL**: [https://home.{YourTailnetNameHere}.ts.net/vault/](https://home.{YourTailnetNameHere}.ts.net/vault/)
+!!! info "Check the address"
+    If an app cannot connect, check its server address and your network connection. Your device also needs to trust your HomeServer's certificate.
 
----
-
-## Overview
-
-**Vaultwarden** is your secure, self-hosted password manager, fully compatible with Bitwarden clients. With Vaultwarden, you can safely store, organize, and access your passwords, notes, and other secrets from any device—web, mobile, or browser extension. Vaultwarden is seamlessly integrated into your HomeServer, so you always have secure, local access to your credentials.
-
----
-
-## 1. Accessing Vaultwarden
-
-- **Web Interface:**
-  - Open [https://vault.home.arpa](https://vault.home.arpa) in your browser.
-- **Remote Access:**
-  - Use [https://home.{YourTailnetNameHere}.ts.net/vault/](https://home.{YourTailnetNameHere}.ts.net/vault/) when connected via Tailscale.
-- **Portal Shortcut:**
-  - Find Vaultwarden in your HomeServer portal under "Password Manager" or "Vaultwarden".
-
----
-
-## 2. What Can You Do With Vaultwarden?
-
-- **Store Passwords & Secrets:**
-  - Save logins, secure notes, credit cards, and identities in your encrypted vault.
-- **Autofill & Generate Passwords:**
-  - Use browser extensions or mobile apps to autofill logins and generate strong passwords.
-- **Share Securely:**
-  - Share credentials with trusted users (if enabled by your admin).
-- **Access Anywhere:**
-  - Use the web app, mobile apps, or browser extensions—your vault is always available.
-- **Two-Factor Authentication:**
-  - Add an extra layer of security to your account.
-
----
-
-## 3. Using Vaultwarden
-
-- **Log In:**
-  - Open the web interface or your Bitwarden-compatible app.
-  - Set the server URL to `https://vault.home.arpa`.
-  - Enter your email and password. (Contact your admin if you need an account or password reset.)
-- **Add Items:**
-  - Click "Add Item" to save a new login, note, card, or identity.
-- **Organize:**
-  - Use folders, collections, and tags to keep your vault tidy.
-- **Autofill:**
-  - Install the Bitwarden browser extension and log in with your Vaultwarden credentials for one-click autofill.
-- **Mobile Access:**
-  - Use the Bitwarden app (Android/iOS) and set the server URL to your Vaultwarden instance.
-
----
-
-## 4. Integration with HomeServer
-
-- **Portal Integration:**
-  - Vaultwarden is available as a portal in your HomeServer dashboard for one-click access.
-- **Permissions:**
-  - Access is managed by HomeServer. Only authorized users can create or manage vaults.
-- **Portal configuration:**
-  - The portal list lives in `/etc/appliance/config.json` and is managed through Caduceus `/api/v1/portals`. See [Platform configuration](../developers/config.json.md).
-
----
-
-## 5. Security & Best Practices
-
-- **Strong Passwords:**
-  - Use the built-in password generator for all new logins.
-- **Enable 2FA:**
-  - Add two-factor authentication to your account for extra protection.
-- **Keep Your Vault Backed Up:**
-  - Regularly export your vault or ensure your HomeServer is backed up.
-- **Never Share Your Master Password:**
-  - Only you should know your master password.
-
----
-
-## 6. Troubleshooting
-
-- **Can't log in?**
-  - Contact your system administrator for account help or password reset.
-- **Browser extension not connecting?**
-  - Double-check the server URL and your credentials.
-- **Mobile app issues?**
-  - Ensure the app is set to use your Vaultwarden server URL.
-- **Forgot your master password?**
-  - For security, only you can reset your master password. Contact your admin for account recovery options.
-
----
-
-## 7. Advanced Features & Documentation
-
-- **Official Documentation:**
-  - [Vaultwarden Documentation](https://github.com/dani-garcia/vaultwarden/wiki)
-- **Bitwarden Clients:**
-  - [Bitwarden Apps & Extensions](https://bitwarden.com/download/)
-- **Admin Panel:**
-  - If enabled, access at `/admin` with your admin token (ask your admin for details).
-
----
-
-## 8. Credits & Attribution
-
-**Vaultwarden** is an open-source project created and maintained by the Vaultwarden community. We extend our sincere gratitude to the original authors and contributors for their excellent work.
-
-This HomeServer integration builds upon the excellent foundation provided by the Vaultwarden project, adapting it for seamless integration with our platform while maintaining full compatibility with the original software.
-
----
-
-**Your passwords, always safe, always with you.**
+!!! note "For the assistant"
+    Vaultwarden is at `https://vault.home.arpa`. Never ask for or disclose vault credentials or secret entries. Ask before changing accounts; see [HomeServer configuration](../developers/config.json.md) for portal settings.

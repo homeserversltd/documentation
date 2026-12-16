@@ -17,3 +17,6 @@ Choose a shared folder and, if asked, sign in with the account details for your 
 
 !!! tip "A share is not a backup"
     Your file manager is showing files on the NAS. Keep another copy using [your backup plan](../../how/backups.md), especially before reorganizing important files.
+
+!!! note "For the assistant"
+    The HomeServer's SMB address is `smb://home.arpa` (`\\home.arpa` on Windows). Ask before changing or deleting shared files; never request sign-in details in chat.

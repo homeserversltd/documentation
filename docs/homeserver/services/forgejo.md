@@ -8,10 +8,13 @@ Forgejo gives your household a home for Git projects on your own HomeServer. Thi
 2. Sign in with your own Forgejo account, or follow the screen's first-run prompts if you are setting it up.
 3. Create a repository and choose private visibility when you want to keep a project to yourself or invited collaborators.
 
-At first boot, your HomeServer creates its own local Forgejo access token and stores it encrypted in its Keyman vault. Learn more about [your vault and keys](../../how/keys.md) and [using Forgejo with Thyrsus](../../services/thyrsus.md).
+At first boot, your HomeServer creates its own local Forgejo access token and stores it in your box's encrypted vault. Learn more about [your vault and keys](../../how/keys.md) and [using Forgejo with Thyrsus](../../services/thyrsus.md).
 
 !!! tip "Private does not mean backed up"
     A repository on your HomeServer still needs a separate copy. See [how your backups work](../../how/backups.md) for the bigger picture.
 
 !!! example "Try it"
     Start a small private repository for a household project. Add a note, make a change, and explore its history to see how Git remembers each version.
+
+!!! note "For the assistant"
+    Forgejo is at `https://git.home.arpa`. Ask before creating or changing a repository; never request or disclose access tokens in chat.

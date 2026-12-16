@@ -10,3 +10,6 @@ Open [home.arpa](https://home.arpa), enter **Admin Mode**, and use the DNS contr
 
 !!! tip "Keep the welcome mat useful"
     DNS filtering works on domain names, not on every piece of a page. Some ads share a domain with content you want, and some apps use their own DNS settings.
+
+!!! note "For the assistant"
+    DNS filtering applies to devices using the HomeServer's DNS. Ask before changing DNS settings, and verify the result.
