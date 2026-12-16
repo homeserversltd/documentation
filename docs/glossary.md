@@ -21,7 +21,7 @@ Every craft has a few favorite names. Here are the ones you will meet around you
 :   The three core parts of your box that always travel together during an update: Caduceus, the staff, and your screen. Because they move as one set, your box never ends up half-old and half-new. See [Three parts update together](how/pinned-set.md).
 
 **Portal**
-:   A tile on your home dashboard that opens a service, app, or webpage in one click. See [Add or Remove a Portal](admin/portals.md).
+:   A tile on your HomeServer or HomeSI home dashboard that opens a service, app, or webpage in one click.
 
 **Profile**
 :   Which kind of box you have: HomeServer, HomeSI, or HomeTV. Your box automatically shows you the manual pages written for its profile.
