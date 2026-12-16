@@ -15,6 +15,8 @@ Passwords and API keys are easier to care for when they have a safe home. Your H
 
 The list shows names and notes, not the saved values. Enter secrets directly into the box's own screen, not into a conversation with your assistant.
 
+The same encrypted Keyman vault also holds system-managed keys, such as the box's Forgejo access token `forgejo_token`. These stay separate from your **Your Keys** list and cannot be read with `keyman secret get`.
+
 ## Change your admin password
 
 In **Admin → System → Secrets & Access**, choose **Admin Password**. Enter the current password, your new password, and its confirmation in the screen's fields, then choose **Update Password**. The screen reports whether the update succeeded.

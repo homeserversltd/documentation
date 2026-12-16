@@ -2,7 +2,7 @@
 
 Say you have a little script that fetches the morning forecast. It needs an API key, but the script itself doesn't need to carry the secret. Give the key a name like `garden_weather` and keep it in your box's encrypted vault instead of pasting it into a script or a plain-text `.env` file. Think of the vault as a locked drawer: your script keeps the label, not what's inside.
 
-This works the same way on HomeServer, HomeSI, and HomeTV. Your keys live alongside the box's internal keys in the vault, but the two sets stay separate. You can see and use only the keys you added.
+This works the same way on HomeServer, HomeSI, and HomeTV. Your keys live in the same encrypted Keyman vault as system-managed keys, such as the box's Forgejo access token `forgejo_token`. System-managed keys stay separate from your **Your Keys** list and cannot be read with `keyman secret get`. You can see and use only the keys you added.
 
 !!! info "What's happening under the hood"
     When you store a key, your box encrypts it into `/vault/.keys/<name>.key`. Its register keeps the name and optional description, never the secret itself.

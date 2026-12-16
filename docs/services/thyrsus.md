@@ -19,7 +19,9 @@ assistant runs. Replace `<what changed>` with a short description of your change
 
 On HomeSI, make a token in your HomeServer's Forgejo under **Settings → Applications**.
 Paste it into the HomeSI website field **Your HomeServer's Forgejo token**, not into
-chat. To check the connection, run:
+chat. Saving it keeps it encrypted in the box's Keyman vault, never in a plaintext
+file. HTTP never returns the token. Local tools take it briefly into memory only
+when needed, then clear the temporary exchange. To check the connection, run:
 
 ```bash
 sudo /usr/local/sbin/agathodaimon/cli.py thyrsus forge
