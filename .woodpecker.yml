@@ -126,10 +126,6 @@ steps:
 
         budget=300
         delay=5
-        if [ "$${WUKONG_BOOTSTRAP_PROOF:-}" = 1 ]; then
-          budget=4
-          delay=1
-        fi
         deadline=$(($(date +%s) + budget))
         run_git() {
           remaining=$((deadline - $(date +%s)))
