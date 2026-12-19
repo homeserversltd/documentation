@@ -19,6 +19,7 @@ nav:
     - Jellyfin: homeserver/services/jellyfin.md
     - Navidrome: homeserver/services/navidrome.md
     - Piwigo: homeserver/services/piwigo.md
+    - Recipya: homeserver/services/recipya.md
     - Vaultwarden: homeserver/services/vaultwarden.md
     - File Browser: homeserver/services/filebrowser.md
     - Calibre Web: homeserver/services/calibreweb.md

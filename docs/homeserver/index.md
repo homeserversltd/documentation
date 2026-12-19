@@ -32,6 +32,7 @@ Everything below runs privately inside your house:
 - [Jellyfin](services/jellyfin.md) — your personal cinema for movies and TV shows
 - [Navidrome](services/navidrome.md) — your music library, ready to stream anywhere at home
 - [Piwigo](services/piwigo.md) — your family photo albums, organized the way you like
+- [Recipya](services/recipya.md) — keep your household recipes together
 - [Vaultwarden](services/vaultwarden.md) — your private password vault, synced across your devices
 - [File Browser](services/filebrowser.md) — browse, upload, and share files right from a web browser
 - [Calibre Web](services/calibreweb.md) — your personal ebook shelf
