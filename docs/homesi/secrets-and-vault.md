@@ -15,7 +15,7 @@ Passwords and API keys are easier to care for when they have a safe home. Your H
 
 The list shows names and notes, not the saved values. Enter secrets directly into the box's own screen, not into a conversation with your assistant.
 
-The same encrypted Keyman vault also holds system-managed keys, such as the box's Forgejo access token `forgejo_token`. These stay separate from your **Your Keys** list and cannot be read with `keyman secret get`.
+The same encrypted Keyman vault also holds system-managed keys, such as the box's Forgejo access token `forgejo_token`. These stay separate from your **Your Keys** list and cannot be read with `keyman secret get` or injected with `keyman secret run`.
 
 ## Change your admin password
 
@@ -29,6 +29,8 @@ In **Admin → System → Secrets & Access**, choose **Admin Password**. Enter t
 
 !!! note "For the assistant"
     List names and notes with `storage/keyman-vault/list-the-user-managed-keys-in-the-secrets-register`; store or replace with `storage/keyman-vault/set-a-named-value-into-the-keyman-vault-with-an-optional-about-note`; remove with `storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register`. Change the admin password with `storage/keyman-vault/set-the-keyman-admin-password-from-an-old-password-to-a-new-password`. Related routes: `keyman/admin-password`, `keyman/secret`, `storage/vault/status`, `storage/vault/unlock`, `storage/vault/auto-decrypt`, `storage/vault/policy/read`, `storage/vault/policy/write`. Mutations require the owner's explicit request and appropriate attendance. The owner enters credentials directly in the box's screen. Never ask for, read back, print, or log secret values, passwords, or PINs.
+
+    For user-managed (`builtin: false`) keys, use `sudo -n /usr/local/sbin/agathodaimon/cli.py keyman secret run <name> <ENV_VAR> -- <cmd...>` blindly, never `secret get`. The key enters only the child command's `$ENV_VAR`, and stdout and stderr are scrubbed; never see or print secret bytes.
 
 ## See also
 

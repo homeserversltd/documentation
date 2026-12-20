@@ -87,14 +87,14 @@ To store or replace a value, the script sends it to the CLI on standard input; t
 
 ## Use a key in your own script
 
-Run your script on the box where you stored the key, from an account that can use `sudo`. The `--raw` option gives your script just the value, with no JSON wrapper or added newline. Both examples hand it to `./fetch-forecast` on standard input. Replace that program with one you control that reads its key from standard input without printing or saving it.
+Run your script on the box where you stored the key, from an account that can use `sudo`. The root-only local CLI command `keyman secret get <name>` writes the exact secret bytes, with no JSON wrapper or trailing newline. Both examples hand the value to `./fetch-forecast` on standard input. Replace that program with one you control that reads its key from standard input without printing or saving it.
 
 === "Bash"
     ```bash
     #!/usr/bin/env bash
     set +x  # Keep shell tracing from printing the value.
     set -o pipefail
-    weather_key=$(sudo /usr/local/sbin/agathodaimon/cli.py keyman secret get garden_weather --raw) || exit 1
+    weather_key=$(sudo /usr/local/sbin/agathodaimon/cli.py keyman secret get garden_weather) || exit 1
     printf '%s' "$weather_key" | ./fetch-forecast
     ```
 
@@ -104,15 +104,27 @@ Run your script on the box where you stored the key, from an account that can us
 
     weather_key = subprocess.run(
         ["sudo", "/usr/local/sbin/agathodaimon/cli.py", "keyman", "secret", "get",
-         "garden_weather", "--raw"],
+         "garden_weather"],
         check=True,
         stdout=subprocess.PIPE,
     ).stdout
     subprocess.run(["./fetch-forecast"], input=weather_key, check=True)
     ```
 
+Bash command substitution removes trailing newline bytes from a value; use the Python example if those bytes matter.
+
 !!! tip "Change the value, not the script"
     When your weather service gives you a new key, replace the value on screen under the same `garden_weather` name. The next time either script runs, it picks up the new value. No script edits needed.
+
+## Run a command with a key (`keyman secret run`)
+
+You can also let the box hand your key directly to one local command, without your script reading the value first:
+
+```bash
+sudo /usr/local/sbin/agathodaimon/cli.py keyman secret run garden_weather WEATHER_KEY -- sh -c 'curl -sS -H "Authorization: Bearer $WEATHER_KEY" https://example.invalid/forecast'
+```
+
+The runner puts the key in `$WEATHER_KEY` in the child command's environment only and drops back to the invoking user's privileges. It scrubs echoed secret values from the child's standard output and standard error. Choose a command you trust to use the key safely; it can still send the key to the service it contacts.
 
 ## Press `--help` on the box
 
@@ -136,7 +148,7 @@ sudo /vault/keyman/keyman <subcommand> --help
 ## Rules for integrated scripts
 
 - Keep only the key's label in your script. Never paste secrets into scripts, `.env` files, command-line arguments, URLs, or logs.
-- When storing or replacing a secret, pass it on standard input (`stdin`). For local reads of your own keys, use `cli.py keyman secret get <name> --raw` and keep `set +x` in Bash.
+- When storing or replacing a secret, pass it on standard input (`stdin`). For local reads of your own keys, use `cli.py keyman secret get <name>` and keep `set +x` in Bash; to hand a key directly to a child command, use `keyman secret run`.
 - Let the Keyman CLI manage the RAM-only `/mnt/keyexchange` lifecycle. Never mount or persist it yourself.
 - Keep the two namespaces separate: your scripts use **Your Keys** (`keyman secret`); system-managed keys such as `forgejo_token` stay separate in the same encrypted vault.
 
@@ -146,4 +158,4 @@ sudo /vault/keyman/keyman <subcommand> --help
     - Delete: `POST /api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register` with `name`.
     - Store and delete require the owner's explicit go-ahead. On loopback, use `flags.exousia.pin`; have the owner use the box's own prompt, never share a PIN or key in chat.
     - Discover local CLI options with `cli.py keyman --help` and `/vault/keyman/keyman <subcommand> --help`.
-    - Local script read only: `sudo /usr/local/sbin/agathodaimon/cli.py keyman secret get <name> --raw`. Keep stdout in the owner's local script, out of chat and logs. HTTP never returns secret values, and system keys stay hidden.
+    - Use a user-managed (`builtin: false`) key blindly with `sudo -n /usr/local/sbin/agathodaimon/cli.py keyman secret run <name> <ENV_VAR> -- <cmd...>`. The key enters only the child's environment as `$ENV_VAR`, and echoes in stdout and stderr are scrubbed. Never use `secret get`: it is root-only and refused to the assistant. Never see, print, or log secret bytes. HTTP never returns secret values, and system keys stay hidden.
