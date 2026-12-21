@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <title>HomeServer Setup Guide</title>
 <link rel="stylesheet" href="../theme.css">
+<style>@media print { .page { break-after: page; } .page:last-child { break-after: auto; } }</style>
 </head>
 <body>
 <main>
@@ -50,10 +51,10 @@
 <h1>Your media, your library</h1>
 <section><h2>Movie night and music</h2>
 <p><strong>Jellyfin</strong> brings your movies and TV together. Put your media in <strong>/mnt/nas/media</strong>, then open Jellyfin from your dashboard to explore your library.</p>
-<p><strong>Navidrome</strong> makes your music collection a personal radio shelf. Its music lives in <strong>/mnt/nas/music</strong>; open the music portal to listen.</p></section>
+<p><strong>Navidrome</strong> makes your music collection a personal radio shelf. Its music lives in <strong>/mnt/nas/music</strong>; open the music portal to listen. Initially sign in as <strong>admin</strong> with the Factory Access Key on your unit’s sticker.</p></section>
 <section><h2>Photos and books</h2>
-<p><strong>Piwigo</strong> gives family photos a home in <strong>/mnt/nas/photos</strong>. Open its portal to organize and enjoy albums.</p>
-<p><strong>Calibre Web</strong> lets you browse your ebook collection. Keep your books in <strong>/mnt/nas/books</strong> and open the books portal.</p></section>
+<p><strong>Piwigo</strong> gives family photos a home in <strong>/mnt/nas/photos</strong>. Open its portal to organize and enjoy albums. Initially sign in as <strong>owner</strong> with the Factory Access Key on your unit’s sticker.</p>
+<p><strong>Calibre Web</strong> lets you browse your ebook collection. Keep your books in <strong>/mnt/nas/books</strong> and open the books portal. Initially sign in as <strong>admin</strong> with the Factory Access Key on your unit’s sticker.</p></section>
 <section><h2>A tidier collection</h2>
 <p><strong>Linker</strong> is a hardlink organizer for your NAS. A hardlink lets more than one name refer to the same file without making a second full copy. Explore its controls when you are ready to organize; keep a separate backup before changing a collection.</p></section>
 <div class="callout"><strong>Try it:</strong> Add a favorite item, open its service, and give the library a moment to notice it. Your collection can grow at your own pace.</div>
@@ -62,7 +63,7 @@
 <h1>Your everyday cloud</h1>
 <section><h2>Private things, close to home</h2>
 <p><strong>Vaultwarden</strong> is a password manager for your household. Open its portal and follow its account setup prompts; enter private details only into the service itself.</p>
-<p><strong>File Browser</strong> lets you browse and manage files through a web browser. It is a handy front door when you want to find a document without remembering a network path.</p></section>
+<p><strong>File Browser</strong> lets you browse and manage files through a web browser. It is a handy front door when you want to find a document without remembering a network path. Initially sign in as <strong>owner</strong> with the Factory Access Key on your unit’s sticker.</p></section>
 <section><h2>Make and share</h2>
 <p><strong>Forgejo</strong> gives your projects a home for Git repositories. Open <strong>https://git.home.arpa</strong> on your home network to begin.</p>
 <p><strong>Agora / Matrix</strong> brings household chat together. Open the chat portal and follow its sign-in and room prompts to talk with the people you invite.</p></section>

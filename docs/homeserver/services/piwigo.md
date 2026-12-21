@@ -4,7 +4,9 @@ Piwigo gives your household a gallery for the photos you want to enjoy together.
 
 ## Open your gallery
 
-On your home network, open [home.arpa](https://home.arpa) and choose the photos portal, or visit [piwigo.home.arpa](https://piwigo.home.arpa) directly. Follow the app's prompts to sign in or complete its first-time setup.
+On your home network, open [home.arpa](https://home.arpa) and choose the photos portal, or visit [photos.home.arpa](https://photos.home.arpa) directly.
+
+Use `owner` as your username. Your initial password is your HomeServer's factory access key, printed on the sticker on your device. If you have changed your Piwigo password, use the one you chose instead.
 
 Away from home, connect through [Tailscale with split DNS](tailscale.md) to use the same address.
 
@@ -15,4 +17,4 @@ Away from home, connect through [Tailscale with split DNS](tailscale.md) to use 
     Make albums for occasions or people and review their visibility before sharing them with others.
 
 !!! note "For the assistant"
-    Piwigo is at `https://piwigo.home.arpa`. Ask before uploading, deleting, or sharing photos. Portal configuration is described in [HomeServer configuration](../developers/config.json.md).
+    Piwigo is at `https://photos.home.arpa`; the initial username is `owner`. Ask before uploading, deleting, or sharing photos. Never request or disclose credentials in chat. Portal configuration is described in [HomeServer configuration](../developers/config.json.md).

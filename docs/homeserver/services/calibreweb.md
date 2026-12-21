@@ -4,7 +4,9 @@ Calibre Web gives your household a shelf for e-books on your HomeServer. Browse 
 
 ## Open your library
 
-On your home network, open [home.arpa](https://home.arpa) and choose the books portal, or visit [books.home.arpa](https://books.home.arpa) directly. Follow the app's first-run prompts if it asks you to set up an account or library.
+On your home network, open [home.arpa](https://home.arpa) and choose the books portal, or visit [books.home.arpa](https://books.home.arpa) directly.
+
+Use `admin` as your username. Your initial password is your HomeServer's factory access key, printed on the sticker on your device. If you have changed your Calibre Web password, use the one you chose instead. Your library at `/mnt/nas/books` is already connected.
 
 When you are away, connect through [Tailscale with split DNS](tailscale.md) to use the same home address.
 
@@ -15,4 +17,4 @@ When you are away, connect through [Tailscale with split DNS](tailscale.md) to u
     Your books and their catalog are worth backing up together. See [how your backups work](../../how/backups.md) before making major changes.
 
 !!! note "For the assistant"
-    The library address is `https://books.home.arpa`. Ask before changing the library or accounts, and never request or disclose credentials in chat.
+    The library address is `https://books.home.arpa`; the initial username is `admin`. Ask before changing the library or accounts, and never request or disclose credentials in chat.
