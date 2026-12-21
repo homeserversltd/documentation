@@ -13,10 +13,10 @@ First connect your computer to your home network and make sure your [storage is 
 === "Linux"
     In your file manager's network or server connection field, enter `smb://home.arpa`.
 
-Choose a shared folder and, if asked, sign in with the account details for your share. Never share them in a chat.
+Choose a shared folder and, if asked, sign in with username `owner`. Your initial password is your HomeServer's factory access key, printed on the sticker on your device. If you changed your password, use the one you chose instead. Never share your sign-in details in a chat.
 
 !!! tip "A share is not a backup"
     Your file manager is showing files on the NAS. Keep another copy using [your backup plan](../../how/backups.md), especially before reorganizing important files.
 
 !!! note "For the assistant"
-    The HomeServer's SMB address is `smb://home.arpa` (`\\home.arpa` on Windows). Ask before changing or deleting shared files; never request sign-in details in chat.
+    The HomeServer's SMB address is `smb://home.arpa` (`\\home.arpa` on Windows); the initial username is `owner` and the initial password is the factory access key on the device sticker. Ask before changing or deleting shared files; never request or disclose credentials in chat.

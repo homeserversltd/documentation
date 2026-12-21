@@ -4,7 +4,7 @@ Yarr gathers updates from websites you follow into one reading list on your Home
 
 ## Open your reading list
 
-On your home network, open [home.arpa](https://home.arpa) and choose the RSS portal, or visit [rss.home.arpa](https://rss.home.arpa) directly. Follow any sign-in prompts shown by the app.
+On your home network, open [home.arpa](https://home.arpa) and choose the RSS portal, or visit [rss.home.arpa](https://rss.home.arpa) directly. Yarr opens on your home network with no separate sign-in required.
 
 Away from home, connect through [Tailscale with split DNS](tailscale.md) to use the same address.
 
@@ -15,4 +15,4 @@ Away from home, connect through [Tailscale with split DNS](tailscale.md) to use 
     If a feed stops updating, check that its address still works and that the original site is reachable. Some sites change or retire their feeds.
 
 !!! note "For the assistant"
-    Yarr is at `https://rss.home.arpa`. Ask before changing subscriptions or deleting reading data, and never request sign-in details in chat.
+    Yarr is at `https://rss.home.arpa` and requires no separate sign-in on the home network. Ask before changing subscriptions or deleting reading data, and never request sign-in details in chat.

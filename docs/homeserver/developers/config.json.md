@@ -19,3 +19,6 @@ The slug comes from the portal's name: lowercase it and replace each run of non-
 Portals that came with your box are native: their names are recorded in the factory mirror, and they cannot be deleted. A portal is a link; adding one does not install the service behind it.
 
 The old `homeserver.json` is retired and does not exist on current HomeServer appliances.
+
+!!! note "For the assistant"
+    `/etc/appliance/config.json` is the mutable configuration; `/etc/appliance/config.factory` is the immutable factory mirror. Use the available controls or Caduceus doors rather than hand-editing the live configuration.

@@ -5,7 +5,7 @@ Forgejo gives your household a home for Git projects on your own HomeServer. Thi
 ## Open your workshop
 
 1. On your home network, open [git.home.arpa](https://git.home.arpa).
-2. Sign in with your own Forgejo account, or follow the screen's first-run prompts if you are setting it up.
+2. Sign in with username `owner`. Your initial password is your HomeServer's factory access key, printed on the sticker on your device. If you changed your Forgejo password, use the one you chose instead.
 3. Create a repository and choose private visibility when you want to keep a project to yourself or invited collaborators.
 
 At first boot, your HomeServer creates its own local Forgejo access token and stores it in your box's encrypted vault. Learn more about [your vault and keys](../../how/keys.md) and [using Forgejo with Thyrsus](../../services/thyrsus.md).
@@ -17,4 +17,4 @@ At first boot, your HomeServer creates its own local Forgejo access token and st
     Start a small private repository for a household project. Add a note, make a change, and explore its history to see how Git remembers each version.
 
 !!! note "For the assistant"
-    Forgejo is at `https://git.home.arpa`. Ask before creating or changing a repository; never request or disclose access tokens in chat.
+    Forgejo is at `https://git.home.arpa`; the initial username is `owner`. Ask before creating or changing a repository; never request or disclose credentials or access tokens in chat.
