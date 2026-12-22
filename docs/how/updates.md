@@ -6,6 +6,8 @@ Your box stays fresh through one calm, predictable update keeper named **Harmoni
 
 Out of the box, automatic updates start **off** until you choose to turn them on. You can flip automatic updates on in your box's settings, or run a one-time update whenever the mood strikes.
 
+Curious about the pace and safety net for updates? Learn about [Safe mode and Developer mode](update-modes.md).
+
 ## What happens when an update runs
 
 ```text
@@ -24,7 +26,7 @@ Out of the box, automatic updates start **off** until you choose to turn them on
 - **Your files are off-limits.** Your movies, music, photos, documents, and backups are never touched or deleted by an update.
 
 !!! info "What's happening under the hood"
-    Harmonia treats every update as an all-or-nothing check. If anything along the way hits a snag — like a dropped internet connection — your box stays right on the working version you already had, ready to try again later.
+    In Safe mode, protected parts have an automatic rollback if an update hits a snag. Developer mode follows the newest releases without that automatic rollback.
 
 !!! note "For the assistant"
     1. Read the current update state with `update/status`.

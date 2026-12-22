@@ -39,6 +39,7 @@ nav:
 - How it works:
   - One door for every button: how/one-door.md
   - Updates: how/updates.md
+  - Safe mode and Developer mode: how/update-modes.md
   - Three parts update together: how/pinned-set.md
   - Your PIN: how/pin.md
   - Your own keys: how/keys.md
