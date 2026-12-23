@@ -4,7 +4,7 @@ Settings is your home's control room for the screen. Open it from the app launch
 
 ## Look & Screen
 
-**Displays** handles picture size, resolution, HDR and adaptive sync when supported. **Appearance** and **Fonts** help make the desktop comfortable to read; **Notifications** lets you choose how interruptions appear. See [Display and projector](display-and-projector.md).
+**Displays** handles picture size, resolution, HDR and adaptive sync when supported. **Appearance** and **Fonts** help make the desktop comfortable to read; **Notifications** lets you choose how interruptions appear. See [Display and projector](display-and-projector.md) and [Custom themes and wallpapers](../how/custom-themes.md).
 
 ## Sound & Input
 

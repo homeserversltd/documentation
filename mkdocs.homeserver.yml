@@ -5,6 +5,7 @@ site_name: Your HomeServer manual
 exclude_docs: |
   /homesi/
   /hometv/
+  /how/custom-themes.md
 extra_javascript:
   - assets/front-homeserver.js
 nav:
