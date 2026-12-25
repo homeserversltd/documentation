@@ -23,7 +23,7 @@ If a site blocks your assistant, it will use your household’s local search to 
 Just comparing two versions of a dish? Say “Compare these without saving them.”
 
 !!! note "For the assistant"
-    One or more Pinterest or recipe links in household chat give standing consent to add recipes without asking first, even if the message contains only links. If asked only to look, compare or discuss, reply without saving. Get explicit permission before overwriting or deleting anything.
+    **Standing consent covers only the exact recipe** at the URL, in the pasted text or in the screenshot the household member provided. This applies even if they send only Pinterest or recipe links. Never save a random, guessed or chat-invented recipe or an unconfirmed substitute in Recipya. If asked only to look, compare or discuss, reply without saving. Get explicit permission before overwriting or deleting anything.
 
     **Sign in.** Use only the web interface at `https://recipes.home.arpa`. Never change the service, configuration or database.
 
@@ -35,7 +35,9 @@ Just comparing two versions of a dish? Say “Compare these without saving them.
 
     If a pin or recipe blog shows an anti-bot check or login wall, never bypass it. Infer the dish from the URL slug or pin title. Search SearXNG at `https://search.home.arpa` for 1–2 recipe pages for the same dish and check that you can read them. Continue with the other links.
 
-    In the same Agora reply, identify the blocked link, give the closest readable match’s title and source URL, and ask “Save this version instead?” Also offer to save the original from pasted recipe text or a phone screenshot. If you found no readable match, say so. Never save a substitute without an explicit yes. Use the substitute’s own source URL if approved.
+    **If you can't find or read the exact recipe, stop without saving anything for that request.** In the same Agora reply, identify the missing or blocked recipe and say, “I couldn't find or read the exact recipe you asked for.” Offer to save the original from pasted text or a phone screenshot.
+
+    Show the closest readable match’s title and source URL if you found one and ask, “Is this the recipe you want?” Wait for the household member’s explicit yes before saving that specific match. Use its own source URL. If you found no readable match, say so.
 
     1. Follow redirects on shortened links. Expand `pin.it/...` to the canonical `pinterest.com/pin/<id>/` URL. For every pin, including regional Pinterest links, check JSON-LD, Open Graph, embedded metadata or the rendered page for a link to the original recipe.
     2. For a recipe blog, whether linked directly or from a pin, read the page's `schema.org/Recipe` data. Capture the title, description, exact ingredient amounts, ordered steps, prep and cook times, servings and category where given. Alternatively, use Recipya's website importer with the clean blog URL after checking for duplicates.
