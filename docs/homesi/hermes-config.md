@@ -51,6 +51,24 @@ If you prefer to open the file directly in a terminal editor, run the editor as 
 !!! tip "Avoid editing as `root`"
     Use `sudo -u hermes -H` rather than plain `sudo` (as `root`). Editors that save by writing a temporary file and renaming it can leave `config.yaml` owned by `root:root`, which locks Hermes out of his own file.
 
+## Concurrent runs cap (API server)
+
+The local HTTP API server is off by default on your HomeSI. If you turn it on, Hermes handles up to **10** API runs at a time by default. If all the slots are busy, a request to start another run gets HTTP `429` (`Too many concurrent runs (max N)`). Wait for a run to finish, then try again.
+
+To see the current limit, run:
+
+```sh
+hermes config get gateway.api_server.max_concurrent_runs
+```
+
+Use `hermes config set gateway.api_server.max_concurrent_runs <number>` to save a different limit. For example, to set the limit to 8:
+
+```sh
+hermes config set gateway.api_server.max_concurrent_runs 8
+```
+
+If the API server is already running when you change the limit, Hermes restarts it to apply the new setting. Set the limit to `0` to remove the cap. A higher limit lets more runs start at once, but they still share the same hardware and model capacity, so each run may take longer.
+
 ## Where Hermes keeps his files
 
 | Path | What it holds |
@@ -72,6 +90,7 @@ Rather than fighting those resets, your HomeSI keeps `hermes:hermes` ownership i
     - From the `owner` account, `/usr/local/bin/hermes` wraps `sudo -n -H -u hermes -- /usr/local/bin/hermes "$@"`.
     - For direct file access from `owner`, use `sudo -n -u hermes -H <command> /home/hermes/.hermes/config.yaml` (never `~/.hermes/...`, because `hermes` cannot traverse `0700 /home/owner`).
     - Verify the active path with `hermes config path`. Never print or log secrets from `/home/hermes/.hermes/.env` or `auth.json`.
+    - Change `gateway.api_server.max_concurrent_runs` with `hermes config set` (default `10`; `0` disables the cap).
 
 ## See also
 
