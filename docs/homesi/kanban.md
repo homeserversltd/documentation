@@ -1,45 +1,47 @@
 # Task board (Kanban)
 
-The makers of Hermes and the maker of HomeSI have two different visions for a Kanban task board. Hermes takes a serious, advanced approach: a team of specialist agents can share the work. HomeSI takes a simple, straightforward approach: one worker handles the tasks, with a gatekeeper helping keep each card clear. Your box lets you choose either approach, or turn automatic management off entirely.
+Your task board holds cards for jobs your assistant can take on. **HomeSI Orchestrator** works like a front desk: it checks that the job is clear, then hands it to your main assistant. **Hermes Built-in** lets a team of specialist assistants pick up work and hand it to each other. Choose **Off** if you’d rather move cards and start work yourself.
 
-```text
-                         HomeSI Orchestrator             Hermes Built-in
-Trigger                  Board changes and deadlines     Gateway tick, normally 60 seconds
-Profiles                 One default worker;             Multiple named specialists
-                         orchestrator checks cards
-Card discipline          Clear Four-D brief;             Multi-role pipelines, tenants,
-                         keep the same cards             and separate workspaces
-Best fit                 A straightforward task list     A collaborating specialist team
-```
+| | HomeSI Orchestrator | Hermes Built-in | Off |
+| --- | --- | --- | --- |
+| Big idea | One main assistant, with a separate card checker. | A team of specialists that can hand work to each other. | You run the board yourself. |
+| When it wakes up | Responds to board changes or a job timing out. No regular polling. | Checks all active boards every 60 seconds by default. | Never checks for work on its own. |
+| Before work starts | Checks new or unclear cards and fills in what it can. | Sends ready cards straight to the assigned specialist, without a separate check. | You decide when a card is ready. |
+| Who does the work | Your main assistant. | The specialist profile assigned to the card. | You start the work when you want it done. |
+| Your card list | Keeps your cards intact and starts eligible follow-ups once the work they depend on is done. | Specialists can create and link cards for each other. | The cards stay where you put them. |
+| Stuck or blocked work | Frees up work that times out so it can be picked up again. Blocked cards wait for you to unblock them. | Can block a card after repeated failures to start its worker. | You decide whether to retry or unblock a card. |
+| Pick this if… | You want one assistant and help getting cards ready. | You want different assistants to handle different parts of a job. | You want nothing to start unless you ask. |
 
-## Choose what suits your household
+## What happens when you add a card?
 
-- **HomeSI Orchestrator** is the default when your HomeSI is born. It listens for board activity instead of polling on a timer, and uses your `default` Hermes profile for worker execution. A separate `orchestrator` profile helps prepare and check cards rather than doing the work itself.
-- **Hermes Built-in** is the upstream Hermes manager. It sweeps all boards on a periodic gateway tick, normally every 60 seconds, and can route work to named specialist profiles with their own persistent memories. It supports soft tenant namespaces, task workspaces, and `kanban_*` tools for coordination. Repeated worker spawn failures can automatically block a card.
-- **Off** turns both automatic managers off. Your cards stay on the board for you to manage manually.
+### HomeSI Orchestrator
 
-!!! info "A clear card is easier to work on"
-    The HomeSI Orchestrator checks a card's Four-D brief: its destination, definition, doubt or proof, and what done looks like. It is instructed to keep the same cards rather than splitting them behind your back. The manager can reclaim timed-out runs and release eligible child cards after their parents finish. Blocked cards stay held until you explicitly unblock them.
+This is the default on a new HomeSI. Say you add a card called “Sort the holiday photos.” A separate card checker can fill in details it can establish and hold the card if something is still unclear. Once the card is ready, your main assistant does the work. The checker works on your original card rather than splitting it into smaller tasks. If you’ve already linked a follow-up card, it can become ready once the work it depends on is finished.
 
-!!! tip "Pick the shape that feels right"
-    If you want a simple list with one worker, start with HomeSI Orchestrator. If you want to organize specialists and their handoffs, explore Hermes Built-in. You can change your choice later.
+!!! tip "Give the checker a clear starting point"
+    Say what you want, what’s in or out of bounds, what still needs answering, and how you’ll know the job is done. For example: “Find duplicates in the July photo folder. Leave the originals alone and give me a list to review before anything is deleted.”
+
+### Hermes Built-in
+
+Mark the card ready and assign it to the specialist you want. On its next scheduled check, Hermes can send the card straight to that specialist without looking it over first. Each specialist profile has its own memory and can work in a separate workspace. For example, one assistant could make a list of likely duplicate photos, then create and link a review card for a second assistant.
+
+### Off
+
+Adding a card puts it on the board, but neither automatic manager picks it up. You can still use the board as a list, move cards yourself, or start work manually when you’re ready.
 
 ## Switch modes on your HomeSI
 
-The Task board automation control comes with a HomeSI update. If you don't see it yet, the on-screen switch is not available on your box yet.
+1. Open **Admin Mode**, then go to the **SI** tab.
+2. In the **Assistant** card, click **Settings…**.
+3. Under **Task board**, choose **HomeSI Orchestrator**, **Hermes Built-in**, or **Off**.
+4. Enter your PIN if prompted. Your selection starts saving right away. When you switch between the two automatic modes, HomeSI turns the previous one off before turning the new one on. Check the displayed status to confirm your choice.
 
-1. Open **Admin Mode**, then **SI**.
-2. Find **Task board automation**.
-3. Choose **HomeSI Orchestrator**, **Hermes Built-in**, or **Off**.
-4. Click **Save** and enter your PIN if prompted.
-5. Check the displayed status to see the selected mode.
-
-Each switch stops the outgoing manager before starting the incoming one. If the status ever shows **Mixed**, choose a mode and click **Save** to reconcile it.
-
-!!! note "For the assistant"
-    Change the manager only at the owner's request. The PIN-gated `POST /api/v1/hermes/kanban/manager` accepts `{}` to read `position`, `dispatch_in_gateway`, and `routine_enabled` from the final `after` stage of the chord receipt. To switch, send `{"position": "ours"}`, `{"position": "theirs"}`, or `{"position": "none"}`. Read the final state after the move; `mixed` can be reconciled by selecting a mode and saving again.
+If the status says the settings disagree, open **Settings…** and pick your preferred mode again. Check that the status now shows the mode you picked.
 
 ## See also
 
 - [Ask Hermes for a hand](ask-hermes.md)
 - [Edit Hermes configuration](hermes-config.md)
+
+!!! note "For the assistant"
+    Use the PIN-gated `POST /api/v1/hermes/kanban/manager` with `{}` to read the current `position`. Switch only at the owner’s request: send `{"position": "ours"}` for HomeSI Orchestrator, `{"position": "theirs"}` for Hermes Built-in, or `{"position": "none"}` for Off. Confirm the resulting `position` in the final `after` stage. If it is `mixed`, report the disagreement.
