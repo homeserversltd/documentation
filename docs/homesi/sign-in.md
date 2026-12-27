@@ -4,40 +4,34 @@ When you open your **Hermes Dashboard** from a browser on your home network, you
 
 ## Your first sign-in
 
-Every HomeSI leaves the bench with one unique **skeleton key** generated just for that box. You will find it printed on the **sticker on your HomeSI**.
+Your HomeSI's **Appliance Skeleton Key** is printed on the sticker on your box. It's your initial Owner Password.
 
 - **Username:** `owner`
-- **Password:** your box's **skeleton key** (from the sticker on your HomeSI)
+- **Password:** your **Appliance Skeleton Key** the first time, or your current Owner Password if you've changed it
 
 ```text
-  HomeSI web screen (settings) ──► Enter Admin ──► Your PIN
-  Hermes Dashboard (assistant) ──► Sign In     ──► owner + Skeleton Key
+  HomeSI web screen (settings) ──► Enter Admin Mode ──► Admin PIN
+  Hermes Dashboard (assistant) ──► Sign In          ──► owner + Owner Password
 ```
 
-!!! info "PIN vs. Skeleton Key: two different doors"
-    It is easy to mix these up on day one, so think of them like two keys on your keychain:
+!!! info "Admin PIN and Owner Password: two different doors"
+    The **Admin PIN** unlocks **Admin** controls on your HomeSI web screen. See [Your PIN](../how/pin.md). The **Owner Password** signs you into the `owner` account, including the Hermes Dashboard.
 
-    - **Your PIN** unlocks **Admin** controls on your HomeSI web screen (updates, portals, secrets, and system settings). See [Your PIN](../how/pin.md).
-    - **Your Skeleton Key** (with username `owner`) signs you into the **Hermes Dashboard** and your box's `owner` account.
+## Change your Owner Password
 
-## Change your dashboard password
+1. On your HomeSI web screen, select **Enter Admin Mode** and enter your Admin PIN.
+2. Open **Admin → System → Secrets & Access → Admin Password**.
+3. Enter your current password and your new password, confirm the new password, and choose **Update Password**.
 
-Once you have signed in, you can switch the Hermes Dashboard to any password you prefer without touching your box's skeleton key:
+This updates your `owner` login (on the device and over SSH), the Keyman admin key store, Sunshine remote desktop, and the Hermes Dashboard together. Sunshine and the dashboard may briefly disconnect when you save. Reconnect using `owner` and your new password if prompted.
 
-1. Open your HomeSI web screen and select **Enter Admin**.
-2. Enter your PIN to unlock the **Admin** tab.
-3. Open **Admin → System → Secrets** and find **Hermes dashboard login**.
-4. Enter your new password (12 to 256 characters) and save.
-
-Your username stays `owner`. Your HomeSI updates the dashboard configuration, rotates its session key so older browser sessions are signed out, and restarts the dashboard automatically.
+Your **Admin PIN** and **encrypted vault unlock passphrase** are separate. Changing the Owner Password doesn't change either one. See [Secrets and your vault](secrets-and-vault.md).
 
 !!! tip "What if your HomeSI is ever reinstalled?"
-    A fresh reinstall resets the Hermes Dashboard password back to your box's skeleton key — the password on the sticker on your HomeSI. Keep your box and its sticker somewhere safe.
+    A fresh reinstall resets the Hermes Dashboard to the initial password: the **Appliance Skeleton Key** on your HomeSI sticker. Keep your box and sticker somewhere safe.
 
 !!! info "What's happening under the hood"
-    When your HomeSI is first set up, it creates one unique skeleton key for that machine and writes your dashboard login (`owner` plus that key) into Hermes's private configuration, along with a separate session-signing key derived for your box so you stay signed in across restarts. Nothing is shared with any cloud account — every check happens right on your HomeSI.
+    Your HomeSI checks the dashboard login locally. It isn't a cloud account.
 
 !!! note "For the assistant"
-    1. Never ask the owner to paste their skeleton key, PIN, or dashboard password into chat.
-    2. Updating the dashboard password is an administrative action requiring PIN attendance: `POST /api/v1/hermes/dashboard-login` with `{"password": "<new password>"}` (12–256 printable characters, no control characters).
-    3. Saving rotates the dashboard session signing secret and restarts `hermes-dashboard.service`; the username remains `owner`.
+    The canonical administrative action is `POST /api/v1/storage/keyman-vault/set-the-keyman-admin-password-from-an-old-password-to-a-new-password`. It requires the owner's explicit request and Admin PIN attendance. Direct the owner to enter credentials in the HomeSI form. Never ask for or paste the Appliance Skeleton Key, a password, a vault unlock passphrase, or a PIN in chat.

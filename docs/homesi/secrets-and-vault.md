@@ -21,8 +21,12 @@ The same encrypted Keyman vault also holds system-managed keys, such as the box'
 
 In **Admin → System → Secrets & Access**, choose **Admin Password**. Enter the current password, your new password, and its confirmation in the screen's fields, then choose **Update Password**. The screen reports whether the update succeeded.
 
-!!! info "Keep the recovery path safe"
-    This changes the owner account password and the system encryption vault password. Your unit's original skeleton key is on the sticker placed on the unit; keep the unit and sticker somewhere trusted. The Hermes Dashboard has a separate password control described in [Sign in to your Hermes Dashboard](sign-in.md).
+!!! info "What changes and what stays separate"
+    This updates your `owner` login (on the device and over SSH), the Keyman admin key store, Sunshine remote desktop, and the [Hermes Dashboard](sign-in.md) together. Sunshine and the dashboard may briefly disconnect when you save.
+
+    Your **Admin PIN** and **encrypted vault unlock passphrase** are separate. Neither changes when you update the Owner Password. The vault unlock passphrase protects the encrypted drive and is managed separately, even if you choose to use the same value.
+
+    Keep the **Appliance Skeleton Key** sticker on your HomeSI safe. It records your initial Owner Password; don't assume it can unlock a vault whose unlock passphrase you've changed.
 
 !!! tip "A label, not a secret"
     Give a saved key a name that reminds you what uses it, without putting its value in the name or note. See [Your own keys](../how/keys.md) for more about using a named key on your box.
