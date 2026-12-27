@@ -17,7 +17,7 @@ The title at the top of this page names your box.
     - [Updates](how/updates.md)
     - [Three parts update together](how/pinned-set.md)
     - [Your PIN](how/pin.md)
-- **Look up**: [Words used in this manual](glossary.md)
+- **Look up**: [Words used in this manual](glossary.md) and [Software and source code](how/software-and-source.md)
 
 !!! note "For the assistant"
     1. Search this box's manual with `GET /api/v1/docs/search?q=<topic>`.

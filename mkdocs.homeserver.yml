@@ -49,4 +49,5 @@ nav:
   - Trust your HomeServer certificate: homeserver/certificates/index.md
 - Look up:
   - Words used in this manual: glossary.md
+  - Software and source code: how/software-and-source.md
   - Configuration file: homeserver/developers/config.json.md

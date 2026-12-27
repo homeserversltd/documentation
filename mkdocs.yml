@@ -14,6 +14,7 @@ nav:
   - Custom themes and wallpapers: how/custom-themes.md
 - Look up:
   - Words used in this manual: glossary.md
+  - Software and source code: how/software-and-source.md
 - HomeServer:
   - Your HomeServer: homeserver/index.md
   - Start here:
