@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" role="img" aria-labelledby="title">
+  <title id="title">Right and wrong upload paths for Calibre Web books and Piwigo photos</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Books card -->
+    <rect x="4" y="4" width="712" height="198" rx="10"/>
+    <path d="M4 50h712" fill="none"/>
+    <!-- Books RIGHT row -->
+    <rect x="22" y="64" width="676" height="60" rx="6" stroke-width="3"/>
+    <circle cx="52" cy="94" r="15" fill="#111" stroke="none"/>
+    <path d="m45 94 5 5 10-11" fill="none" stroke="#fff" stroke-width="3"/>
+    <path d="M352 84h28m-8-7 8 7-8 7" fill="none" stroke-width="2.5"/>
+    <!-- Books WRONG row -->
+    <rect x="22" y="134" width="676" height="54" rx="6" stroke-dasharray="8 6" stroke-width="2"/>
+    <circle cx="52" cy="161" r="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <path d="m46 155 12 12m0-12-12 12" fill="none" stroke-width="2.5"/>
+
+    <!-- Photos card -->
+    <rect x="4" y="224" width="712" height="202" rx="10"/>
+    <path d="M4 270h712" fill="none"/>
+    <!-- Photos RIGHT row -->
+    <rect x="22" y="284" width="676" height="62" rx="6" stroke-width="3"/>
+    <circle cx="52" cy="315" r="15" fill="#111" stroke="none"/>
+    <path d="m45 315 5 5 10-11" fill="none" stroke="#fff" stroke-width="3"/>
+    <!-- Photos WRONG row -->
+    <rect x="22" y="356" width="676" height="56" rx="6" stroke-dasharray="8 6" stroke-width="2"/>
+    <circle cx="52" cy="384" r="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <path d="m46 378 12 12m0-12-12 12" fill="none" stroke-width="2.5"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif">
+    <!-- Books header -->
+    <text x="24" y="34" font-size="20" font-weight="700">Books (Calibre Web)</text>
+    <text x="696" y="34" font-size="15" text-anchor="end">Auto-imports to library</text>
+    <!-- Books RIGHT text -->
+    <text x="84" y="91" font-family="monospace" font-size="18" font-weight="700">books/upload/book.epub</text>
+    <text x="394" y="91" font-family="monospace" font-size="18" font-weight="700">books/</text>
+    <text x="84" y="114" font-size="15">Upload tab, File Browser, or Samba · bad files go to .failed</text>
+    <!-- Books WRONG text -->
+    <text x="84" y="159" font-size="17" font-weight="700">Calibre Web web upload form</text>
+    <text x="84" y="179" font-size="15">Do not upload inside Calibre Web — bypasses auto-import</text>
+
+    <!-- Photos header -->
+    <text x="24" y="254" font-size="20" font-weight="700">Photos (Piwigo)</text>
+    <text x="696" y="254" font-size="15" text-anchor="end">Album subfolders required</text>
+    <!-- Photos RIGHT text -->
+    <text x="84" y="311" font-family="monospace" font-size="18" font-weight="700">photos/vacation2013/1.jpg</text>
+    <text x="84" y="335" font-size="15">File Browser or Samba, then Quick Local Synchronization</text>
+    <!-- Photos WRONG text -->
+    <text x="84" y="381" font-size="16" font-weight="700"><tspan font-family="monospace">photos/vacation.jpg</tspan>  or Piwigo upload form</text>
+    <text x="84" y="402" font-size="15">No loose files in photos/ · do not upload inside Piwigo</text>
+  </g>
+</svg>

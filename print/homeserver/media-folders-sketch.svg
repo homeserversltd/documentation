@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444" role="img" aria-labelledby="title">
+  <title id="title">HomeServer /mnt/nas folder layout and Jellyfin folder naming rules</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Top /mnt/nas panel -->
+    <rect x="4" y="4" width="712" height="242" rx="10"/>
+    <path d="M4 50h712" fill="none"/>
+
+    <!-- Row 1 folders -->
+    <rect x="22" y="64" width="328" height="52" rx="6" stroke-width="2"/>
+    <path d="M36 80h11l4 4h17v18H36z" fill="none" stroke-width="2"/>
+    <rect x="370" y="64" width="328" height="52" rx="6" stroke-width="2"/>
+    <path d="M384 80h11l4 4h17v18h-32z" fill="none" stroke-width="2"/>
+
+    <!-- Row 2 folders -->
+    <rect x="22" y="124" width="328" height="52" rx="6" stroke-width="2"/>
+    <path d="M36 140h11l4 4h17v18H36z" fill="none" stroke-width="2"/>
+    <rect x="370" y="124" width="328" height="52" rx="6" stroke-width="2"/>
+    <path d="M384 140h11l4 4h17v18h-32z" fill="none" stroke-width="2"/>
+
+    <!-- Row 3 folders -->
+    <rect x="22" y="184" width="328" height="52" rx="6" stroke-width="2"/>
+    <path d="M36 200h11l4 4h17v18H36z" fill="none" stroke-width="2"/>
+    <rect x="370" y="184" width="328" height="52" rx="6" stroke-width="2"/>
+    <path d="M384 200h11l4 4h17v18h-32z" fill="none" stroke-width="2"/>
+
+    <!-- Bottom Jellyfin naming panel -->
+    <rect x="4" y="264" width="712" height="176" rx="10"/>
+    <path d="M4 308h712" fill="none"/>
+    <!-- RIGHT -->
+    <rect x="22" y="320" width="676" height="50" rx="6" stroke-width="3"/>
+    <circle cx="52" cy="345" r="14" fill="#111" stroke="none"/>
+    <path d="m45 345 5 5 9-10" fill="none" stroke="#fff" stroke-width="3"/>
+    <!-- WRONG -->
+    <rect x="22" y="378" width="676" height="50" rx="6" stroke-dasharray="8 6" stroke-width="2"/>
+    <circle cx="52" cy="403" r="14" fill="#fff" stroke="#111" stroke-width="2.5"/>
+    <path d="m46 397 12 12m0-12-12 12" fill="none" stroke-width="2.5"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif">
+    <!-- Top header -->
+    <text x="24" y="34" font-size="20" font-weight="700">HomeServer NAS layout</text>
+    <text x="696" y="34" font-family="monospace" font-size="18" text-anchor="end">/mnt/nas/</text>
+
+    <!-- Row 1 text -->
+    <text x="80" y="88" font-family="monospace" font-size="17" font-weight="700">media/</text>
+    <text x="80" y="108" font-size="14">Jellyfin · movies and TV</text>
+    <text x="428" y="88" font-family="monospace" font-size="17" font-weight="700">books/upload/</text>
+    <text x="428" y="108" font-size="14">Calibre Web · drop ebooks here</text>
+
+    <!-- Row 2 text -->
+    <text x="80" y="148" font-family="monospace" font-size="17" font-weight="700">music/</text>
+    <text x="80" y="168" font-size="14">Navidrome · audio library</text>
+    <text x="428" y="148" font-family="monospace" font-size="17" font-weight="700">downloads/incomplete/</text>
+    <text x="428" y="168" font-size="14">Transmission · active downloads</text>
+
+    <!-- Row 3 text -->
+    <text x="80" y="208" font-family="monospace" font-size="17" font-weight="700">photos/&lt;album&gt;/</text>
+    <text x="80" y="228" font-size="14">Piwigo · one folder per album</text>
+    <text x="428" y="208" font-family="monospace" font-size="17" font-weight="700">downloads/complete/</text>
+    <text x="428" y="228" font-size="14">Transmission · finished files</text>
+
+    <!-- Bottom Jellyfin header -->
+    <text x="24" y="293" font-size="20" font-weight="700">Jellyfin folder naming</text>
+    <text x="696" y="293" font-size="15" text-anchor="end">Clean names improve matching</text>
+
+    <!-- RIGHT text -->
+    <text x="82" y="343" font-family="monospace" font-size="15.5" font-weight="700">media/Show Name (2018)/s1/episode.mp4</text>
+    <text x="82" y="362" font-size="14">Clear title, year, and season folder</text>
+
+    <!-- WRONG text -->
+    <text x="82" y="401" font-family="monospace" font-size="15.5" font-weight="700">media/Show.2018.1080p.WEB-DL/ep1.mp4</text>
+    <text x="82" y="420" font-size="14">Avoid release tags or extra symbols in folder names</text>
+  </g>
+</svg>

@@ -4,6 +4,28 @@
 <meta charset="utf-8">
 <title>HomeServer Quick-Start Guide</title>
 <link rel="stylesheet" href="../theme.css">
+<style>
+.tight-table { font-size: 11.5pt; }
+.tight-table th, .tight-table td { padding: 1.8mm 2mm; }
+.tight-table code { overflow-wrap: normal; white-space: nowrap; }
+.services-table { font-size: 11.2pt; line-height: 1.35; }
+.services-table th, .services-table td { padding: 2.6mm 2.2mm; }
+.services-table td:nth-child(2) { padding-right: 4mm; width: 39%; }
+.services-table td:nth-child(2) code { font-size: 9.8pt; overflow-wrap: normal; white-space: nowrap; }
+.services-table code { overflow-wrap: anywhere; }
+.compact-list { margin: 0 0 4mm; padding-left: 7mm; }
+.compact-list li { margin-bottom: 1.6mm; }
+.panel-tight h3 { margin: 3.5mm 0 1.4mm; font-size: 15.5pt; }
+.panel-tight p { margin: 0 0 2.6mm; font-size: 12.5pt; line-height: 1.32; }
+.panel-tight .notice { margin: 2.2mm 0; padding: 2mm 3.2mm; font-size: 11.8pt; line-height: 1.3; }
+.panel-tight .compact-list { margin: 0 0 2.6mm; padding-left: 6.5mm; font-size: 12.2pt; line-height: 1.32; }
+.panel-tight .compact-list li { margin-bottom: 1.2mm; }
+.panel-tight .ui-sketch.panel-sketch { margin: 3mm 0 0; }
+.panel-tight .ui-sketch.panel-sketch img { max-height: 100mm; }
+.upload-sketch img { max-height: 95mm; }
+.note-list { margin: 3mm 0 0; padding-left: 6mm; font-size: 12.5pt; }
+.note-list li { margin-bottom: 1.6mm; }
+</style>
 </head>
 <body>
 <main>
@@ -28,6 +50,7 @@
   <img class="company-wordmark" src="../company-wordmark.png" alt="HOMESERVER LLC">
 </footer>
 </article>
+
 <article class="page">
 <h2>2. Connect your home network</h2>
 <figure><img src="./hookup-diagram.svg" alt="The modem connects to the WAN port. The LAN port connects to an access point, switch, or bridged router. Wall power and USB drives connect to HomeServer."></figure>
@@ -43,6 +66,7 @@
   <li>Press the power button on HomeServer.</li>
 </ol>
 </article>
+
 <article class="page">
 <h2>3. Open the dashboard</h2>
 <p class="notice notice-notice"><strong class="signal">NOTICE</strong> A certificate warning can mean you reached the wrong device. Before entering credentials, confirm you joined your own home network and the address is exactly <code>https://home.arpa/</code>. If either is unfamiliar, stop.</p>
@@ -58,6 +82,7 @@
   <li>Unlock the vault with the Appliance Skeleton Key when prompted on first setup.</li>
 </ol>
 </article>
+
 <article class="page">
 <h2>4. Set up a USB storage drive</h2>
 <p>HomeServer uses a USB drive as network-attached storage (NAS), so you can share files on your home network.</p>
@@ -76,6 +101,7 @@
   <img src="./usb-nas-sketch.svg" alt="Illustrated NAS setup: verify the detected drive by model and capacity, choose Make this my NAS, then confirm the erase before checking for encrypted, ready storage.">
 </figure>
 </article>
+
 <article class="page">
 <h2>5. Open your shared files</h2>
 <ol>
@@ -87,47 +113,197 @@
 <tbody>
 <tr><th scope="row">Windows</th><td>In File Explorer, enter <code>\\home.arpa</code>.</td></tr>
 <tr><th scope="row">Mac</th><td>In Finder’s <kbd>Connect to Server</kbd>, enter <code>smb://home.arpa</code>.</td></tr>
+<tr><th scope="row">Linux</th><td>In your file manager’s server address bar, enter <code>smb://home.arpa</code>.</td></tr>
 </tbody>
 </table>
-<p>The shares include <code>media</code>, <code>music</code>, <code>photos</code>, and <code>books</code>. Copy one file into its share to check you can find it from another device.</p>
-<p>On HomeServer itself, the shares are under <code>/mnt/nas/</code>.</p>
+<p>The shares include <code>media</code>, <code>music</code>, <code>photos</code>, <code>books</code>, and <code>downloads</code>. Copy one file into its share to check you can find it from another device.</p>
+<p>On HomeServer itself, the shares live under <code>/mnt/nas/</code>. See pages 6–7 for where each service expects its files.</p>
 <figure class="ui-sketch panel-sketch">
   <img src="./shared-files-sketch.svg" alt="HomeServer’s media, music, photos, and books folders are available through File Browser, Windows File Explorer, or Mac Finder.">
 </figure>
 </article>
+
+<article class="page panel-tight">
+<h2>6. Where to upload books and photos</h2>
+<p>Calibre Web and Piwigo read files from exact folders on your NAS. Put files in the right folder so imports and album syncs work every time.</p>
+<h3>Books (Calibre Web)</h3>
+<p class="notice notice-notice"><strong class="signal">NOTICE</strong> Do not upload books inside Calibre Web’s web interface. Doing so bypasses HomeServer’s importer and your library will not stay in sync.</p>
+<ol class="compact-list">
+  <li>Drop DRM-free e-books (<code>.epub</code>, <code>.pdf</code>, <code>.mobi</code>, <code>.azw</code>, <code>.azw3</code>) into <code>/mnt/nas/books/upload/</code> using the <code>home.arpa</code> <kbd>Upload</kbd> tab, File Browser, or Samba.</li>
+  <li>HomeServer imports each book into <code>/mnt/nas/books/</code> and removes the processed copy. Unreadable files move to <code>/mnt/nas/books/upload/.failed/</code>.</li>
+</ol>
+<h3>Photos (Piwigo)</h3>
+<p class="notice notice-notice"><strong class="signal">NOTICE</strong> Do not upload through Piwigo’s web form, and do not place loose image files directly in <code>photos/</code>. Always use album subfolders.</p>
+<ol class="compact-list">
+  <li>Copy photos into an album subfolder such as <code>photos/vacation2013/1.jpg</code> via File Browser or Samba (never loose <code>photos/vacation.jpg</code>).</li>
+  <li>Open Piwigo Admin and run <kbd>Quick Local Synchronization</kbd>, or wait for the nightly sync.</li>
+</ol>
+<figure class="ui-sketch panel-sketch upload-sketch">
+  <img src="./upload-rules-sketch.svg" alt="Right and wrong upload paths: books belong in books/upload/ rather than inside Calibre Web; photos belong in album subfolders such as photos/vacation2013/1.jpg rather than loose in photos/ or through Piwigo’s upload form.">
+</figure>
+</article>
+
+<article class="page panel-tight">
+<h2>7. Movies, music, and downloads</h2>
+<p>Keep media and downloads in their dedicated folders under <code>/mnt/nas/</code> so each service picks up new files cleanly.</p>
+<h3>Movies and TV (Jellyfin)</h3>
+<p>Copy video files into <code>/mnt/nas/media/</code> using clean folder names such as <code>media/Show Name (2018)/s1/episode.mp4</code>. Avoid messy release tags or invalid characters in intermediate folder names so Jellyfin matches titles and episodes reliably.</p>
+<h3>Music (Navidrome)</h3>
+<p>Copy audio files into <code>/mnt/nas/music/</code>, ideally grouped by artist and album. Navidrome scans <code>/mnt/nas/music/</code> automatically so your songs appear around the house.</p>
+<h3>Downloads (Transmission)</h3>
+<p>Transmission stores active transfers in <code>/mnt/nas/downloads/incomplete/</code> and moves finished files to <code>/mnt/nas/downloads/complete/</code>.</p>
+<figure class="ui-sketch panel-sketch">
+  <img src="./media-folders-sketch.svg" alt="Folder layout under /mnt/nas/ showing media, music, photos album folders, books/upload, downloads/incomplete, and downloads/complete, plus an example of clean Jellyfin TV folder naming.">
+</figure>
+</article>
+
 <article class="page">
-<h2>6. Open a service</h2>
+<h2>8. Initial service logins</h2>
+<p>These seven services ship with preconfigured accounts. Every initial password is the <strong>Appliance Skeleton Key</strong> printed on your unit sticker.</p>
+<p class="notice notice-notice"><strong class="signal">NOTICE</strong> Keep the sticker private. Change initial passwords after your first sign-in so only your household controls each service.</p>
+<table class="tight-table" aria-label="Initial service logins">
+<thead>
+<tr>
+  <th scope="col">Service</th>
+  <th scope="col">Address</th>
+  <th scope="col">Initial username</th>
+  <th scope="col">Initial password</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <th scope="row">File Browser</th>
+  <td><code>https://files.home.arpa</code></td>
+  <td><code>owner</code></td>
+  <td>Appliance Skeleton Key</td>
+</tr>
+<tr>
+  <th scope="row">Forgejo</th>
+  <td><code>https://git.home.arpa</code></td>
+  <td><code>owner</code></td>
+  <td>Appliance Skeleton Key</td>
+</tr>
+<tr>
+  <th scope="row">Calibre Web</th>
+  <td><code>https://books.home.arpa</code></td>
+  <td><code>admin</code></td>
+  <td>Appliance Skeleton Key</td>
+</tr>
+<tr>
+  <th scope="row">Navidrome</th>
+  <td><code>https://music.home.arpa</code></td>
+  <td><code>owner</code></td>
+  <td>Appliance Skeleton Key</td>
+</tr>
+<tr>
+  <th scope="row">Piwigo</th>
+  <td><code>https://photos.home.arpa</code></td>
+  <td><code>owner</code></td>
+  <td>Appliance Skeleton Key</td>
+</tr>
+<tr>
+  <th scope="row">Samba</th>
+  <td><code>\\home.arpa</code><br><code>smb://home.arpa</code></td>
+  <td><code>owner</code></td>
+  <td>Appliance Skeleton Key</td>
+</tr>
+<tr>
+  <th scope="row">SSH</th>
+  <td><code>ssh owner@home.arpa</code></td>
+  <td><code>owner</code></td>
+  <td>Appliance Skeleton Key</td>
+</tr>
+</tbody>
+</table>
+<h3>Good to know</h3>
+<ul class="note-list">
+  <li><strong>Forgejo email:</strong> The initial account uses <code>owner@home.arpa</code>.</li>
+  <li><strong>SSH access:</strong> Switch to SSH keys or disable SSH in Admin Mode if you don’t use it.</li>
+  <li><strong>Calibre Web &amp; Piwigo uploads:</strong> Sign in to browse and manage libraries, but always add files using the NAS folders on page 6.</li>
+  <li><strong>Other services:</strong> Vaultwarden, Jellyfin, Agora (Cinny), and Transmission are configured on first visit — see page 9.</li>
+</ul>
+</article>
+
+<article class="page">
+<h2>9. Services you set up on first visit</h2>
 <figure class="ui-sketch">
   <img src="./dashboard-sketch.svg" alt="The HomeServer dashboard with its tabs and three portal tiles.">
   <figcaption>Open a tile on the Portals tab to reach a service.</figcaption>
 </figure>
-<table aria-label="HomeServer services">
-<thead><tr><th scope="col">Service</th><th scope="col">What to open</th></tr></thead>
+<table class="services-table" aria-label="Services configured on first visit">
+<thead>
+<tr>
+  <th scope="col">Service</th>
+  <th scope="col">Address</th>
+  <th scope="col">First-visit setup</th>
+</tr>
+</thead>
 <tbody>
-<tr><th scope="row">Agora (Cinny)</th><td>Household chat at <a href="https://agora.home.arpa"><code>https://agora.home.arpa</code></a>.</td></tr>
-<tr><th scope="row">Jellyfin</th><td>Open its dashboard tile to watch your videos.</td></tr>
-<tr><th scope="row">File Browser</th><td>Open its dashboard tile to manage shared files.</td></tr>
+<tr>
+  <th scope="row">Vaultwarden</th>
+  <td><code>https://vault.home.arpa</code></td>
+  <td>Each person creates their own account. There is no password recovery — store your master password safely. <code>/admin</code> uses the Appliance Skeleton Key.</td>
+</tr>
+<tr>
+  <th scope="row">Jellyfin</th>
+  <td><code>https://jellyfin.home.arpa</code></td>
+  <td>Create an account in the first-run wizard and add <code>/mnt/nas/media</code> as your library folder.</td>
+</tr>
+<tr>
+  <th scope="row">Agora (Cinny)</th>
+  <td><code>https://agora.home.arpa</code></td>
+  <td>Choose <kbd>Create Account</kbd> (homeserver <code>https://matrix.home.arpa</code>). Local network and Tailscale only; federation is off.</td>
+</tr>
+<tr>
+  <th scope="row">Transmission</th>
+  <td><code>https://transmission.home.arpa</code></td>
+  <td>No pre-seeded login. Configure your VPN provider and Transmission login in Admin Mode before downloading.</td>
+</tr>
 </tbody>
 </table>
-<p>For help with accounts and backups, use the full manual on page 8.</p>
+<p>Install your HomeServer HTTPS certificate on each device so these addresses open without browser warnings (see page 10).</p>
 </article>
+
 <article class="page">
-<h2>7. Troubleshooting</h2>
+<h2>10. Certificates, remote access, and backups</h2>
+<h3>Install the HTTPS certificate</h3>
+<p>Installing HomeServer’s certificate lets your browser and phone apps trust <code>https://*.home.arpa/</code> addresses cleanly on your home network.</p>
+<ol>
+  <li>Open <a href="https://home.arpa/"><code>https://home.arpa/</code></a> while connected to your HomeServer network.</li>
+  <li>Select <kbd>Admin → Install Certificate</kbd> and follow the instructions for your phone or computer.</li>
+</ol>
+<h3>Optional remote access (Tailscale)</h3>
+<p>To reach your HomeServer services away from home, you can enable Tailscale (an unaffiliated third-party service) in Admin Mode and use split DNS for <code>home.arpa</code>. If your tailnet changes, regenerate and reinstall certificates so HTTPS addresses continue to verify.</p>
+<h3>Backups</h3>
+<p class="notice notice-notice"><strong class="signal">NOTICE</strong> Disk encryption protects against theft, not hardware failure or accidental deletion. Keep a separate backup copy of important files.</p>
+<ol>
+  <li>Connect a second USB drive to HomeServer for backups.</li>
+  <li>Open the storage and backup controls in Admin Mode (or the <kbd>Backups</kbd> tab) to configure scheduled NAS backups.</li>
+  <li>Confirm your first backup finishes and check backup status periodically.</li>
+</ol>
+<p>For detailed walkthroughs, search <strong>certificate</strong>, <strong>tailscale</strong>, or <strong>backup</strong> in the full manual at <code>https://docs.home.arpa/</code>.</p>
+</article>
+
+<article class="page">
+<h2>11. Troubleshooting</h2>
 <p><strong>Can’t reach <code>https://home.arpa</code>?</strong> Check that your device is on the HomeServer side of the network. Try <code>192.168.123.1</code> as a reachability check only. If it responds but the name does not, check your device’s DNS settings. Don’t enter credentials at that address.</p>
 <p><strong>No internet?</strong> Check modem to <code>WAN</code> and your access point or switch to <code>LAN</code>. Restart the modem if it needs to recognise HomeServer.</p>
 <p><strong>Drive missing after a restart?</strong> Unlock your vault (<code>/vault</code>) when prompted, then check the USB cable and drive status. Do not format the drive to make it reappear.</p>
 <p><strong>Forgot the Admin PIN?</strong> Use the sticker only if you never changed the PIN. For a forgotten replacement, contact support without sharing the sticker.</p>
+<p><strong>Books or photos not appearing?</strong> Confirm books were placed in <code>books/upload/</code> (check <code>books/upload/.failed/</code> for unreadable files) and photos were placed inside a <code>photos/&lt;album&gt;/</code> subfolder followed by <kbd>Quick Local Synchronization</kbd> in Piwigo Admin.</p>
 <h3>Using an AI assistant</h3>
 <p>Use HomeSI or another capable, current AI assistant alongside the local manual to find a setting or troubleshoot a problem. Give it your appliance name and the error you see. Check its advice against the manual, and don’t share passwords or PINs.</p>
 <p class="notice notice-notice"><strong class="signal">NOTICE</strong> You own and control this appliance. HOMESERVER LLC is not responsible for data loss, configuration changes, or system damage caused by commands you run or authorize an AI assistant to execute. Always verify destructive steps before proceeding and keep separate backups. This notice does not limit your rights under applicable law.</p>
 </article>
+
 <article class="page">
-<h2>8. Manual and support</h2>
+<h2>12. Manual and support</h2>
 <figure class="ui-sketch">
   <img src="./manual-browser-sketch.svg" alt="Browser sketch showing the HomeServer manual, its search box and the Software and source code link in the sidebar.">
 </figure>
 <p>Open the full manual from your HomeServer network:</p>
 <p><a href="https://docs.home.arpa/"><code>https://docs.home.arpa/</code></a></p>
+<p>Search the manual for complete service guides, certificate instructions, Tailscale setup, scheduled backups, and recovery steps.</p>
 <p><strong>Software and source code</strong><br>Licences and the written offer for the source code shipped on your HomeServer:</p>
 <p><a href="https://docs.home.arpa/how/software-and-source/"><code>https://docs.home.arpa/how/software-and-source/</code></a></p>
 <footer class="colophon">
