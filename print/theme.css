@@ -44,7 +44,6 @@ body { margin: 0; line-height: 1.4; }
   width: 40mm;
   height: auto;
   margin: 0 auto;
-  filter: grayscale(1) invert(1);
 }
 .cover-meta { margin-bottom: 0; font-size: 12pt; font-variant-numeric: tabular-nums; }
 h2 {
