@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 306" role="img" aria-labelledby="title">
+  <title id="title">HomeSI owner manual in a web browser</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="716" height="302" rx="10"/>
+    <path d="M2 57H718 M2 111H718 M288 111V304"/>
+    <path d="M32 19l-10 10 10 10 M23 29h20 M53 29h20 M63 19l10 10-10 10" fill="none"/>
+    <rect x="94" y="12" width="596" height="36" rx="6"/>
+    <rect x="499" y="67" width="191" height="35" rx="6"/>
+    <circle cx="523" cy="82" r="6"/>
+    <path d="m528 87 6 6 M26 166v31 M317 198h350 M317 223h323 M317 248h339 M317 273h232" fill="none"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="22">
+    <text x="111" y="37">http://&lt;homesi&gt;/manual/</text>
+    <text x="26" y="92" font-weight="700">HomeSI owner manual</text>
+    <text x="545" y="92">Search</text>
+    <text x="26" y="153">Home</text>
+    <text x="40" y="191" font-weight="700">Getting started</text>
+    <text x="26" y="237">Software and</text>
+    <text x="26" y="264">source code</text>
+    <text x="317" y="164" font-size="28" font-weight="700">Getting started</text>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 328" role="img" aria-labelledby="title">
+  <title id="title">HomeTV Settings, with Displays selected</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="716" height="324" rx="10"/>
+    <path d="M2 50H718 M208 50V326"/>
+    <path d="M675 18l14 14 M689 18l-14 14"/>
+    <rect x="17" y="181" width="174" height="40" rx="5" stroke-width="3.5"/>
+    <rect x="285" y="69" width="350" height="124" rx="5"/>
+    <path d="M440 193v13 M480 193v13 M413 206h94"/>
+    <rect x="226" y="223" width="473" height="79" rx="5"/>
+    <rect x="453" y="240" width="226" height="45" rx="5"/>
+    <path d="m648 258 7 7 7-7" fill="none"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="22">
+    <text x="26" y="33" font-weight="700">Settings</text>
+    <text x="37" y="87">About</text>
+    <text x="37" y="127">Appearance</text>
+    <text x="37" y="166">Backups</text>
+    <text x="37" y="208" font-weight="700">Displays</text>
+    <text x="37" y="250">Sound</text>
+    <text x="37" y="291">Updates</text>
+    <text x="460" y="141" text-anchor="middle" font-weight="700">TV</text>
+    <text x="250" y="270">Resolution</text>
+    <text x="472" y="270">1920 × 1080</text>
+  </g>
+</svg>

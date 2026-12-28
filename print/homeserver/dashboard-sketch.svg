@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" role="img" aria-labelledby="title">
+  <title id="title">HomeServer dashboard with the Portals tab open</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="716" height="282" rx="10"/>
+    <path d="M2 56H718 M2 109H718"/>
+    <rect x="23" y="13" width="673" height="33" rx="5"/>
+    <path d="M20 105h84" stroke-width="5"/>
+    <rect x="20" y="131" width="216" height="134" rx="5"/>
+    <rect x="252" y="131" width="216" height="134" rx="5"/>
+    <rect x="484" y="131" width="216" height="134" rx="5"/>
+    <path d="M102 170h21l7 7h26v29h-54z M102 183h54"/>
+    <rect x="332" y="166" width="56" height="39" rx="4"/>
+    <path d="M355 175v21l16-10z M565 168h54v28h-26l-10 10v-10h-18z"/>
+    <circle cx="580" cy="182" r="1.5" fill="#111"/>
+    <circle cx="592" cy="182" r="1.5" fill="#111"/>
+    <circle cx="604" cy="182" r="1.5" fill="#111"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="22">
+    <text x="38" y="37">https://home.arpa/</text>
+    <text x="24" y="89" font-weight="700">Portals</text>
+    <text x="127" y="89">Stats</text>
+    <text x="217" y="89">Upload</text>
+    <text x="324" y="89">Admin</text>
+    <text x="420" y="89">Backups</text>
+    <text x="526" y="89">Linker</text>
+    <text x="613" y="89">Devices</text>
+    <g text-anchor="middle" font-weight="700">
+      <text x="128" y="239">File Browser</text>
+      <text x="360" y="239">Jellyfin</text>
+      <text x="592" y="239">Agora (Cinny)</text>
+    </g>
+  </g>
+</svg>

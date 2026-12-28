@@ -9,11 +9,10 @@
 <main>
 <article class="page">
 <header class="cover">
-  <img class="wordmark" src="../wordmark.png" alt="HOMESERVER LLC">
-  <h1>HomeServer</h1>
-  <p class="guide-label">Quick-Start Guide</p>
+  <img class="product-wordmark" src="./wordmark.png" alt="HomeServer">
+  <h1>Quick-Start Guide</h1>
   <p>Connect your home network and share files.</p>
-  <p class="cover-meta">{{MANUAL_VERSION}} · {{BUILD_DATE}}</p>
+  <p class="cover-meta">{{MANUAL_VERSION}} · Revised {{REVISION_DATE}}</p>
 </header>
 <h2 class="cover-section">In the box / What you need</h2>
 <p><strong>In the box:</strong> HomeServer, its power adapter, and an Ethernet cable.</p>
@@ -25,6 +24,9 @@
   <li>Place HomeServer on a stable, dry surface away from heat and spills.</li>
 </ol>
 <p class="notice notice-warning"><strong class="signal">WARNING</strong> A wet or damaged adapter can cause electric shock or fire. Keep the unit and adapter dry. Unplug before moving, servicing, or reconnecting cables.</p>
+<footer class="cover-footer">
+  <img class="company-wordmark" src="../wordmark.png" alt="HOMESERVER LLC">
+</footer>
 </article>
 <article class="page">
 <h2>2. Connect your home network</h2>
@@ -89,6 +91,10 @@
 </article>
 <article class="page">
 <h2>6. Open a service</h2>
+<figure class="ui-sketch">
+  <img src="./dashboard-sketch.svg" alt="The HomeServer dashboard with its tabs and three portal tiles.">
+  <figcaption>Open a tile on the Portals tab to reach a service.</figcaption>
+</figure>
 <table aria-label="HomeServer services">
 <thead><tr><th scope="col">Service</th><th scope="col">What to open</th></tr></thead>
 <tbody>
@@ -105,16 +111,22 @@
 <p><strong>No internet?</strong> Check modem to <code>WAN</code> and your access point or switch to <code>LAN</code>. Restart the modem if it needs to recognise HomeServer.</p>
 <p><strong>Drive missing after a restart?</strong> Unlock your vault (<code>/vault</code>) when prompted, then check the USB cable and drive status. Do not format the drive to make it reappear.</p>
 <p><strong>Forgot the Admin PIN?</strong> Use the sticker only if you never changed the PIN. For a forgotten replacement, contact support without sharing the sticker.</p>
+<h3>Using an AI assistant</h3>
+<p>Use HomeSI or another capable, current AI assistant alongside the local manual to find a setting or troubleshoot a problem. Give it your appliance name and the error you see. Check its advice against the manual, and don’t share passwords or PINs.</p>
+<p class="notice notice-notice"><strong class="signal">NOTICE</strong> You own and control this appliance. HOMESERVER LLC is not responsible for data loss, configuration changes, or system damage caused by commands you run or authorize an AI assistant to execute. Always verify destructive steps before proceeding and keep separate backups. This notice does not limit your rights under applicable law.</p>
 </article>
 <article class="page">
 <h2>8. Manual and support</h2>
+<figure class="ui-sketch">
+  <img src="./manual-browser-sketch.svg" alt="Browser sketch showing the HomeServer manual, its search box and the Software and source code link in the sidebar.">
+</figure>
 <p>Open the full manual from your HomeServer network:</p>
 <p><a href="https://docs.home.arpa/"><code>https://docs.home.arpa/</code></a></p>
 <p><strong>Software and source code</strong><br>Licences and the written offer for the source code shipped on your HomeServer:</p>
 <p><a href="https://docs.home.arpa/how/software-and-source/"><code>https://docs.home.arpa/how/software-and-source/</code></a></p>
 <footer class="colophon">
   <p><strong>HOMESERVER LLC</strong> · <a href="mailto:owner@arpaservers.com">owner@arpaservers.com</a></p>
-  <p>HomeServer Quick-Start Guide · {{MANUAL_VERSION}} · {{BUILD_DATE}}<br>For dry indoor household use only.</p>
+  <p>{{MANUAL_VERSION}} · Revised {{REVISION_DATE}} · Printed {{PRINTED_AT}}<br>For dry indoor household use only.</p>
 </footer>
 </article>
 </main>

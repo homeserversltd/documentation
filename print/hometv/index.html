@@ -9,11 +9,10 @@
 <main>
 <article class="page">
 <header class="cover">
-  <img class="wordmark" src="../wordmark.png" alt="HOMESERVER LLC">
-  <h1>HomeTV</h1>
-  <p class="guide-label">Quick-Start Guide</p>
+  <img class="product-wordmark" src="./wordmark.png" alt="HomeTV">
+  <h1>Quick-Start Guide</h1>
   <p>Set up HomeTV on your television.</p>
-  <p class="cover-meta">{{MANUAL_VERSION}} · {{BUILD_DATE}}</p>
+  <p class="cover-meta">{{MANUAL_VERSION}} · Revised {{REVISION_DATE}}</p>
 </header>
 <h2 class="cover-section">In the box / What you need</h2>
 <p><strong>In the box:</strong> HomeTV and its power adapter.</p>
@@ -25,6 +24,9 @@
   <li>Place HomeTV on a stable, dry surface away from heat and spills.</li>
 </ol>
 <p class="notice notice-warning"><strong class="signal">WARNING</strong> A wet or damaged adapter can cause electric shock or fire. Keep the unit and adapter dry. Unplug before moving, servicing, or reconnecting cables.</p>
+<footer class="cover-footer">
+  <img class="company-wordmark" src="../wordmark.png" alt="HOMESERVER LLC">
+</footer>
 </article>
 <article class="page">
 <h2>2. Connect your television</h2>
@@ -56,6 +58,10 @@
 </article>
 <article class="page">
 <h2>4. Check the picture</h2>
+<figure class="ui-sketch">
+  <img src="./settings-sketch.svg" alt="HomeTV Settings with six sidebar entries and the display controls open.">
+  <figcaption>The Settings window, simplified to show the display controls.</figcaption>
+</figure>
 <ol>
   <li>Open <kbd>Displays</kbd> in <kbd>Settings</kbd>.</li>
   <li>Select a resolution your TV supports.</li>
@@ -90,16 +96,22 @@
 <p><strong>No picture at startup?</strong> Check power and the selected HDMI input. Unplug HomeTV before reseating or swapping the HDMI cable.</p>
 <p><strong>No network?</strong> Check the Ethernet cable at both ends or reconnect to your Wi-Fi network.</p>
 <p><strong>Forgot the Admin PIN?</strong> Use the sticker only if you never changed the PIN. For a forgotten replacement, contact support without sharing the sticker.</p>
+<h3>Using an AI assistant</h3>
+<p>Use HomeSI or another capable, current AI assistant alongside the local manual to find a setting or troubleshoot a problem. Give it your appliance name and the error you see. Check its advice against the manual, and don’t share passwords or PINs.</p>
+<p class="notice notice-notice"><strong class="signal">NOTICE</strong> You own and control this appliance. HOMESERVER LLC is not responsible for data loss, configuration changes, or system damage caused by commands you run or authorize an AI assistant to execute. Always verify destructive steps before proceeding and keep separate backups. This notice does not limit your rights under applicable law.</p>
 </article>
 <article class="page">
 <h2>8. Manual and support</h2>
+<figure class="ui-sketch">
+  <img src="./manual-browser-sketch.svg" alt="Browser sketch showing the HomeTV manual, its search box and the Software and source code link in the sidebar.">
+</figure>
 <p>Open the full manual in a browser on your HomeTV:</p>
 <p><a href="http://127.0.0.1:8005"><code>http://127.0.0.1:8005</code></a></p>
 <p><strong>Software and source code</strong><br>Licences and the written offer for the source code shipped on your HomeTV:</p>
 <p><a href="http://127.0.0.1:8005/how/software-and-source/"><code>http://127.0.0.1:8005/how/software-and-source/</code></a></p>
 <footer class="colophon">
   <p><strong>HOMESERVER LLC</strong> · <a href="mailto:owner@arpaservers.com">owner@arpaservers.com</a></p>
-  <p>HomeTV Quick-Start Guide · {{MANUAL_VERSION}} · {{BUILD_DATE}}<br>For dry indoor household use only.</p>
+  <p>{{MANUAL_VERSION}} · Revised {{REVISION_DATE}} · Printed {{PRINTED_AT}}<br>For dry indoor household use only.</p>
 </footer>
 </article>
 </main>

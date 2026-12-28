@@ -12,17 +12,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 APPLIANCES = ("hometv", "homesi", "homeserver")
+REVISION_FORMAT = "%Y-%m-%d"
 STAMP_FORMAT = "%Y-%m-%d %H:%M UTC"
 
 
-def parse_build_date(value):
+def parse_date(value, fmt, expected):
     try:
-        parsed = datetime.strptime(value, STAMP_FORMAT)
-        if parsed.strftime(STAMP_FORMAT) == value:
+        if datetime.strptime(value, fmt).strftime(fmt) == value:
             return value
     except ValueError:
         pass
-    raise argparse.ArgumentTypeError("expected YYYY-MM-DD HH:MM UTC")
+    raise argparse.ArgumentTypeError(f"expected {expected}")
+
+
+def last_revision(appliance, fallback):
+    git = shutil.which("git")
+    if not git:
+        return fallback
+    result = subprocess.run(
+        [git, "log", "-1", "--format=%cs", "--", f"print/{appliance}", "print/theme.css"],
+        cwd=ROOT.parent, text=True, capture_output=True,
+    )
+    return result.stdout.strip() or fallback
 
 
 def page_count_int(path):
@@ -48,9 +59,14 @@ def page_count(path):
     return f"{n} pages"
 
 
-def render_manual(browser, source, output, version, build_date):
+def render_manual(browser, source, output, version, revision_date, printed_at):
     html = source.read_text(encoding="utf-8")
-    for token, value in (("{{MANUAL_VERSION}}", version), ("{{BUILD_DATE}}", build_date)):
+    stamps = {
+        "{{MANUAL_VERSION}}": version,
+        "{{REVISION_DATE}}": revision_date,
+        "{{PRINTED_AT}}": printed_at,
+    }
+    for token, value in stamps.items():
         if token not in html:
             raise RuntimeError(f"{source}: missing print placeholder {token}")
         html = html.replace(token, escape(value))
@@ -149,8 +165,16 @@ def main():
         action="store_true",
         help="also emit a 2-up landscape folded booklet PDF (uses pdfjam if installed, else pdftoppm + Chromium)",
     )
-    parser.add_argument("--build-date", type=parse_build_date, metavar="'YYYY-MM-DD HH:MM UTC'",
-                        help="override the UTC revision stamp on the guides")
+    parser.add_argument(
+        "--revision-date", metavar="YYYY-MM-DD",
+        type=lambda value: parse_date(value, REVISION_FORMAT, "YYYY-MM-DD"),
+        help="override the last-edited date from Git history",
+    )
+    parser.add_argument(
+        "--printed-at", "--build-date", metavar="'YYYY-MM-DD HH:MM UTC'",
+        type=lambda value: parse_date(value, STAMP_FORMAT, "YYYY-MM-DD HH:MM UTC"),
+        help="override the UTC print timestamp (--build-date is an alias)",
+    )
     args = parser.parse_args()
     selected = list(dict.fromkeys(
         name for item in args.appliances
@@ -170,12 +194,14 @@ def main():
     output_dir = ROOT / "dist"
     try:
         version = "v" + (ROOT.parent / "VERSION").read_text(encoding="utf-8").strip()
-        build_date = args.build_date or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+        now = datetime.now(timezone.utc)
+        printed_at = args.printed_at or now.strftime(STAMP_FORMAT)
         output_dir.mkdir(exist_ok=True)
         for name in selected:
             source = ROOT / name / "index.html"
             output = output_dir / f"{name}-manual.pdf"
-            render_manual(browser, source, output, version, build_date)
+            revision_date = args.revision_date or last_revision(name, now.strftime(REVISION_FORMAT))
+            render_manual(browser, source, output, version, revision_date, printed_at)
             print(f"{output} ({page_count(output)})", flush=True)
             if args.booklet:
                 booklet = output_dir / f"{name}-booklet.pdf"
