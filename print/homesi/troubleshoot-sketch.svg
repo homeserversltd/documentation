@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title">
-  <title id="title">HomeSI checks in order: cables, home network, then the model in BRAIN</title>
+  <title id="title">HomeSI checks in order: cables, home network, then the loaded Text-to-Text model</title>
   <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
     <rect x="2" y="2" width="716" height="122" rx="8"/>
     <rect x="2" y="179" width="716" height="122" rx="8"/>
@@ -17,7 +17,7 @@
     <text x="165" y="92">Check power and both ends of the cable.</text>
     <text x="165" y="232" font-weight="700">2. Same Home Network</text>
     <text x="165" y="269">Open HomeSI from a device on that network.</text>
-    <text x="165" y="409" font-weight="700">3. SI → BRAIN Model Loaded</text>
+    <text x="165" y="409" font-weight="700">3. SI → Text-to-Text Model Loaded</text>
     <text x="165" y="446">If chat can’t start, check the slot under SI.</text>
   </g>
 </svg>

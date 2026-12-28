@@ -1,6 +1,15 @@
 @page {
   size: A4 portrait;
   margin: 15mm 16mm;
+  @bottom-center {
+    content: counter(page);
+    font: 11pt Arial, Helvetica, sans-serif;
+    color: #444;
+  }
+}
+
+@page :first {
+  @bottom-center { content: none; }
 }
 
 * { box-sizing: border-box; }
