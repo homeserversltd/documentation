@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" role="img" aria-labelledby="title">
+  <title id="title">Review AI advice yourself before applying changes to HomeSI</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="300" height="159" rx="8"/>
+    <rect x="418" y="2" width="300" height="159" rx="8"/>
+    <rect x="418" y="212" width="300" height="148" rx="8" stroke-width="3.5"/>
+    <rect x="2" y="212" width="300" height="148" rx="8"/>
+    <path d="M302 81h116m-10-8 10 8-10 8 M568 161v51m-8-10 8 10 8-10 M418 286H302m10-8-10 8 10 8" fill="none"/>
+    <path d="M118 42q17-6 34 4 17-10 34-4v42q-17-6-34 4-17-10-34-4z M152 46v42 M541 43h54v35h-26l-12 11V78h-16z m12 12h30m-30 11h24 M131 246h42v31h-42z M139 285h26 M554 261l9 9 19-21" fill="none"/>
+    <path d="M191 393h338v57H191z M214 405l14-4 14 4v13q0 10-14 17-14-7-14-17z m7 13 5 5 9-11" fill="none"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="24" text-anchor="middle">
+    <text x="152" y="130" font-weight="700">Local Manual + Error</text>
+    <text x="568" y="130" font-weight="700">AI Assistant</text>
+    <text x="568" y="310" font-weight="700">You Verify &amp; Approve</text>
+    <text x="568" y="339" font-size="20">Check before acting.</text>
+    <text x="152" y="324" font-weight="700">HomeSI</text>
+    <text x="379" y="430">Keep separate <tspan font-weight="700">Backups</tspan></text>
+  </g>
+</svg>

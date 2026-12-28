@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title">
+  <title id="title">Example chat in Hermes Dashboard using the local BRAIN model</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="716" height="476" rx="10"/>
+    <path d="M2 64h716 M2 374h716" fill="none"/>
+    <path d="M220 118h460q12 0 12 12v91l-22-16H220q-12 0-12-12v-63q0-12 12-12z"/>
+    <path d="M40 262h510q12 0 12 12v65q0 12-12 12H48l-20 15v-92q0-12 12-12z"/>
+    <rect x="28" y="399" width="664" height="54" rx="7"/>
+    <path d="M625 399v54 M643 427l28-10-8 22-6-10-14-2z M657 429l14-12" fill="none"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="23">
+    <text x="27" y="42" font-size="27" font-weight="700">Hermes Dashboard · Local BRAIN</text>
+    <text x="680" y="103" text-anchor="end" font-weight="700">You</text>
+    <text x="232" y="153">My TV screen is blank.</text>
+    <text x="232" y="183">What should I check first?</text>
+    <text x="28" y="248" font-weight="700">Hermes</text>
+    <text x="51" y="298">Check that the TV is on the HDMI input</text>
+    <text x="51" y="328">where the cable is plugged in.</text>
+    <text x="51" y="435">Type a message</text>
+  </g>
+</svg>

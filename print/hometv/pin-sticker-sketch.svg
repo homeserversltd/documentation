@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-labelledby="title">
+  <title id="title">HomeTV unit sticker: masked Admin PIN and Appliance Skeleton Key</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M14 2H372L398 28V403H14Q2 403 2 391V14Q2 2 14 2Z"/>
+    <path d="M372 2v26h26 M2 65h396" fill="none"/>
+    <rect x="22" y="94" width="356" height="117" rx="6"/>
+    <rect x="22" y="246" width="356" height="117" rx="6"/>
+    <rect x="461" y="94" width="257" height="117" rx="6"/>
+    <rect x="461" y="246" width="257" height="117" rx="6"/>
+    <path d="M378 151h83m-10-8 10 8-10 8 M378 303h83m-10-8 10 8-10 8" fill="none"/>
+    <path d="M579 140v-8a10 10 0 0 1 20 0v8 M580 276a9 9 0 1 0 7 14h17v-7h-6v-5h-11a9 9 0 0 0-7-2z" fill="none"/>
+    <rect x="574" y="140" width="30" height="20" rx="3"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="25">
+    <text x="25" y="42" font-weight="700">Sticker on your HomeTV</text>
+    <text x="40" y="144" font-weight="700">Admin PIN:</text>
+    <text x="40" y="179" letter-spacing="3">••••</text>
+    <text x="40" y="296" font-weight="700">Appliance Skeleton Key:</text>
+    <text x="40" y="331" letter-spacing="3">••••••••</text>
+    <text x="589" y="187" text-anchor="middle">Settings PIN prompt</text>
+    <text x="589" y="339" text-anchor="middle">Recovery only</text>
+  </g>
+</svg>

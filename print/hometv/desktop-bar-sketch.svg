@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 378" role="img" aria-labelledby="title">
+  <title id="title">HomeTV desktop with the top bar and Settings gear</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="716" height="374" rx="10"/>
+    <path d="M2 68h716 M2 297h716" fill="none"/>
+    <rect x="20" y="17" width="38" height="37" rx="4"/>
+    <rect x="91" y="17" width="120" height="37" rx="4"/>
+    <path d="M30 27h5v5h-5z M43 27h5v5h-5z M30 39h5v5h-5z M43 39h5v5h-5z M99 51h24"/>
+    <path d="M441 28q14-13 28 0m-23 6q9-8 18 0m-13 6q4-3 8 0 M452 46h6 M488 30h8l11-9v29l-11-9h-8z m24-3a12 12 0 0 1 0 15m5-20a20 20 0 0 1 0 25" fill="none"/>
+    <path d="M563 21h7l1 5 5 2 5-2 5 5-2 5 2 5 5 1v7l-5 1-2 5 2 5-5 5-5-2-5 2-1 5h-7l-1-5-5-2-5 2-5-5 2-5-2-5-5-1v-7l5-1 2-5-2-5 5-5 5 2 5-2z" transform="translate(170 4) scale(.7)"/>
+    <circle cx="566.5" cy="36" r="5"/>
+    <path d="M701 16v39"/>
+    <path d="M39 54v71h93 M151 54v36h178v110h21 M566 56v65h-38" fill="none"/>
+    <circle cx="132" cy="125" r="3" fill="#111"/>
+    <circle cx="350" cy="200" r="3" fill="#111"/>
+    <circle cx="528" cy="121" r="3" fill="#111"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="23">
+    <text x="105" y="43" font-weight="700">1</text>
+    <text x="144" y="43">2</text>
+    <text x="183" y="43">3</text>
+    <text x="679" y="43" text-anchor="end">10:30</text>
+    <text x="142" y="133" font-weight="700">App launcher</text>
+    <text x="361" y="208" font-weight="700">Workspaces</text>
+    <text x="516" y="129" text-anchor="end" font-weight="700">Settings</text>
+    <text x="360" y="346" text-anchor="middle">Open Settings from the gear on the top bar.</text>
+  </g>
+</svg>

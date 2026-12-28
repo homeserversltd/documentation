@@ -48,13 +48,15 @@
   <li>Find HomeSI’s address in your router’s list of connected devices.</li>
   <li>Open that address in your browser using <code>http://</code>.</li>
 </ol>
-<p>The initial Admin PIN on the unit sticker opens Admin Mode. The separate <strong>Appliance Skeleton Key</strong> on the sticker is for recovering full system access.</p>
+<p>The initial Admin PIN on the unit sticker opens Admin Mode. The separate <strong>Appliance Skeleton Key</strong> is the initial password for Hermes Dashboard.</p>
 <p class="notice notice-notice"><strong class="signal">NOTICE</strong> Anyone who sees the sticker could use its credentials to get access. Keep it out of photos and messages.</p>
 <ol start="3">
   <li>Choose <kbd>Enter Admin Mode</kbd>.</li>
   <li>Enter the initial Admin PIN from the sticker when prompted.</li>
-  <li>Change the Admin PIN in Settings straight away.</li>
 </ol>
+<figure class="ui-sketch panel-sketch">
+  <img src="./open-homesi-sketch.svg" alt="Open your HomeSI address in a browser, choose Enter Admin Mode, and use the Admin PIN from the sticker when prompted.">
+</figure>
 </article>
 <article class="page">
 <h2>4. Load a chat model</h2>
@@ -83,17 +85,26 @@
   <li>Ask a question in your own words.</li>
 </ol>
 <p>A reply confirms that Hermes is ready. If there’s no chat model, return to panel 4.</p>
+<figure class="ui-sketch panel-sketch">
+  <img src="./hermes-chat-sketch.svg" alt="An example Hermes Dashboard chat using the local BRAIN model: an owner asks what to check when a display is blank, and Hermes suggests checking the selected input.">
+</figure>
 </article>
 <article class="page">
 <h2>6. Troubleshooting</h2>
 <p><strong>Can’t open HomeSI?</strong> Check that it has power and that Ethernet is connected at both ends. Check that your browser device is on the same home network.</p>
 <p><strong>▲ Needs a chat model?</strong> Go to <kbd>SI</kbd>, choose one of the six models, and load it into <kbd>BRAIN</kbd>. Check that <kbd>Assistant model</kbd> uses that slot before trying again.</p>
 <p><strong>Forgot the Admin PIN?</strong> Use the sticker only if you never changed the PIN. For a forgotten replacement, contact support without sharing the sticker.</p>
+<figure class="ui-sketch panel-sketch">
+  <img src="./troubleshoot-sketch.svg" alt="Check power and Ethernet, then the home network. If HomeSI opens but Hermes can’t answer, check the BRAIN model under SI.">
+</figure>
 </article>
 <article class="page">
 <h2>7. Using an AI assistant</h2>
 <p>Use HomeSI or another capable, current AI assistant alongside the local manual to find a setting or troubleshoot a problem. Give it your appliance name and the error you see. Check its advice against the manual, and don’t share passwords or PINs.</p>
 <p class="notice notice-notice"><strong class="signal">NOTICE</strong> You own and control this appliance. HOMESERVER LLC is not responsible for data loss, configuration changes, or system damage caused by commands you run or authorize an AI assistant to execute. Always verify destructive steps before proceeding and keep separate backups. This notice does not limit your rights under applicable law.</p>
+<figure class="ui-sketch panel-sketch">
+  <img src="./ai-workflow-sketch.svg" alt="Use the local manual and the error with an AI assistant. You verify and approve changes before they reach HomeSI. Keep separate backups.">
+</figure>
 </article>
 <article class="page">
 <h2>8. Manual and support</h2>

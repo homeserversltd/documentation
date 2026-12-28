@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title">
+  <title id="title">HomeSI checks in order: cables, home network, then the model in BRAIN</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="716" height="122" rx="8"/>
+    <rect x="2" y="179" width="716" height="122" rx="8"/>
+    <rect x="2" y="356" width="716" height="122" rx="8"/>
+    <path d="M140 2v122m0 55v122m0 55v122 M360 124v55m-8-10 8 10 8-10 M360 301v55m-8-10 8 10 8-10" fill="none"/>
+    <path d="M53 38h37v29a18.5 18.5 0 0 1-37 0z M61 38V25m21 13V25 M72 86v15"/>
+    <path d="M39 231q32-29 64 0m-54 11q22-20 44 0m-34 11q12-11 24 0" fill="none"/>
+    <circle cx="71" cy="262" r="3" fill="#111"/>
+    <rect x="43" y="395" width="56" height="46" rx="5"/>
+    <rect x="55" y="406" width="32" height="24" rx="2"/>
+    <path d="M53 386v9m18-9v9m18-9v9 M53 441v9m18-9v9m18-9v9 M34 407h9m-9 21h9 M99 407h9m-9 21h9" fill="none"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="24">
+    <text x="165" y="55" font-weight="700">1. Power &amp; Ethernet</text>
+    <text x="165" y="92">Check power and both ends of the cable.</text>
+    <text x="165" y="232" font-weight="700">2. Same Home Network</text>
+    <text x="165" y="269">Open HomeSI from a device on that network.</text>
+    <text x="165" y="409" font-weight="700">3. SI → BRAIN Model Loaded</text>
+    <text x="165" y="446">If chat can’t start, check the slot under SI.</text>
+  </g>
+</svg>

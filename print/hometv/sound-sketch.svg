@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 512" role="img" aria-labelledby="title">
+  <title id="title">HomeTV Settings with Sound selected and HDMI audio output shown</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="716" height="508" rx="10"/>
+    <path d="M2 54H718 M208 54V510 M675 19l14 14m0-14-14 14" fill="none"/>
+    <rect x="17" y="340" width="174" height="54" rx="5" stroke-width="3.5"/>
+    <rect x="230" y="263" width="466" height="83" rx="5"/>
+    <rect x="399" y="282" width="278" height="45" rx="5"/>
+    <rect x="230" y="363" width="466" height="105" rx="5"/>
+    <rect x="619" y="400" width="57" height="47" rx="5"/>
+    <path d="m646 300 8 8 8-8 M255 423h344" fill="none"/>
+    <path d="M255 423h208" stroke-width="5"/>
+    <circle cx="463" cy="423" r="9"/>
+    <path d="M335 138h39l60-44v142l-60-44h-39z M464 129a51 51 0 0 1 0 72m25-95a84 84 0 0 1 0 118m25-142a118 118 0 0 1 0 166 M630 419h8l10-8v25l-10-8h-8z m25-1 10 10m0-10-10 10" fill="none"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="22">
+    <text x="26" y="35" font-weight="700">Settings</text>
+    <text x="37" y="119">About</text>
+    <text x="37" y="183">Appearance</text>
+    <text x="37" y="247">Backups</text>
+    <text x="37" y="311">Displays</text>
+    <text x="37" y="375" font-weight="700">Sound</text>
+    <text x="37" y="439">Updates</text>
+    <text x="253" y="312">Output device</text>
+    <text x="417" y="312">TV · HDMI Audio</text>
+    <text x="253" y="398">Output volume</text>
+  </g>
+</svg>

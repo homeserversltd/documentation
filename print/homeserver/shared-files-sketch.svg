@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 438" role="img" aria-labelledby="title">
+  <title id="title">One set of HomeServer shares, available on the web, Windows, and Mac</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="716" height="174" rx="10"/>
+    <path d="M2 57h716 M36 23h42v21H36z m9 14h9m11 0h5" fill="none"/>
+    <path d="M54 82h26l8 9h42v40H54z m0 20h76 M232 82h26l8 9h42v40h-76z m0 20h76 M412 82h26l8 9h42v40h-76z m0 20h76 M590 82h26l8 9h42v40h-76z m0 20h76"/>
+    <path d="M360 176v117 M117 293v-62h486v62 M109 283l8 10 8-10 M352 283l8 10 8-10 M595 283l8 10 8-10" fill="none"/>
+    <rect x="2" y="293" width="230" height="143" rx="8"/>
+    <rect x="245" y="293" width="230" height="143" rx="8"/>
+    <rect x="488" y="293" width="230" height="143" rx="8"/>
+    <path d="M94 313h46v32H94z m0 8h46 M340 317l41-5v35l-41-5z m0 12h41 m-23-14v30 M579 313h48v31h-48z m24 31v8m-10 0h20" fill="none"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="23" text-anchor="middle">
+    <text x="95" y="39" text-anchor="start" font-weight="700">HomeServer</text>
+    <text x="687" y="39" text-anchor="end" font-family="monospace">/mnt/nas</text>
+    <text x="92" y="159">media</text>
+    <text x="270" y="159">music</text>
+    <text x="450" y="159">photos</text>
+    <text x="628" y="159">books</text>
+    <text x="117" y="385" font-weight="700">File Browser</text>
+    <text x="117" y="415">Web</text>
+    <text x="360" y="385" font-weight="700">Windows</text>
+    <text x="360" y="415" font-family="monospace" font-size="20">\\home.arpa</text>
+    <text x="603" y="385" font-weight="700">Mac</text>
+    <text x="603" y="415" font-family="monospace" font-size="20">smb://home.arpa</text>
+  </g>
+</svg>

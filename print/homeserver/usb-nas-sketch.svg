@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 375" role="img" aria-labelledby="title">
+  <title id="title">Admin storage: check the drive, confirm erase, then check that the NAS is ready</title>
+  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="2" y="2" width="716" height="371" rx="10"/>
+    <path d="M2 54h716"/>
+    <rect x="23" y="76" width="674" height="120" rx="6"/>
+    <rect x="50" y="106" width="89" height="61" rx="5"/>
+    <path d="M50 149h89 M60 158h20 M120 158h7" fill="none"/>
+    <rect x="423" y="110" width="253" height="53" rx="5" stroke-width="3.5"/>
+    <path d="M550 163v105H469m10-8-10 8 10 8" fill="none"/>
+    <rect x="172" y="239" width="297" height="60" rx="6"/>
+    <path d="M320 299v28m-8-10 8 10 8-10" fill="none"/>
+    <rect x="172" y="327" width="297" height="35" rx="5"/>
+    <path d="m187 345 5 5 9-11" fill="none"/>
+  </g>
+  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="23">
+    <text x="25" y="36" font-weight="700">Admin · Storage</text>
+    <text x="692" y="35" text-anchor="end">Example drive</text>
+    <text x="158" y="125" font-weight="700">USB drive detected</text>
+    <text x="158" y="159">Portable SSD · 1 TB</text>
+    <text x="549" y="145" text-anchor="middle" font-weight="700">Make this my NAS</text>
+    <text x="320" y="277" text-anchor="middle">Confirm erase only if safe</text>
+    <text x="219" y="352" font-size="21" font-weight="700">LUKS2 Encrypted · Ready</text>
+  </g>
+</svg>
