@@ -6,10 +6,23 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from datetime import datetime, timezone
+from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 APPLIANCES = ("hometv", "homesi", "homeserver")
+STAMP_FORMAT = "%Y-%m-%d %H:%M UTC"
+
+
+def parse_build_date(value):
+    try:
+        parsed = datetime.strptime(value, STAMP_FORMAT)
+        if parsed.strftime(STAMP_FORMAT) == value:
+            return value
+    except ValueError:
+        pass
+    raise argparse.ArgumentTypeError("expected YYYY-MM-DD HH:MM UTC")
 
 
 def page_count_int(path):
@@ -35,6 +48,30 @@ def page_count(path):
     return f"{n} pages"
 
 
+def render_manual(browser, source, output, version, build_date):
+    html = source.read_text(encoding="utf-8")
+    for token, value in (("{{MANUAL_VERSION}}", version), ("{{BUILD_DATE}}", build_date)):
+        if token not in html:
+            raise RuntimeError(f"{source}: missing print placeholder {token}")
+        html = html.replace(token, escape(value))
+    if "{{" in html:
+        raise RuntimeError(f"{source}: unresolved print placeholder")
+    # The wordmark, stylesheet, and hookup diagram use relative URLs.
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=source.parent,
+        prefix=".print-", suffix=".html", delete=False,
+    ) as rendered:
+        temp_path = Path(rendered.name)
+        try:
+            rendered.write(html)
+            rendered.close()
+            subprocess.run([browser, "--headless", "--no-sandbox", "--disable-gpu",
+                            f"--print-to-pdf={output}", "--no-pdf-header-footer",
+                            temp_path.as_uri()], check=True, timeout=120)
+        finally:
+            temp_path.unlink(missing_ok=True)
+
+
 def impose_booklet_chromium(browser, source_pdf, booklet_pdf):
     """Impose an A4 portrait PDF into 2-up landscape A4 saddle-stitch spreads."""
     pdftoppm = shutil.which("pdftoppm")
@@ -42,8 +79,9 @@ def impose_booklet_chromium(browser, source_pdf, booklet_pdf):
         raise RuntimeError("--booklet requires pdfjam or pdftoppm; install one and try again")
     with tempfile.TemporaryDirectory(prefix="booklet-") as tmp:
         tmp_dir = Path(tmp)
+        # An A4 page shrinks by sqrt(2) in the spread, so render at >= 600 / sqrt(2) dpi.
         subprocess.run(
-            [pdftoppm, "-png", "-r", "300", str(source_pdf), str(tmp_dir / "page")],
+            [pdftoppm, "-png", "-r", "425", str(source_pdf), str(tmp_dir / "page")],
             check=True,
         )
         page_imgs = sorted(tmp_dir.glob("page-*.png"))
@@ -111,6 +149,8 @@ def main():
         action="store_true",
         help="also emit a 2-up landscape folded booklet PDF (uses pdfjam if installed, else pdftoppm + Chromium)",
     )
+    parser.add_argument("--build-date", type=parse_build_date, metavar="'YYYY-MM-DD HH:MM UTC'",
+                        help="override the UTC revision stamp on the guides")
     args = parser.parse_args()
     selected = list(dict.fromkeys(
         name for item in args.appliances
@@ -128,14 +168,14 @@ def main():
         parser.error("Chromium or Google Chrome is required")
     pdfjam = shutil.which("pdfjam") if args.booklet else None
     output_dir = ROOT / "dist"
-    output_dir.mkdir(exist_ok=True)
     try:
+        version = "v" + (ROOT.parent / "VERSION").read_text(encoding="utf-8").strip()
+        build_date = args.build_date or datetime.now(timezone.utc).strftime(STAMP_FORMAT)
+        output_dir.mkdir(exist_ok=True)
         for name in selected:
             source = ROOT / name / "index.html"
             output = output_dir / f"{name}-manual.pdf"
-            subprocess.run([browser, "--headless", "--no-sandbox", "--disable-gpu",
-                            f"--print-to-pdf={output}", "--no-pdf-header-footer",
-                            source.as_uri()], check=True, timeout=120)
+            render_manual(browser, source, output, version, build_date)
             print(f"{output} ({page_count(output)})", flush=True)
             if args.booklet:
                 booklet = output_dir / f"{name}-booklet.pdf"
