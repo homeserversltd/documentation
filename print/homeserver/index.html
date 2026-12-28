@@ -75,10 +75,10 @@
   <li>Open <a href="https://home.arpa/"><code>https://home.arpa/</code></a> in your browser.</li>
 </ol>
 <p><strong>Certificate warning on first visit?</strong> Connect a computer directly to your HomeServer’s <code>(2) LAN</code> port to confirm which box you’re reaching. On that connection, open <code>https://home.arpa/</code> and use <kbd>Admin → Install Certificate</kbd>. Follow the instructions for your device. If you can’t verify the connection or the warning persists after installing the certificate, stop and contact support.</p>
-<p>The initial Admin PIN on the unit sticker opens Admin Mode. The separate <strong>Appliance Skeleton Key</strong> on the sticker unlocks the vault the first time and is used for root recovery. Keep the sticker private.</p>
+<p>The factory default Admin PIN is <code>1</code> (for opening Admin Mode). It is separate from the unique <strong>Appliance Skeleton Key</strong> printed on the unit sticker, which unlocks the vault on first setup and is used for root recovery. Keep the sticker private.</p>
 <ol start="3">
-  <li>Enter the initial Admin PIN when prompted.</li>
-  <li>Change the Admin PIN in Settings straight away.</li>
+  <li>Enter the factory default Admin PIN <code>1</code> when prompted.</li>
+  <li>Change the Admin PIN in Settings right away.</li>
   <li>Unlock the vault with the Appliance Skeleton Key when prompted on first setup.</li>
 </ol>
 </article>
@@ -289,7 +289,7 @@
 <p><strong>Can’t reach <code>https://home.arpa</code>?</strong> Check that your device is on the HomeServer side of the network. Try <code>192.168.123.1</code> as a reachability check only. If it responds but the name does not, check your device’s DNS settings. Don’t enter credentials at that address.</p>
 <p><strong>No internet?</strong> Check modem to <code>WAN</code> and your access point or switch to <code>LAN</code>. Restart the modem if it needs to recognise HomeServer.</p>
 <p><strong>Drive missing after a restart?</strong> Unlock your vault (<code>/vault</code>) when prompted, then check the USB cable and drive status. Do not format the drive to make it reappear.</p>
-<p><strong>Forgot the Admin PIN?</strong> Use the sticker only if you never changed the PIN. For a forgotten replacement, contact support without sharing the sticker.</p>
+<p><strong>Forgot the Admin PIN?</strong> If you never changed the PIN, try the factory default <code>1</code>. For a forgotten replacement, contact support without sharing the unit sticker.</p>
 <p><strong>Books or photos not appearing?</strong> Confirm books were placed in <code>books/upload/</code> (check <code>books/upload/.failed/</code> for unreadable files) and photos were placed inside a <code>photos/&lt;album&gt;/</code> subfolder followed by <kbd>Quick Local Synchronization</kbd> in Piwigo Admin.</p>
 <h3>Using an AI assistant</h3>
 <p>Use HomeSI or another capable, current AI assistant alongside the local manual to find a setting or troubleshoot a problem. Give it your appliance name and the error you see. Check its advice against the manual, and don’t share passwords or PINs.</p>
@@ -303,7 +303,7 @@
 </figure>
 <p>Open the full manual from your HomeServer network:</p>
 <p><a href="https://docs.home.arpa/"><code>https://docs.home.arpa/</code></a></p>
-<p>Search the manual for complete service guides, certificate instructions, Tailscale setup, scheduled backups, and recovery steps.</p>
+<p>Includes the <strong>Set up your Sovereign Three</strong> household guide at <a href="https://docs.home.arpa/start-sovereign-three/"><code>https://docs.home.arpa/start-sovereign-three/</code></a>, plus service guides, certificates, Tailscale, backups, and recovery.</p>
 <p><strong>Software and source code</strong><br>Licences and the written offer for the source code shipped on your HomeServer:</p>
 <p><a href="https://docs.home.arpa/how/software-and-source/"><code>https://docs.home.arpa/how/software-and-source/</code></a></p>
 <footer class="colophon">

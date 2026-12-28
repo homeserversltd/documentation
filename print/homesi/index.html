@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <title>HomeSI Quick-Start Guide</title>
 <link rel="stylesheet" href="../theme.css">
+<style>
+.panel-tight p { margin: 0 0 2.6mm; font-size: 12.5pt; line-height: 1.32; }
+.panel-tight ol { margin: 0 0 2.8mm; font-size: 12.5pt; line-height: 1.32; }
+.panel-tight li { margin-bottom: 1.4mm; }
+.panel-tight .notice { margin: 2.2mm 0; padding: 2mm 3.2mm; font-size: 11.8pt; line-height: 1.3; }
+.panel-tight .ui-sketch.panel-sketch { margin: 2.5mm 0 0; }
+.panel-tight .ui-sketch.panel-sketch img { max-height: 102mm; }
+.p5-note { margin: 0 0 3mm; font-size: 12.4pt; line-height: 1.32; }
+</style>
 </head>
 <body>
 <main>
@@ -41,21 +50,19 @@
   <li>Press the power button on HomeSI.</li>
 </ol>
 </article>
-<article class="page">
+<article class="page panel-tight">
 <h2>3. Open HomeSI</h2>
-<p>Use a phone or computer on the same home network. The HomeSI web screen uses HTTP on port <code>80</code>.</p>
 <ol>
-  <li>Find HomeSI’s address in your router’s list of connected devices.</li>
-  <li>Open that address in your browser using <code>http://</code>.</li>
+  <li>With a HomeServer, accept <strong>House Link-Up</strong> at <code>https://home.arpa</code>, then open <a href="https://si.home.arpa"><code>https://si.home.arpa</code></a>. No HomeServer yet? Open <code>http://&lt;your-homesi-address&gt;</code> from your router’s device list.</li>
 </ol>
-<p>The initial Admin PIN on the unit sticker opens Admin Mode. The separate <strong>Appliance Skeleton Key</strong> is the initial password for Hermes Dashboard.</p>
-<p class="notice notice-notice"><strong class="signal">NOTICE</strong> Anyone who sees the sticker could use its credentials to get access. Keep it out of photos and messages.</p>
-<ol start="3">
-  <li>Choose <kbd>Enter Admin Mode</kbd>.</li>
-  <li>Enter the initial Admin PIN from the sticker when prompted.</li>
+<p>The factory default Admin PIN is <code>1</code> (for opening Admin Mode). It is separate from the unique <strong>Appliance Skeleton Key</strong> on the unit sticker (the initial Hermes Dashboard password).</p>
+<p class="notice notice-notice"><strong class="signal">NOTICE</strong> Anyone who sees the sticker could use its key to get access. Keep it out of photos and messages.</p>
+<ol start="2">
+  <li>Choose <kbd>Enter Admin Mode</kbd> and enter factory default Admin PIN <code>1</code>.</li>
+  <li>Change it right away under <kbd>Admin → System → Secrets &amp; Access → Change Admin PIN</kbd>.</li>
 </ol>
 <figure class="ui-sketch panel-sketch">
-  <img src="./open-homesi-sketch.svg" alt="Open your HomeSI address in a browser, choose Enter Admin Mode, and use the Admin PIN from the sticker when prompted.">
+  <img src="./open-homesi-sketch.svg" alt="Open https://si.home.arpa/ (or http://<homesi>/), choose Enter Admin Mode, enter factory default Admin PIN 1, and change it under Secrets & Access.">
 </figure>
 </article>
 <article class="page">
@@ -85,6 +92,7 @@
   <li>Ask a question in your own words.</li>
 </ol>
 <p>A reply confirms that Hermes is ready. If there’s no chat model, return to page 4.</p>
+<p class="p5-note">Later, connect <strong>Agora chat</strong> at <kbd>Admin → System → Connections → Matrix</kbd> (using <strong>Bot username</strong> + <strong>Bot password</strong>), or pair <strong>HomeTV Moonlight</strong> at <kbd>Admin → System → Connections → Remote Desktop</kbd>.</p>
 <figure class="ui-sketch panel-sketch">
   <img src="./hermes-chat-sketch.svg" alt="An example Hermes Dashboard chat using a local Text-to-Text model: an owner asks what to check when a display is blank, and Hermes suggests checking the selected input.">
 </figure>
@@ -93,7 +101,7 @@
 <h2>6. Troubleshooting</h2>
 <p><strong>Can’t open HomeSI?</strong> Check that it has power and that Ethernet is connected at both ends. Check that your browser device is on the same home network.</p>
 <p><strong>▲ Needs a chat model?</strong> Go to <kbd>SI</kbd> and check that a <kbd>Text-to-Text</kbd> model appears under <kbd>Loaded in Memory</kbd>. If it’s missing or Hermes isn’t using it, follow page 4.</p>
-<p><strong>Forgot the Admin PIN?</strong> Use the sticker only if you never changed the PIN. For a forgotten replacement, contact support without sharing the sticker.</p>
+<p><strong>Forgot the Admin PIN?</strong> If you never changed the PIN, try the factory default <code>1</code>. For a forgotten replacement, contact support without sharing the unit sticker.</p>
 <figure class="ui-sketch panel-sketch">
   <img src="./troubleshoot-sketch.svg" alt="Check power and Ethernet, then the home network. If HomeSI opens but Hermes can’t answer, check for a loaded Text-to-Text model under SI.">
 </figure>
@@ -111,10 +119,9 @@
 <figure class="ui-sketch">
   <img src="./manual-browser-sketch.svg" alt="Browser sketch showing the HomeSI manual, its search box and the Software and source code link in the sidebar.">
 </figure>
-<p>Open the full manual at the address below. Replace <code>&lt;homesi&gt;</code> with the address you found on page 3.</p>
-<p><code>http://&lt;homesi&gt;/manual/</code></p>
+<p>Open the full manual at <code>https://si.home.arpa/manual/</code> (or <code>http://&lt;homesi&gt;/manual/</code> without a HomeServer). Inside, see <strong>Set up your Sovereign Three</strong> for the full household walkthrough.</p>
 <p><strong>Software and source code</strong><br>Licences and the written offer for the source code shipped on your HomeSI:</p>
-<p><code>http://&lt;homesi&gt;/manual/how/software-and-source/</code></p>
+<p><code>https://si.home.arpa/manual/how/software-and-source/</code></p>
 <footer class="colophon">
   <p><strong>HOMESERVER LLC</strong> · <a href="mailto:owner@arpaservers.com">owner@arpaservers.com</a></p>
   <p>{{MANUAL_VERSION}} · Revised {{REVISION_DATE}} · Printed {{PRINTED_AT}}<br>For dry indoor household use only.</p>

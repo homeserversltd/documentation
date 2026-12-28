@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <title>HomeTV Quick-Start Guide</title>
 <link rel="stylesheet" href="../theme.css">
+<style>
+.p6-tight table { margin-bottom: 3mm; font-size: 13pt; }
+.p6-tight th, .p6-tight td { padding: 1.5mm 2mm; }
+.callout-compact { margin: 2.5mm 0 3.5mm; padding: 2mm 3.5mm; font-size: 12pt; line-height: 1.32; }
+.p6-tight .ui-sketch.panel-sketch img { max-height: 102mm; }
+</style>
 </head>
 <body>
 <main>
@@ -48,15 +54,15 @@
 </article>
 <article class="page">
 <h2>3. Change your Admin PIN</h2>
-<p>The desktop appears after startup. The initial Admin PIN on the unit sticker opens protected settings. The separate <strong>Appliance Skeleton Key</strong> on the sticker is for recovering full system access.</p>
-<p class="notice notice-notice"><strong class="signal">NOTICE</strong> Anyone who sees the sticker could use its credentials to get access. Keep it out of photos and messages.</p>
+<p>The desktop appears after startup. The factory default Admin PIN is <code>1</code> (opens protected settings). It is separate from the unique <strong>Appliance Skeleton Key</strong> printed on your unit sticker (system recovery only).</p>
+<p class="notice notice-notice"><strong class="signal">NOTICE</strong> Anyone who sees the unit sticker could use its key to get full access. Keep it out of photos and messages.</p>
 <ol>
   <li>Open <kbd>Settings</kbd>.</li>
-  <li>Enter the initial Admin PIN from the sticker when prompted.</li>
-  <li>Change the Admin PIN in <kbd>Settings</kbd> straight away.</li>
+  <li>Enter the factory default Admin PIN <code>1</code> when prompted.</li>
+  <li>Change the Admin PIN in <kbd>Settings</kbd> right away.</li>
 </ol>
 <figure class="ui-sketch panel-sketch">
-  <img src="./pin-sticker-sketch.svg" alt="The unit sticker has two separate entries. Use the Admin PIN at the Settings prompt and keep the Appliance Skeleton Key for system recovery.">
+  <img src="./pin-sticker-sketch.svg" alt="Factory default Admin PIN is 1 for the Settings PIN prompt (change right away), separate from the unique Appliance Skeleton Key on the unit sticker for recovery only.">
 </figure>
 </article>
 <article class="page">
@@ -84,7 +90,7 @@
   <figcaption>Sound settings, simplified. The output name depends on your TV.</figcaption>
 </figure>
 </article>
-<article class="page">
+<article class="page p6-tight">
 <h2>6. Find a setting</h2>
 <table aria-label="HomeTV Settings tabs">
 <thead><tr><th scope="col">Tab</th><th scope="col">Use it to</th></tr></thead>
@@ -97,6 +103,7 @@
 <tr><th scope="row"><kbd>Updates</kbd></th><td>Manage software updates.</td></tr>
 </tbody>
 </table>
+<p class="callout callout-compact"><strong>Pairing with HomeSI (Moonlight):</strong> Open Moonlight from the bottom bar, leave the 4-digit PIN on the TV, and enter it from your phone or laptop at <code>https://si.home.arpa</code> → <kbd>Admin → System → Connections → Remote Desktop</kbd>.</p>
 <figure class="ui-sketch panel-sketch">
   <img src="./desktop-bar-sketch.svg" alt="HomeTV desktop sketch: the bottom bar has the app launcher and workspaces on the left, system meters in the center, and volume, the Settings gear, and the clock on the right.">
   <figcaption>Open Settings from the gear on the bottom bar.</figcaption>
@@ -106,7 +113,7 @@
 <h2>7. Troubleshooting</h2>
 <p><strong>No picture at startup?</strong> Check power and the selected HDMI input. Unplug HomeTV before reseating or swapping the HDMI cable.</p>
 <p><strong>No network?</strong> Check the Ethernet cable at both ends or reconnect to your Wi-Fi network.</p>
-<p><strong>Forgot the Admin PIN?</strong> Use the sticker only if you never changed the PIN. For a forgotten replacement, contact support without sharing the sticker.</p>
+<p><strong>Forgot the Admin PIN?</strong> If you never changed the PIN, try the factory default <code>1</code>. For a forgotten replacement, contact support without sharing the unit sticker.</p>
 <h3>Using an AI assistant</h3>
 <p>Use HomeSI or another capable, current AI assistant alongside the local manual to find a setting or troubleshoot a problem. Give it your appliance name and the error you see. Check its advice against the manual, and don’t share passwords or PINs.</p>
 <p class="notice notice-notice"><strong class="signal">NOTICE</strong> You own and control this appliance. HOMESERVER LLC is not responsible for data loss, configuration changes, or system damage caused by commands you run or authorize an AI assistant to execute. Always verify destructive steps before proceeding and keep separate backups. This notice does not limit your rights under applicable law.</p>
@@ -118,6 +125,7 @@
 </figure>
 <p>Open the full manual in a browser on your HomeTV:</p>
 <p><a href="http://127.0.0.1:8005"><code>http://127.0.0.1:8005</code></a></p>
+<p>Includes <strong>Set up your Sovereign Three</strong> for connecting HomeTV with HomeSI and HomeServer.</p>
 <p><strong>Software and source code</strong><br>Licences and the written offer for the source code shipped on your HomeTV:</p>
 <p><a href="http://127.0.0.1:8005/how/software-and-source/"><code>http://127.0.0.1:8005/how/software-and-source/</code></a></p>
 <footer class="colophon">

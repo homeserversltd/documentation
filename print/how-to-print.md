@@ -6,8 +6,8 @@ This guide covers printing the folded setup booklets for **HomeServer**, **HomeS
 
 Each appliance has two PDFs:
 
-- **`*-Booklet.pdf`** — **Use this one for folded booklets.** Pages are already arranged 2-up in landscape saddle-stitch order (`[8|1]`, `[2|7]`, `[6|3]`, `[4|5]`) so you just print double-sided and fold in half:
-  - `HomeServer-Booklet.pdf` (4 landscape sides = 2 sheets, folds to an 8-page booklet)
+- **`*-Booklet.pdf`** — **Use this one for folded booklets.** Pages are already arranged 2-up in landscape saddle-stitch order (`[12|1]`, `[2|11]`, `[10|3]`, `[4|9]`, `[8|5]`, `[6|7]` for HomeServer; `[8|1]`, `[2|7]`, `[6|3]`, `[4|5]` for HomeSI and HomeTV) so you just print double-sided and fold in half:
+  - `HomeServer-Booklet.pdf` (6 landscape sides = 3 sheets, folds to a 12-page booklet)
   - `HomeSI-Booklet.pdf` (4 landscape sides = 2 sheets, folds to an 8-page booklet)
   - `HomeTV-Booklet.pdf` (4 landscape sides = 2 sheets, folds to an 8-page booklet)
 - **`*-Setup-Guide.pdf`** — Single-page A4 reading copy (for screen viewing, full-page printing, or manual imposition).
@@ -29,7 +29,7 @@ Open the `*-Booklet.pdf` file in Chromium (or your system PDF viewer) and print 
 
 ## 3. Fold and bind
 
-1. Keep the printed sheets in the exact order they came out of the printer (2 sheets per booklet).
+1. Keep the printed sheets in the exact order they came out of the printer (3 sheets for HomeServer; 2 sheets for HomeSI and HomeTV).
 2. Fold the stack in half once down the center crease so the black **HOMESERVER LLC** cover faces outward on the front.
 3. Staple along the spine fold if desired. Pages now read sequentially from front to back.
 
@@ -64,4 +64,4 @@ pdfjam --booklet true --landscape HomeServer-Setup-Guide.pdf --outfile HomeServe
 
 - **Back pages are upside down:** Change your printer's duplex setting from *Flip on long edge* to **Flip on short edge**.
 - **Cover banner clipped at the edges:** Select **Fit to printable area** in the print dialog (most home printers have a 3–5 mm non-printable margin).
-- **Blank pages at the end of HomeTV / HomeSI:** Both have 6 content pages, padded to 8 sides (2 sheets) for saddle-stitch folding so pages 7–8 remain clean inside the back cover.
+- **Page counts per booklet:** HomeServer is 12 pages (6 landscape sides, 3 sheets); HomeSI and HomeTV are each 8 pages (4 landscape sides, 2 sheets). All three fill their folded signatures with zero blank padding pages.
