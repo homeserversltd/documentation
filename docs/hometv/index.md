@@ -22,6 +22,7 @@ Ready to get your living room set up? Walk through these three stops:
 ## Use your box
 
 - [Your screen and top bar](screen-and-bar.md) — find apps, workspaces, dictation, and screenshots
+- [Stream your HomeSI with Moonlight](moonlight.md) — bring your HomeSI desktop to the living room
 - [Display and projector](display-and-projector.md) — make the picture fit your room
 - [Sound in your room](sound.md) — choose your speakers and try a test tone
 - [Find your way around Settings](settings.md) — discover the controls in one friendly place
