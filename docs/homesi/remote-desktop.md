@@ -14,16 +14,13 @@ Connect a monitor and your input devices to your HomeSI, then use the desktop on
 
 1. Connect your HomeSI and the device you want to use to your home network.
 2. Open a Moonlight client on that device and find your HomeSI. If it isn't discovered, add the HomeSI by its network address.
-3. Open Sunshine's web interface:
+3. Select your HomeSI in Moonlight and leave the four-digit pairing PIN on screen.
+4. Pair using whichever of these options is easiest where you're sitting:
 
-    - **On your HomeSI:** Go to `https://localhost:47990` in a browser, or click the Sunshine icon in the bottom-right system tray and choose **Open Sunshine**.
-    - **From another device on your home network:** Go to `https://<your-homesi-address>:47990`, replacing `<your-homesi-address>` with the same network address you use in Moonlight.
+    - **Use your HomeSI web settings (recommended, no monitor needed).** On your HomeTV, phone, or laptop, open [your HomeSI web settings](https://si.home.arpa) and enter Admin Mode. Go to **Admin → System → Connections → Remote Desktop**. Enter the four digits from Moonlight in **Moonlight PIN**, give the device a name such as `HomeTV`, and choose **Pair**. Look for **Device paired.**
+    - **Ask your HomeSI assistant, Hermes.** While Moonlight still shows the four-digit PIN, ask Hermes on your HomeSI to help pair the device. Keep the PIN and passwords out of chat. If Hermes needs you to enter the code yourself, use **Remote Desktop** in your HomeSI web settings.
+    - **Use a monitor and keyboard at your HomeSI.** Plug a monitor, keyboard, and mouse into your HomeSI. On that desktop, click the Sunshine icon in the bottom-right system tray and choose **Open Sunshine**, or open `https://localhost:47990` in a browser on the HomeSI itself. The browser may warn about Sunshine's self-signed certificate; continue only after checking you're on the HomeSI at that exact localhost address. Sign in as **`owner`** with your **Appliance Skeleton Key** (from the sticker on your HomeSI), or your current Appliance Password if you've changed it. Open Sunshine's **PIN** page and submit the PIN from Moonlight. Sunshine's [getting started guide](https://docs.lizardbyte.dev/projects/sunshine/latest/md_docs_2getting__started.html) explains the first-time setup.
 
-    On your first visit, your browser will warn you that Sunshine uses a self-signed certificate. That's normal. If you're on your home network and you've checked that the address is your own HomeSI's, you can continue past the warning. If you're not sure, stop and check the address before signing in.
-
-    When Sunshine asks you to sign in, enter **`owner`** as the username and your **Appliance Skeleton Key** (from the sticker on your HomeSI) as the password. Then open Sunshine's **PIN** page. Sunshine's [getting started guide](https://docs.lizardbyte.dev/projects/sunshine/latest/md_docs_2getting__started.html) explains the first-time setup.
-
-4. When Moonlight shows a pairing PIN, enter it in Sunshine's **PIN** page and submit it. Enter pairing information directly on your devices, never in chat.
 5. Choose the desktop in Moonlight to see and control your HomeSI from the other device.
 
 !!! tip "Same desk, different screen"
@@ -35,3 +32,5 @@ Hermes has a separate screen of his own, without a physical monitor, that starts
 
 !!! note "For the assistant"
     Act on the owner's screen only when asked. The shipped face routes are `face/app`, `face/badge`, `face/bar`, `face/dictate`, `face/fetch`, `face/focus`, `face/launch`, `face/launcher-cache`, `face/meter`, `face/screenshot`, `face/volume`, and `face/workspace`. For screen-control guidance and the distinction between sessions, see [Controlling your screens with Sway](../how/sway-control.md) and [Ask Hermes for a hand](ask-hermes.md).
+
+    When the owner asks for Moonlight pairing help, use `screen/sunshine-status` on HomeSI to check for pending requests and paired devices. Use `screen/sunshine-pair` for the request the owner wants to pair, or `screen/sunshine-unpair` for the paired device the owner asks to remove. Never ask for a pairing PIN or password in chat, and never print, log, or expose the PIN, Appliance Skeleton Key, or Sunshine password. If the owner needs to enter a PIN or password, direct them to the **Remote Desktop** dialog or the local Sunshine form.
