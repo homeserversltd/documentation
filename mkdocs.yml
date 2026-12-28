@@ -2,6 +2,7 @@ site_name: Your manual
 
 nav:
 - Home: index.md
+- Set up your Sovereign Three: start-sovereign-three.md
 - How it works:
   - One door for every button: how/one-door.md
   - Updates: how/updates.md

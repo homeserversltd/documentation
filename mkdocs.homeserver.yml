@@ -11,6 +11,7 @@ extra_javascript:
 nav:
 - Home: homeserver/index.md
 - Start here:
+  - Set up your Sovereign Three: start-sovereign-three.md
   - Plug it in: homeserver/start/plug-it-in.md
   - Open your HomeServer: homeserver/start/open-your-homeserver.md
   - Set up your storage: homeserver/start/set-up-storage.md

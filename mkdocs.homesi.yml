@@ -10,6 +10,7 @@ extra_javascript:
 nav:
 - Home: homesi/index.md
 - Start here:
+  - Set up your Sovereign Three: start-sovereign-three.md
   - Set up your HomeSI: homesi/start.md
   - Sign in to your Hermes Dashboard: homesi/sign-in.md
 - Use your box:

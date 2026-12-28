@@ -11,7 +11,7 @@ Let's get your HomeTV connected to your television and home network so you can k
 ```
 
 1. Connect an HDMI cable from your HomeTV to your television, and remember which input you used.
-2. Connect an Ethernet cable from HomeTV to your home network.
+2. Connect an Ethernet cable from HomeTV to your home network. (No wall Ethernet jack behind the TV? You can plug into a nearby mesh node's Ethernet port, connect over Wi-Fi in **Settings**, or use a powerline/MoCA adapter — see [Travel and network](travel-network.md).)
 3. Connect the power adapter to HomeTV and a power outlet.
 4. Turn on your television and select the matching HDMI input.
 5. Press the HomeTV power button and give it a moment to start. The desktop and its top bar will appear on your TV.
@@ -19,7 +19,7 @@ Let's get your HomeTV connected to your television and home network so you can k
 ## Make it yours
 
 1. Open **Settings** from the app launcher on the top bar.
-2. When asked for the initial PIN, check the sticker placed on your HomeTV. Change the PIN to one you choose; [Your PIN](../how/pin.md) explains how it protects your settings.
+2. Every HomeTV ships with the factory default Admin PIN **`1`** — separate from the unique **Appliance Skeleton Key** printed on the physical sticker on your box. When asked for the Admin PIN, enter **`1`**, then change it to a personal PIN you choose; [Your PIN](../how/pin.md) explains how the PIN and sticker password stay separate.
 3. In Settings, open **Updates** and turn on **Automatic updates**. See [Updates](../how/updates.md) for what happens next.
 4. Explore [Settings](settings.md) and [Your screen and top bar](screen-and-bar.md) when you are ready.
 
@@ -27,4 +27,4 @@ Let's get your HomeTV connected to your television and home network so you can k
     Check that both ends of the HDMI cable are snug and that your television is showing the input you connected.
 
 !!! tip "Keep the sticker on your box safe"
-    Your box's root password was generated uniquely for your HomeTV and is printed on the sticker on the unit. Keep your box — and its sticker — somewhere only people you trust can reach.
+    Your box's unique **Appliance Skeleton Key** (root password) was generated specifically for your HomeTV and is printed on the sticker on the unit — separate from the factory default Admin PIN **`1`**. Keep your box — and its sticker — somewhere only people you trust can reach.

@@ -21,11 +21,19 @@ Only a small handful of major changes will ask for your PIN a second time — an
 
 ## Where to find your first PIN
 
-Your very first PIN is printed on the sticker on your appliance (or in your box's quick-start guide). Once you finish setup, change it to a PIN you like and remember easily.
+Every Sovereign Three box (HomeServer, HomeSI, and HomeTV) ships with the same factory default Admin PIN: **`1`**.
 
-!!! tip "Keep your PIN private"
-    - No page in this manual will ever print a PIN, password, or key.
-    - Never paste your PIN into a chat, a shared note, or a command line where someone else might read it.
+That starter PIN is completely separate from the unique per-unit **Appliance Skeleton Key** printed on the physical sticker placed on your box:
+
+- **Factory default Admin PIN (`1`):** opens **Admin Mode** on your box the very first time so you can get started right away.
+- **Appliance Skeleton Key (on the unit sticker):** a unique password made just for your unit, used for your account login and encrypted storage.
+
+Once you finish first-time setup, change the factory default Admin PIN to a personal PIN you like and remember easily. On HomeSI, enter **Admin Mode** and open **Admin → System → Secrets & Access → Change Admin PIN**.
+
+!!! tip "Keep your real secrets private"
+    - The factory default Admin PIN `1` is public across all new boxes, so change it on Day One.
+    - Real secrets — your per-unit Appliance Skeleton Key, passwords, your own chosen PIN, API tokens, SSH keys, and vault keys — will never appear in this manual or in any printed setup booklet.
+    - Never paste your chosen PIN, password, or key into a chat, a shared note, or a command line where someone else might read it.
 
 !!! note "For the assistant"
     1. Any request that changes the box requires authority; Caduceus refuses it without a valid PIN.
