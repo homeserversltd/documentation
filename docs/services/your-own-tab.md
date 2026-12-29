@@ -11,7 +11,7 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 
     When the person asks for a new tab, call `POST /api/v1/thyrsus/new-tab` on this box's local Caduceus base URL (`http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer) with JSON body `{"id": "<slug>", "into": "<abs folder>", "display": "<optional>"}`. Read `ok`, `repo_url`, `path`, `next`, `firstMissingSignal`, and the optional fields `ci_activated` and `ci_reason`. If `ok` is not true, stop with `firstMissingSignal`.
 
-    On HomeServer, if the Woodpecker token is available in the vault, the call tries to activate the repository in Woodpecker and seed its `FORGEJO_TOKEN` secret automatically. `ci_activated: true` confirms setup; `ci_reason` explains why setup did not complete, when known. Show the person `repo_url` and always follow the remaining steps in `next`.
+    On HomeServer, if the Woodpecker token is available in the vault, the call tries to activate the repository in Woodpecker and seed its `FORGEJO_TOKEN` secret automatically. `ci_activated: true` confirms setup; `ci_reason` explains why setup did not complete, when known. Show the person `repo_url` and always follow the remaining steps in `next`. If activation happens after the initial push, the first build needs a new push to `main` after the secret is set. Propose a change and let the owner merge it, or have the owner push to `main`.
 
     Build their tab in the new folder and use Thyrsus `POST /api/v1/thyrsus/propose` for each change. When its first Release is ready, tell the person to turn on **Admin Mode** on their HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, have them paste `repo_url` into **Git repository link** and press **Install tab**. Never admit a tab yourself.
 
@@ -30,13 +30,15 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 
 Your assistant can make the repository for you. Ask it for a new tab and give the tab a short name, such as `garden`. It creates `cartridge-garden` in your [Forgejo](https://git.home.arpa), copies the Test tab into it with your tab's name filled in, and pushes `main`. On a HomeSI, first put your HomeServer's Forgejo token in place as [Thyrsus](thyrsus.md) describes.
 
-If your assistant is running on a HomeServer with Woodpecker set up, it turns on builds for you. If you're working from a HomeSI or your assistant lists Woodpecker setup steps, activate the repository in Woodpecker and add `FORGEJO_TOKEN` to its secrets.
+If your assistant is running on a HomeServer with Woodpecker set up, it turns on builds for you. If you're working from a HomeSI or your assistant lists Woodpecker setup steps, activate the repository in Woodpecker and add `FORGEJO_TOKEN` to its secrets. If `main` was already pushed before activation, trigger your first build by pushing a new change to `main` or by proposing and merging a change into `main`.
 
 When the first Release is ready, turn on **Admin Mode** on your HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, paste the repository link your assistant gave you into **Git repository link** and press **Install tab**.
 
-To make it by hand instead: start with the [ready-to-copy Test tab](https://github.com/homeserversltd/xenia-hello-world-example). Copy it into [Forgejo](https://git.home.arpa) under your account as `cartridge-<id>`, keeping its `main` branch. Change the id, display name, paths, crate and binary name to match your tab, and set `source.release_repo` in `cartridge.json` to your Forgejo account and repository, such as `yourname/cartridge-garden`. Set `source.ref` to `main`.
+To make it by hand instead: copy the contents of `/usr/share/homeserver/xenia-seed/template/`, including the hidden `.cargo/config.toml` and `.woodpecker.yml` files, into a new `cartridge-<id>` repository on your [Forgejo](https://git.home.arpa). Keep `main` as its branch. The Rust packages are already on your appliance in `/usr/share/homeserver/xenia-seed/vendor`, so you don't need to fetch anything from the internet.
 
-Use the public [xenia-kit](https://github.com/homeserversltd/xenia-kit) dependency in `Cargo.toml`. Commit `Cargo.lock` and update it if you change the dependency.
+In the copied files, replace `@@XENIA_PACKAGE_NAME@@` with your repository name (such as `cartridge-garden`) and `@@XENIA_TAB_ID@@` with your short tab name (`garden`). Rename `Cargo.toml.in` and `Cargo.lock.in` to `Cargo.toml` and `Cargo.lock`. In `cartridge.json`, set the id, display name and paths to match your tab. Set `source.release_repo` to your Forgejo account and repository, such as `yourname/cartridge-garden`, and keep `source.ref` set to `main`. Commit `Cargo.lock` and keep the copied Cargo configuration so builds use the included packages.
+
+If you're online and curious, the public [Test tab example](https://github.com/homeserversltd/xenia-hello-world-example) and [xenia-kit guide](https://github.com/homeserversltd/xenia-kit) are handy references. Neither is needed for your build.
 
 ## Keep your tab light
 
@@ -52,16 +54,20 @@ Your HomeServer asks your tab for its health and redraws it often, so every requ
 
 ## Turn on automation
 
-New HomeServers come with Woodpecker. If you made the repository by hand or your assistant says build setup is still needed, open [Woodpecker](https://ci.home.arpa) from your service links, sign in with Forgejo, and activate your cartridge repository. In Forgejo, open **Settings → Applications**, create an access token with repository write permission for Releases, and copy it once. In that Woodpecker repository's **Secrets**, add `FORGEJO_TOKEN` with that value; do not put the token in the repository or chat. Only activate repositories and changes you trust: the local runner executes their commands on the HomeServer as its own user, without container isolation.
+New HomeServers come with Woodpecker. If you made the repository by hand or your assistant says build setup is still needed, open [Woodpecker](https://ci.home.arpa) from your service links, sign in with Forgejo, and activate your cartridge repository. In Forgejo, open **Settings → Applications**, create an access token with repository write permission for Releases, and copy it once. In that Woodpecker repository's **Secrets**, add `FORGEJO_TOKEN` with that value; do not put the token in the repository or chat. Only activate repositories and changes you trust: the runner executes their commands directly on whichever box builds the tab, without a container to isolate them.
 
 ## Add the pipeline
 
-Save this as `.woodpecker.yml` at the repository root. It expects the binary's Cargo package name to equal the repository name, a trusted connection to `git.home.arpa`, and `bash`, `curl`, `python3`, `git`, a C compiler and standard build tools on the runner. The runner fetches Rust without root into a workspace cache when missing; Woodpecker may use a fresh workspace for each run. The xenia-kit dependency and Rust packages must be reachable from the runner.
+The offline template already includes this `.woodpecker.yml`. Keep it at the repository root, alongside `Cargo.lock` and the template's `.cargo/config.toml`. The local runner uses its system `cc`, `cargo`, and `rustc` on x86-64. Cargo builds with `CARGO_NET_OFFLINE=true` and `cargo build --release --frozen`, using the packages in `/usr/share/homeserver/xenia-seed/vendor` without changing the lockfile. Publishing the Release needs a trusted connection to your household Forgejo at `https://git.home.arpa`, not to the internet.
 
 ```yaml
 when:
   event: push
   branch: main
+
+# To offload builds to a paired HomeSI build helper, uncomment:
+# labels:
+#   household: homesi
 
 steps:
   - name: build-and-release
@@ -72,23 +78,27 @@ steps:
     commands:
       - |
         set -eu
-        export RUSTUP_HOME="$PWD/.cache/rustup"
-        export CARGO_HOME="$PWD/.cache/cargo"
-        export PATH="$CARGO_HOME/bin:$PATH"
-        export CARGO_NET_GIT_FETCH_WITH_CLI=true
-        export GIT_CONFIG_COUNT=1
-        export GIT_CONFIG_KEY_0=credential.https://git.home.arpa.helper
-        export GIT_CONFIG_VALUE_0='!f() { if [ "$1" = get ]; then printf "username=x-token\npassword=%s\n" "$FORGEJO_TOKEN"; fi; }; f'
         if [ "$(uname -m)" != x86_64 ]; then
           printf '%s\n' 'This pipeline needs an x86_64 runner' >&2
           exit 1
         fi
-        if [ ! -x "$CARGO_HOME/bin/rustup" ]; then
-          mkdir -p .cache
-          curl --fail --silent --show-error --location https://sh.rustup.rs -o .cache/rustup-init.sh
-          sh .cache/rustup-init.sh -y --no-modify-path --profile minimal
+        if ! command -v cc >/dev/null 2>&1; then
+          printf '%s\n' 'This pipeline needs a C compiler (cc) on the runner' >&2
+          exit 1
         fi
-        CARTRIDGE_SOURCE_SHA="$CI_COMMIT_SHA" cargo build --release --locked
+        if ! command -v cargo >/dev/null 2>&1 || ! command -v rustc >/dev/null 2>&1; then
+          printf '%s\n' 'Missing cargo or rustc: use the Debian 13 system toolchain on the local runner' >&2
+          exit 1
+        fi
+        if [ ! -d /usr/share/homeserver/xenia-seed/vendor ]; then
+          printf '%s\n' 'Missing /usr/share/homeserver/xenia-seed/vendor on the local runner' >&2
+          exit 1
+        fi
+        export CARGO_NET_OFFLINE=true
+        (
+          unset FORGEJO_TOKEN
+          CARTRIDGE_SOURCE_SHA="$CI_COMMIT_SHA" cargo build --release --frozen
+        )
         python3 - <<'PY'
         import datetime
         import hashlib
@@ -96,6 +106,7 @@ steps:
         import os
         import pathlib
         import re
+        import urllib.error
         import urllib.parse
         import urllib.request
 
@@ -103,7 +114,7 @@ steps:
         repo = os.environ['CI_REPO_NAME']
         sha = os.environ['CI_COMMIT_SHA']
         token = os.environ['FORGEJO_TOKEN']
-        if not repo.startswith('cartridge-') or not re.fullmatch('[0-9a-f]{40}', sha):
+        if not re.fullmatch(r'cartridge-[a-z0-9][a-z0-9-]*', repo) or not re.fullmatch('[0-9a-f]{40}', sha):
             raise SystemExit('Expected a cartridge repository and a full source SHA')
         api = 'https://git.home.arpa/api/v1/repos/' + '/'.join(
             urllib.parse.quote(part, safe='') for part in (owner, repo)) + '/releases'
@@ -117,28 +128,47 @@ steps:
                 'source_sha': sha, 'sha256': digest,
                 'flagged_at': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                 'pipeline_url': os.environ['CI_PIPELINE_URL']}
+
         def encoded(value):
             return (json.dumps(value, indent=2) + '\n').encode()
+
         pathlib.Path('.release').mkdir(exist_ok=True)
         pathlib.Path('.release/cartridge.json').write_bytes(encoded(manifest))
+
         class SameForge(urllib.request.HTTPRedirectHandler):
             def redirect_request(self, req, fp, code, msg, headers, newurl):
                 target = urllib.parse.urlsplit(urllib.parse.urljoin(req.full_url, newurl))
                 if target.scheme != 'https' or target.netloc != 'git.home.arpa':
                     raise RuntimeError('Release redirect left your Forgejo')
                 return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), SameForge())
+
         def request(method, url, data, content_type):
             headers = {'Authorization': 'token ' + token, 'Content-Type': content_type,
                        'Accept': 'application/json'}
             req = urllib.request.Request(url, data=data, headers=headers, method=method)
-            with urllib.request.build_opener(SameForge()).open(req, timeout=180) as response:
+            with opener.open(req, timeout=180) as response:
                 return json.loads(response.read())
-        release = request('POST', api, encoded({'tag_name': 'sha-' + sha, 'name': repo + ' ' + sha[:8],
-                          'target_commitish': sha, 'draft': True, 'prerelease': False}),
-                          'application/json')
+
+        try:
+            existing = request('GET', api + '/tags/sha-' + sha, None, 'application/json')
+        except urllib.error.HTTPError as exc:
+            if exc.code != 404:
+                raise
+            existing = None
         assets = {binary_name: binary,
                   binary_name + '.sha256': (digest + '  ' + binary_name + '\n').encode(),
                   'cartridge.json': encoded(manifest), 'release.flag': encoded(flag)}
+        if existing is not None:
+            if (existing.get('draft') or existing.get('target_commitish') != sha or
+                    {item.get('name') for item in existing.get('assets', [])} != set(assets)):
+                raise SystemExit('A Release for this commit exists but is incomplete; inspect it in Forgejo')
+            print('Release already published:', sha)
+            raise SystemExit(0)
+        release = request('POST', api, encoded({'tag_name': 'sha-' + sha, 'name': repo + ' ' + sha[:8],
+                          'target_commitish': sha, 'draft': True, 'prerelease': False}),
+                          'application/json')
         release_url = api + '/' + str(release['id'])
         for name, data in assets.items():
             request('POST', release_url + '/assets?' + urllib.parse.urlencode({'name': name}),
@@ -156,23 +186,27 @@ steps:
         import json
         import os
         import pathlib
-        import socket
         import urllib.error
         import urllib.parse
         import urllib.request
 
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self, req, fp, code, msg, headers, newurl):
+                raise RuntimeError('Unexpected redirect from local Xenia status')
+
         manifest = json.loads(pathlib.Path('.release/cartridge.json').read_text())
-        door = os.environ.get('XENIA_DOOR', 'http://127.0.0.1:3014').rstrip('/')
-        url = door + '/api/v1/xenia/status/' + urllib.parse.quote(manifest['id'], safe='')
+        repo = os.environ.get('CI_REPO') or manifest['source']['release_repo']
+        url = 'http://127.0.0.1:3014/api/v1/xenia/status/' + urllib.parse.quote(manifest['id'], safe='')
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
         try:
-            with urllib.request.urlopen(url, timeout=5) as response:
+            with opener.open(url, timeout=5) as response:
                 status = json.load(response)
         except urllib.error.HTTPError as error:
             status = json.load(error)
         except (urllib.error.URLError, TimeoutError) as error:
             reason = error.reason if isinstance(error, urllib.error.URLError) else error
-            if isinstance(reason, (TimeoutError, socket.timeout)) or getattr(reason, 'errno', None) == errno.ECONNREFUSED:
-                print('No HomeServer door here; nothing to add')
+            if isinstance(reason, TimeoutError) or getattr(reason, 'errno', None) == errno.ECONNREFUSED:
+                print(f'Your tab release is ready. On your HomeServer, enter Admin Mode, press +, and choose "Add a tab". Under "Install a custom tab", paste https://git.home.arpa/{repo} into "Git repository link", then select "Install tab".')
                 raise SystemExit(0)
             raise
         if 'entry' in status:
@@ -180,8 +214,7 @@ steps:
             raise SystemExit(0)
         if status.get('runtime', {}).get('state') != 'entry-absent':
             raise SystemExit('Status did not identify an absent tab')
-        repo = os.environ.get('CI_REPO') or manifest['source']['release_repo']
-        print(f'Your tab is ready to add. On your HomeServer, turn on Admin Mode, press +, and choose Add a tab. Under Install a custom tab, paste https://git.home.arpa/{repo} into Git repository link and press Install tab.')
+        print(f'Your tab is ready to add. On your HomeServer, enter Admin Mode, press +, and choose "Add a tab". Under "Install a custom tab", paste https://git.home.arpa/{repo} into "Git repository link", then select "Install tab".')
         PY
 ```
 
@@ -189,7 +222,7 @@ Each push to `main` builds with its full commit SHA and makes a Release tagged `
 
 ### Optional: build on a paired HomeSI
 
-If you paired a HomeSI as a build helper (see **Automated build helper (Woodpecker)**, `homesi/woodpecker-agent.md`, in the HomeSI manual), add a top-level `labels` block to `.woodpecker.yml` so Woodpecker sends this workflow to your HomeSI instead of the HomeServer:
+If you paired a HomeSI as a build helper (see **Automated build helper (Woodpecker)**, `homesi/woodpecker-agent.md`, in the HomeSI manual), uncomment the two lines in `.woodpecker.yml` shown below. Woodpecker will send this workflow to your HomeSI instead of the HomeServer:
 
 ```yaml
 labels:
