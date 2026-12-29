@@ -32,12 +32,18 @@ Your commits use your Git author name and email; any missing field uses the matc
 Proposals need an initialized default branch in Forgejo, usually `main`.
 If your repository is empty, make its first commit in Forgejo or push `main` first.
 
-Your starter repository lives on your HomeServer's Forgejo at
-[git.home.arpa](https://git.home.arpa). HomeSI uses that same Forgejo, never its own.
-On HomeSI, make a token in your HomeServer's Forgejo under **Settings → Applications**.
-Paste it into the HomeSI website field **Your HomeServer's Forgejo token**, not into
-chat. Saving it keeps it encrypted in the box's vault, never in a plaintext file.
-Your assistant can check the connection without showing the token.
+Your starter repository lives on your HomeServer's Forgejo. HomeSI uses that same Forgejo, never its own.
+
+On your HomeSI, open [git.home.arpa](https://git.home.arpa) and sign in as `owner`.
+The initial password is **your HomeServer's Appliance Skeleton Key**, printed on the sticker on your HomeServer, not your HomeSI.
+If you changed your Forgejo password, use the one you chose instead.
+
+1. In Forgejo, open **Settings → Applications** and create an access token.
+2. In Noesis on your HomeSI, choose **Enter Admin Mode**, then go to **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**.
+3. Paste the token into **New Key Value** and **Verify New Key Value**, then press **Save**. Never paste it into chat.
+
+The Forgejo access token is separate from your Forgejo sign-in password and the Woodpecker agent token.
+HomeSI saves the access token in its encrypted vault. Your assistant can check the connection without showing the token.
 
 Open the `pr_url` your assistant shows you. Review the changes, read diffs, add
 comments, or close the proposal on that Forgejo web page. You can merge it there.

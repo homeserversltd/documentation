@@ -5,7 +5,13 @@ Your HomeSI can lend your HomeServer a hand with software builds. The build help
 !!! warning "Only run builds you trust"
     The build helper runs commands directly on your HomeSI as the `woodpecker-agent` user, without a container to isolate them. Only activate repositories and run changes you trust, including changes to the build instructions.
 
-1. **Make a token on your HomeServer.** Open [Woodpecker](https://ci.home.arpa) and sign in with your Forgejo account. Go to **Admin Settings → Agents → Add agent** and give this agent a name you’ll recognize. Create it and copy the new agent token when Woodpecker shows it. Keep it out of chat and out of your repositories.
+When your HomeSI starts on the network run by your HomeServer, it automatically trusts your HomeServer's **House Certificate** the first time. If you first started HomeSI on its own, connect it to your HomeServer's network and restart HomeSI.
+
+If you later replace your HomeServer's household **root** certificate, choose **Enter Admin Mode**, then go to **Admin → Updates → Renew household trust** on HomeSI. Approve only if you expected your HomeServer's root certificate to change.
+
+1. **Make a token on your HomeServer.** Open [Woodpecker](https://ci.home.arpa) and sign in through Forgejo as `owner`. Use the **HomeServer's Appliance Skeleton Key** from the sticker on your HomeServer, or the Forgejo password you chose if you changed it.
+
+    Go to **Admin Settings → Agents → Add agent** and give this agent a name you’ll recognize. Create it and copy the new agent token when Woodpecker shows it. This token is separate from your HomeServer's Forgejo access token. Keep it out of chat and out of your repositories.
 
 2. **Save the token on your HomeSI.** Choose **Enter Admin Mode**, then go to **Admin → System → Secrets & Access → Your Keys → Woodpecker agent token**. Paste the token into **New Key Value** and **Verify New Key Value**, then press **Save**. HomeSI stores it securely and starts `woodpecker-agent.service`. The helper connects to `ci.home.arpa:9443` over TLS. You don’t need to open a terminal or edit any files.
 

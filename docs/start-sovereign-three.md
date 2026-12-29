@@ -45,6 +45,8 @@ Grab a phone, tablet, or laptop on your home Wi-Fi and open `https://home.arpa` 
 
 Now give your HomeSI power and an Ethernet cable to your home network (or connect through your **Access Point** / switch).
 
+If your HomeServer runs your home network, HomeSI automatically trusts your HomeServer's **House Certificate** the first time it starts on that network. If you started HomeSI on its own first, just connect it to your HomeServer's network and restart HomeSI.
+
 1. **Accept House Link-Up:** open `https://home.arpa` on your device and accept the link-up request so your HomeServer connects to your HomeSI as `https://si.home.arpa`.
    - *No HomeServer yet?* Skip House Link-Up and open `http://<your-homesi-address>` in your browser using the address shown in your router's device list.
 2. **Unlock Admin Mode:** open `https://si.home.arpa` (or `http://<your-homesi-address>`), choose **Enter Admin Mode**, and type the factory default Admin PIN **`1`**.
@@ -52,6 +54,8 @@ Now give your HomeSI power and an Ethernet cable to your home network (or connec
 4. **Start your first chat model download:** open the **SI** tab and browse the curated 6-model shelf under **Model shelf**. Pick the starter chat model that fits your HomeSI and start its download now — it will quietly fetch in the background while you finish steps 4 and 5.
    - *Once the download finishes:* under **SI**, select **Load** (for the **Text-to-Text** role), then open **Hermes Assistant → Settings…** and turn on **Think with the model on this box** (leaving **Restart the assistant after switching** checked) so Hermes can answer in Dashboard and Agora.
 5. **Turn on updates:** open **Admin → Updates** and turn on **Automatic updates** so your box stays current. See [Updates](how/updates.md) for how updates work safely.
+
+If you later replace your HomeServer's household **root** certificate, choose **Enter Admin Mode** on HomeSI and go to **Admin → Updates → Renew household trust**. Approve only if you expected the root certificate to change.
 
 ### 4. Plug in your HomeTV and pair Moonlight from your phone or laptop
 
