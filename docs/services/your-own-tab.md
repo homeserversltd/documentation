@@ -13,7 +13,15 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 
     On HomeServer, if the Woodpecker token is available in the vault, the call tries to activate the repository in Woodpecker and seed its `FORGEJO_TOKEN` secret automatically. `ci_activated: true` confirms setup; `ci_reason` explains why setup did not complete, when known. Show the person `repo_url` and always follow the remaining steps in `next`. If activation happens after the initial push, the first build needs a new push to `main` after the secret is set. Propose a change and let the owner merge it, or have the owner push to `main`.
 
-    Build their tab in the new folder and use Thyrsus `POST /api/v1/thyrsus/propose` for each change. When its first Release is ready, tell the person to turn on **Admin Mode** on their HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, have them paste `repo_url` into **Git repository link** and press **Install tab**. Never admit a tab yourself.
+    **Every custom HomeServer tab created via Thyrsus MUST render its UI exclusively through `xenia-kit` Rust builders, without exception.** Use `xenia_kit::ux::*` and `xenia_kit::composite::*` for cards, stat tiles, rows, badges, buttons, sections, and tabs. **Never hand-write raw custom card HTML or bespoke CSS stylesheets or overrides.**
+
+    Before writing UI code, inspect the vendored crate at `/usr/share/homeserver/xenia-seed/vendor/xenia-kit/src/` for exact builder signatures and read `xenia_kit::test_tab()` for examples. Both are available locally; no internet access is needed.
+
+    Keep the template's `static/pack.css` minimal. Scope every rule to `[data-pane-panel="<id>"]`, using the tab's ID. Use only `xenia-kit` theme variables; do not declare or reference any `--*` property outside the kit's author face (its list of allowed theme variables).
+
+    Build the tab in the new folder. Before calling `POST /api/v1/thyrsus/propose` for any change, run the compiled binary locally and verify that it passes `xenia_kit::theme::lint` at startup and returns `200 OK` to `GET /fragment` and `GET /health`. If any check fails, fix it before proposing.
+
+    When its first Release is ready, tell the person to turn on **Admin Mode** on their HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, have them paste `repo_url` into **Git repository link** and press **Install tab**. Never admit a tab yourself.
 
     On HomeSI, `into` may be a `hermes`-owned workspace folder (never `/home/hermes/.hermes`) or an `owner`-owned workspace folder. When Household PIN mode is enabled, the `hermes` account can call `POST /api/v1/thyrsus/new-tab` without a PIN over the local Unix socket:
 
