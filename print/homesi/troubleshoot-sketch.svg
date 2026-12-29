@@ -1,23 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" role="img" aria-labelledby="title">
-  <title id="title">HomeSI checks in order: cables, home network, then the loaded Text-to-Text model</title>
-  <g fill="#fff" stroke="#111" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
-    <rect x="2" y="2" width="716" height="122" rx="8"/>
-    <rect x="2" y="179" width="716" height="122" rx="8"/>
-    <rect x="2" y="356" width="716" height="122" rx="8"/>
-    <path d="M140 2v122m0 55v122m0 55v122 M360 124v55m-8-10 8 10 8-10 M360 301v55m-8-10 8 10 8-10" fill="none"/>
-    <path d="M53 38h37v29a18.5 18.5 0 0 1-37 0z M61 38V25m21 13V25 M72 86v15"/>
-    <path d="M39 231q32-29 64 0m-54 11q22-20 44 0m-34 11q12-11 24 0" fill="none"/>
-    <circle cx="71" cy="262" r="3" fill="#111"/>
-    <rect x="43" y="395" width="56" height="46" rx="5"/>
-    <rect x="55" y="406" width="32" height="24" rx="2"/>
-    <path d="M53 386v9m18-9v9m18-9v9 M53 441v9m18-9v9m18-9v9 M34 407h9m-9 21h9 M99 407h9m-9 21h9" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 492" role="img" aria-labelledby="title">
+  <title id="title">HomeSI failure-mode warnings: reachability on the same network, loading a chat model, and keeping the unit sticker private</title>
+  <defs>
+    <!-- Raised STOP hand centered at (0,0), pure white silhouette -->
+    <g id="stop-hand" fill="#fff" stroke="none">
+      <rect x="-25" y="-5" width="11" height="25" rx="5.5" transform="rotate(-36 -19 7)"/>
+      <rect x="-15" y="-23" width="8.5" height="30" rx="4.25"/>
+      <rect x="-5.5" y="-29" width="8.5" height="35" rx="4.25"/>
+      <rect x="4" y="-26" width="8.5" height="33" rx="4.25"/>
+      <rect x="13.5" y="-17" width="8" height="27" rx="4"/>
+      <rect x="-15" y="-4" width="36.5" height="27" rx="8"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="492" fill="#fff"/>
+
+  <!-- ================= BAND 1: CAN'T REACH HOMESI? ================= -->
+  <rect x="4" y="4" width="752" height="148" fill="#fff" stroke="#111" stroke-width="5"/>
+  <rect x="4" y="4" width="752" height="42" fill="#111"/>
+  <text x="20" y="32" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="900" letter-spacing="0.5">1. CAN’T REACH HOMESI?</text>
+
+  <!-- Band 1 RIGHT side (solid black check) -->
+  <rect x="18" y="58" width="356" height="80" fill="#fff" stroke="#111" stroke-width="3.5"/>
+  <circle cx="48" cy="98" r="16" fill="#111"/>
+  <path d="m39.5 98 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mini Wi-Fi icon -->
+  <g transform="translate(88, 99)" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round">
+    <path d="M-16 -6 q16 -14 32 0"/>
+    <path d="M-11 1 q11 -9 22 0"/>
+    <path d="M-6 8 q6 -5 12 0"/>
+    <circle cx="0" cy="14" r="2.8" fill="#111" stroke="none"/>
   </g>
-  <g fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="24">
-    <text x="165" y="55" font-weight="700">1. Power &amp; Ethernet</text>
-    <text x="165" y="92">Check power and both ends of the cable.</text>
-    <text x="165" y="232" font-weight="700">2. Same Home Network</text>
-    <text x="165" y="269">Open HomeSI from a device on that network.</text>
-    <text x="165" y="409" font-weight="700">3. SI → Text-to-Text Model Loaded</text>
-    <text x="165" y="446">If chat can’t start, check the slot under SI.</text>
+  <text x="118" y="91" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="900">Power + Ethernet plugged in</text>
+  <text x="118" y="116" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700">Phone/PC on SAME Wi-Fi</text>
+
+  <!-- Band 1 WRONG side (dashed danger box) -->
+  <rect x="386" y="58" width="356" height="80" fill="#fff" stroke="#111" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <circle cx="416" cy="98" r="16" fill="#fff" stroke="#111" stroke-width="3.5"/>
+  <path d="m409 91 14 14m0-14-14 14" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+  <!-- Mini unplugged plug icon -->
+  <g transform="translate(454, 98)" stroke="#111" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-12" y="-9" width="16" height="18" rx="3" fill="#111"/>
+    <line x1="-18" y1="-4" x2="-12" y2="-4"/>
+    <line x1="-18" y1="4" x2="-12" y2="4"/>
+    <path d="M4 0 h10" fill="none"/>
+    <path d="M-21 -12 L14 14" stroke="#111" stroke-width="3.5"/>
   </g>
+  <text x="486" y="91" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="900">Unplugged or different Wi-Fi</text>
+  <text x="486" y="116" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700">Join the same home network</text>
+
+  <!-- ================= BAND 2: HERMES WON'T REPLY? ================= -->
+  <rect x="4" y="168" width="752" height="152" fill="#fff" stroke="#111" stroke-width="5"/>
+  <rect x="4" y="168" width="752" height="42" fill="#111"/>
+  <text x="20" y="196" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="900" letter-spacing="0.5">2. HERMES WON’T REPLY?</text>
+  <text x="738" y="195" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="900" text-anchor="end">▲ NEEDS A CHAT MODEL</text>
+
+  <!-- Band 2 RIGHT side (model loaded) -->
+  <rect x="18" y="224" width="414" height="82" fill="#fff" stroke="#111" stroke-width="3.5"/>
+  <circle cx="48" cy="265" r="16" fill="#111"/>
+  <path d="m39.5 265 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="78" y="257" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="900">SI → Load (Text-to-Text)</text>
+  <text x="78" y="284" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700">Turn on: Think with the model on this box</text>
+
+  <!-- Band 2 WRONG side (unloaded slot + bold warning triangle) -->
+  <rect x="444" y="224" width="298" height="82" fill="#fff" stroke="#111" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <!-- Warning triangle -->
+  <g transform="translate(480, 265)">
+    <polygon points="0,-24 25,20 -25,20" fill="#111" stroke="#111" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="-3" y="-10" width="6" height="17" rx="2" fill="#fff"/>
+    <circle cx="0" cy="13" r="3.4" fill="#fff"/>
+  </g>
+  <text x="518" y="257" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="900">✗ Unloaded model slot</text>
+  <text x="518" y="284" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700">See page 4 to load one</text>
+
+  <!-- ================= BAND 3: STOP — KEEP STICKER PRIVATE ================= -->
+  <rect x="4" y="336" width="752" height="152" fill="#fff" stroke="#111" stroke-width="5"/>
+  <rect x="4" y="336" width="752" height="42" fill="#111"/>
+  <text x="20" y="364" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="900" letter-spacing="0.5">3. STOP — KEEP STICKER PRIVATE</text>
+
+  <!-- Bold STOP octagon + raised hand -->
+  <g transform="translate(76, 434)">
+    <polygon points="-20,-47 20,-47 47,-20 47,20 20,47 -20,47 -47,20 -47,-20" fill="#111"/>
+    <polygon points="-17,-41 17,-41 41,-17 41,17 17,41 -17,41 -41,17 -41,-17" fill="none" stroke="#fff" stroke-width="3"/>
+    <use href="#stop-hand" transform="translate(1.5, -7) scale(0.8)"/>
+    <text x="0" y="33" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="900" text-anchor="middle" letter-spacing="1">STOP</text>
+  </g>
+
+  <!-- Dashed NO-PHOTO/SHARE box -->
+  <rect x="140" y="390" width="372" height="86" fill="#fff" stroke="#111" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <!-- Camera icon with prohibition circle-slash -->
+  <g transform="translate(188, 433)">
+    <rect x="-18" y="-11" width="36" height="23" rx="3.5" fill="#fff" stroke="#111" stroke-width="2.8"/>
+    <rect x="-7" y="-16" width="14" height="6" rx="2" fill="#111"/>
+    <circle cx="0" cy="0.5" r="6.8" fill="none" stroke="#111" stroke-width="2.8"/>
+    <!-- Heavy prohibition ring + diagonal slash -->
+    <circle cx="0" cy="0" r="25" fill="none" stroke="#111" stroke-width="4.5"/>
+    <line x1="-17.5" y1="-17.5" x2="17.5" y2="17.5" stroke="#111" stroke-width="4.5"/>
+  </g>
+  <text x="234" y="425" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="900">✗ Do not photo or share</text>
+  <text x="234" y="451" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700">the unit sticker in chat or email</text>
+
+  <!-- Solid box distinguishing factory default PIN 1 -->
+  <rect x="524" y="390" width="218" height="86" fill="#fff" stroke="#111" stroke-width="4"/>
+  <text x="633" y="418" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Factory default</text>
+  <text x="633" y="445" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" text-anchor="middle">Admin PIN is 1</text>
+  <text x="633" y="467" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="middle">(Separate from sticker)</text>
 </svg>

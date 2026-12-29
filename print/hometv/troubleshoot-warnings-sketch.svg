@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" role="img" aria-labelledby="title">
+  <title id="title">HomeTV failure-mode warnings: match the HDMI number on your TV and remote, and unplug power before reseating cables</title>
+  <defs>
+    <!-- Raised STOP hand centered at (0,0), pure white silhouette -->
+    <g id="stop-hand" fill="#fff" stroke="none">
+      <rect x="-25" y="-5" width="11" height="25" rx="5.5" transform="rotate(-36 -19 7)"/>
+      <rect x="-15" y="-23" width="8.5" height="30" rx="4.25"/>
+      <rect x="-5.5" y="-29" width="8.5" height="35" rx="4.25"/>
+      <rect x="4" y="-26" width="8.5" height="33" rx="4.25"/>
+      <rect x="13.5" y="-17" width="8" height="27" rx="4"/>
+      <rect x="-15" y="-4" width="36.5" height="27" rx="8"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="760" height="368" fill="#fff"/>
+
+  <!-- ================= LEFT CARD: NO PICTURE? MATCH HDMI # ================= -->
+  <rect x="4" y="4" width="368" height="360" fill="#fff" stroke="#111" stroke-width="5"/>
+  <rect x="4" y="4" width="368" height="46" fill="#111"/>
+  <text x="188" y="34" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="900" text-anchor="middle" letter-spacing="0.5">NO PICTURE? MATCH HDMI #</text>
+
+  <!-- RIGHT ROW: HDMI 2 = HDMI 2 -->
+  <rect x="18" y="64" width="340" height="146" fill="#fff" stroke="#111" stroke-width="3.5"/>
+  <circle cx="44" cy="91" r="16" fill="#111"/>
+  <path d="m35.5 91 6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="70" y="97" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="900">MATCH = PICTURE WORKS</text>
+
+  <!-- TV back socket box -->
+  <rect x="28" y="116" width="130" height="80" rx="4" fill="#fff" stroke="#111" stroke-width="3"/>
+  <text x="93" y="135" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="900" text-anchor="middle">TV SOCKET</text>
+  <!-- HDMI port trapezoid icon -->
+  <polygon points="72,143 114,143 114,155 107,162 79,162 72,155" fill="#111"/>
+  <rect x="81" y="150" width="24" height="5" fill="#fff"/>
+  <text x="93" y="185" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="900" text-anchor="middle">HDMI 2</text>
+
+  <!-- Bold equals sign -->
+  <text x="188" y="168" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="900" text-anchor="middle">=</text>
+
+  <!-- TV remote button box -->
+  <rect x="218" y="116" width="130" height="80" rx="8" fill="#111"/>
+  <text x="283" y="136" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="900" text-anchor="middle">REMOTE INPUT</text>
+  <!-- Remote button pill -->
+  <rect x="234" y="147" width="98" height="36" rx="6" fill="#fff"/>
+  <text x="283" y="172" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="900" text-anchor="middle">HDMI 2</text>
+
+  <!-- WRONG ROW: HDMI 2 ≠ HDMI 1 -->
+  <rect x="18" y="220" width="340" height="134" fill="#fff" stroke="#111" stroke-width="3.5" stroke-dasharray="10 6"/>
+  <circle cx="44" cy="245" r="16" fill="#fff" stroke="#111" stroke-width="3.5"/>
+  <path d="m37 238 14 14m0-14-14 14" stroke="#111" stroke-width="4" stroke-linecap="round"/>
+  <text x="70" y="251" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="900">WRONG INPUT = BLANK SCREEN</text>
+
+  <rect x="28" y="270" width="128" height="38" rx="3" fill="#fff" stroke="#111" stroke-width="3"/>
+  <text x="92" y="296" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="900" text-anchor="middle">HDMI 2</text>
+
+  <text x="188" y="302" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="900" text-anchor="middle">≠</text>
+
+  <rect x="220" y="270" width="128" height="38" rx="3" fill="#fff" stroke="#111" stroke-width="3" stroke-dasharray="6 4"/>
+  <text x="284" y="296" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="900" text-anchor="middle">HDMI 1</text>
+
+  <text x="188" y="335" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Press Input or Source on TV remote to match</text>
+
+  <!-- ================= RIGHT CARD: STOP: UNPLUG FIRST ================= -->
+  <rect x="388" y="4" width="368" height="360" fill="#fff" stroke="#111" stroke-width="5"/>
+  <rect x="388" y="4" width="368" height="46" fill="#111"/>
+  <text x="572" y="34" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="0.6">STOP: UNPLUG FIRST</text>
+
+  <!-- Upper STOP danger box -->
+  <rect x="402" y="64" width="340" height="196" fill="#fff" stroke="#111" stroke-width="3.5" stroke-dasharray="10 6"/>
+
+  <!-- Bold STOP octagon + raised hand -->
+  <g transform="translate(476, 162)">
+    <polygon points="-25,-60 25,-60 60,-25 60,25 25,60 -25,60 -60,25 -60,-25" fill="#111"/>
+    <polygon points="-22,-53 22,-53 53,-22 53,22 22,53 -22,53 -53,22 -53,-22" fill="none" stroke="#fff" stroke-width="3.5"/>
+    <use href="#stop-hand" transform="translate(2, -9) scale(1.05)"/>
+    <text x="0" y="42" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" text-anchor="middle" letter-spacing="1.5">STOP</text>
+  </g>
+
+  <!-- Unplugged wall outlet + separated plug cartoon -->
+  <g transform="translate(564, 84)" stroke="#111" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wall outlet faceplate -->
+    <rect x="0" y="4" width="46" height="62" rx="4" fill="#fff" stroke-width="3.5"/>
+    <circle cx="23" cy="35" r="16" fill="#fff" stroke-width="2.5"/>
+    <rect x="16" y="25" width="4" height="12" fill="#111" stroke="none"/>
+    <rect x="26" y="25" width="4" height="12" fill="#111" stroke="none"/>
+    <circle cx="23" cy="43" r="3" fill="#111" stroke="none"/>
+
+    <!-- Double-gap separation slashes showing pulled out -->
+    <line x1="60" y1="22" x2="60" y2="48" stroke-width="3" stroke-dasharray="5 5"/>
+    <path d="M51 35 h6 M63 35 h6" stroke-width="2.5"/>
+
+    <!-- Pulled wall plug -->
+    <rect x="76" y="25" width="16" height="5" fill="#111" stroke="none"/>
+    <rect x="76" y="40" width="16" height="5" fill="#111" stroke="none"/>
+    <rect x="92" y="18" width="32" height="34" rx="5" fill="#111" stroke-width="2.5"/>
+    <rect x="124" y="29" width="10" height="12" fill="#111" stroke="none"/>
+    <path d="M134 35 C148 35, 148 56, 134 62" fill="none" stroke-width="4.5"/>
+  </g>
+
+  <!-- UNPLUG POWER copy -->
+  <text x="642" y="190" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="900" text-anchor="middle">UNPLUG POWER</text>
+  <text x="642" y="216" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" text-anchor="middle">before reseating HDMI</text>
+  <text x="642" y="238" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700" text-anchor="middle">or moving HomeTV</text>
+
+  <!-- Lower RIGHT action row -->
+  <rect x="402" y="274" width="340" height="76" fill="#fff" stroke="#111" stroke-width="4"/>
+  <circle cx="436" cy="312" r="17" fill="#111"/>
+  <path d="m427 312 6 6 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="466" y="305" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="16.5" font-weight="900">1. Unplug wall power</text>
+  <text x="466" y="330" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="15.5" font-weight="700">2. Reseat HDMI, then power on</text>
+</svg>

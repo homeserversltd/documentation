@@ -25,6 +25,11 @@
 .upload-sketch img { max-height: 95mm; }
 .note-list { margin: 3mm 0 0; padding-left: 6mm; font-size: 12.5pt; }
 .note-list li { margin-bottom: 1.6mm; }
+.p11-tight p { margin: 0 0 2.3mm; font-size: 11.4pt; line-height: 1.3; }
+.p11-tight h3 { margin: 2.8mm 0 1.2mm; font-size: 14.5pt; }
+.p11-tight .notice { margin: 2mm 0 0; padding: 2mm 3mm; font-size: 10.8pt; line-height: 1.28; }
+.p11-tight .warn-strip { margin: 2.4mm 0 2.6mm; }
+.p11-tight .warn-strip img { max-height: 92mm; }
 </style>
 </head>
 <body>
@@ -284,13 +289,16 @@
 <p>For detailed walkthroughs, search <strong>certificate</strong>, <strong>tailscale</strong>, or <strong>backup</strong> in the full manual at <code>https://docs.home.arpa/</code>.</p>
 </article>
 
-<article class="page">
+<article class="page p11-tight">
 <h2>11. Troubleshooting</h2>
 <p><strong>Can’t reach <code>https://home.arpa</code>?</strong> Check that your device is on the HomeServer side of the network. Try <code>192.168.123.1</code> as a reachability check only. If it responds but the name does not, check your device’s DNS settings. Don’t enter credentials at that address.</p>
-<p><strong>No internet?</strong> Check modem to <code>WAN</code> and your access point or switch to <code>LAN</code>. Restart the modem if it needs to recognise HomeServer.</p>
-<p><strong>Drive missing after a restart?</strong> Unlock your vault (<code>/vault</code>) when prompted, then check the USB cable and drive status. Do not format the drive to make it reappear.</p>
+<p><strong>No internet?</strong> The internet cable coming from your <strong>modem</strong> goes into port <code>(1) WAN</code>. The cable going to your <strong>Wi-Fi box or switch</strong> goes into port <code>(2) LAN</code>. Swapping them cuts off the internet. If it still won’t connect, unplug the modem for 10 seconds and plug it back in.</p>
+<p><strong>Drive missing after a restart?</strong> <strong>Stop — do not format the drive.</strong> Formatting wipes all your files. Unlock your vault (<code>/vault</code>) first, then check the USB cable and drive status.</p>
 <p><strong>Forgot the Admin PIN?</strong> If you never changed the PIN, try the factory default <code>1</code>. For a forgotten replacement, contact support without sharing the unit sticker.</p>
 <p><strong>Books or photos not appearing?</strong> Confirm books were placed in <code>books/upload/</code> (check <code>books/upload/.failed/</code> for unreadable files) and photos were placed inside a <code>photos/&lt;album&gt;/</code> subfolder followed by <kbd>Quick Local Synchronization</kbd> in Piwigo Admin.</p>
+<figure class="ui-sketch warn-strip">
+  <img src="./troubleshoot-warnings-sketch.svg" alt="Warning pictographs: modem connects to (1) WAN and Wi-Fi or switch connects to (2) LAN; swapping them cuts off the internet. Unplug the modem for 10 seconds and replug if still offline. If a drive is missing, stop and do not format — formatting wipes all your files. Unlock /vault first, then check the USB cable.">
+</figure>
 <h3>Using an AI assistant</h3>
 <p>Use HomeSI or another capable, current AI assistant alongside the local manual to find a setting or troubleshoot a problem. Give it your appliance name and the error you see. Check its advice against the manual, and don’t share passwords or PINs.</p>
 <p class="notice notice-notice"><strong class="signal">NOTICE</strong> You own and control this appliance. HOMESERVER LLC is not responsible for data loss, configuration changes, or system damage caused by commands you run or authorize an AI assistant to execute. Always verify destructive steps before proceeding and keep separate backups. This notice does not limit your rights under applicable law.</p>
