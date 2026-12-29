@@ -27,6 +27,11 @@
 Thyrsus lets your assistant commit changes and open a proposal for you to review.
 You decide what gets merged. The proposal includes all changes in the repository.
 
+Thyrsus follows your repository's `origin` remote on `git.home.arpa`, so it works with organization repositories and renamed local folders.
+Your commits use your Git author name and email; any missing field uses the matching part of `HomeServer <owner@home.arpa>`.
+Proposals need an initialized default branch in Forgejo, usually `main`.
+If your repository is empty, make its first commit in Forgejo or push `main` first.
+
 Your starter repository lives on your HomeServer's Forgejo at
 [git.home.arpa](https://git.home.arpa). HomeSI uses that same Forgejo, never its own.
 On HomeSI, make a token in your HomeServer's Forgejo under **Settings → Applications**.
