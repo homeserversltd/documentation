@@ -58,34 +58,33 @@
 
 <article class="page">
 <h2>2. Connect your home network</h2>
-<figure><img src="./hookup-diagram.svg" alt="The modem connects to the WAN port. The LAN port connects to an access point, switch, or bridged router. Wall power and USB drives connect to HomeServer."></figure>
-<p class="callout"><strong>Reusing a router?</strong> Put it in bridge mode first, using its maker’s instructions. HomeServer will manage the network.</p>
+<figure><img src="./hookup-diagram.svg" alt="The modem connects to the WAN port. The LAN port connects to an access point, switch, or router in Access Point mode. Wall power and USB drives connect to HomeServer."></figure>
+<p class="callout"><strong>Reusing a Wi-Fi router or mesh?</strong> Set it to <strong>Access Point</strong> mode so HomeServer runs your network. Turn off Wi-Fi on an ISP modem-router combo. The diagram labels a router in Access Point mode “Bridged Router.”</p>
 <ol>
   <li>Connect the modem to <code>(1) WAN</code> while HomeServer is unplugged.</li>
-  <li>Connect <code>(2) LAN</code> to your access point, switch, or bridged router.</li>
+  <li>Connect <code>(2) LAN</code> to your Wi-Fi gear or network switch.</li>
 </ol>
 <p class="notice notice-warning"><strong class="signal">WARNING</strong> An incompatible adapter can cause electric shock or fire. Use only the supplied power adapter.</p>
 <ol start="3">
   <li>Connect the supplied adapter to HomeServer.</li>
   <li>Plug the adapter into a wall outlet.</li>
   <li>Press the power button on HomeServer.</li>
+  <li>Unplug your modem for 10 seconds, then plug it back in.</li>
+  <li>Wait 1–2 minutes for startup to finish.</li>
 </ol>
 </article>
 
 <article class="page">
 <h2>3. Open the dashboard</h2>
-<p class="notice notice-notice"><strong class="signal">NOTICE</strong> A certificate warning can mean you reached the wrong device. Before entering credentials, confirm you joined your own home network and the address is exactly <code>https://home.arpa/</code>. If either is unfamiliar, stop.</p>
+<p class="notice notice-notice"><strong class="signal">NOTICE</strong> A browser certificate warning is expected on your first visit, before you install the House Certificate. Continue only on your own home network at exactly <code>https://home.arpa/</code>. If you see a different warning, stop and contact support. If you have Ethernet, you can double-check by connecting directly to <code>(2) LAN</code>; this is optional.</p>
 <ol>
-  <li>Join your HomeServer network on a phone or computer.</li>
-  <li>Open <a href="https://home.arpa/"><code>https://home.arpa/</code></a> in your browser.</li>
+  <li>Join your HomeServer network on a phone or computer and open <a href="https://home.arpa/"><code>https://home.arpa/</code></a>.</li>
+  <li>If prompted to <kbd>Unlock encrypted storage</kbd>, enter the unique <strong>Appliance Skeleton Key</strong> from the unit sticker. Choose <kbd>Unlock Vault</kbd>.</li>
+  <li>Enter <strong>Admin Mode</strong> with the factory default Admin PIN <code>1</code>. Change it in Settings right away.</li>
+  <li>Open <kbd>Admin → Install Certificate</kbd>. Follow the steps to download, install, and trust the House Certificate on your device.</li>
 </ol>
-<p><strong>Certificate warning on first visit?</strong> Connect a computer directly to your HomeServer’s <code>(2) LAN</code> port to confirm which box you’re reaching. On that connection, open <code>https://home.arpa/</code> and use <kbd>Admin → Install Certificate</kbd>. Follow the instructions for your device. If you can’t verify the connection or the warning persists after installing the certificate, stop and contact support.</p>
-<p>The factory default Admin PIN is <code>1</code> (for opening Admin Mode). It is separate from the unique <strong>Appliance Skeleton Key</strong> printed on the unit sticker, which unlocks the vault on first setup and is used for root recovery. Keep the sticker private.</p>
-<ol start="3">
-  <li>Enter the factory default Admin PIN <code>1</code> when prompted.</li>
-  <li>Change the Admin PIN in Settings right away.</li>
-  <li>Unlock the vault with the Appliance Skeleton Key when prompted on first setup.</li>
-</ol>
+<p>After any restart or power outage, unlock <code>/vault</code> again at <code>https://home.arpa/</code> to bring encrypted storage back online.</p>
+<p>Keep the unit sticker private. If the warning persists after installing the certificate, stop and contact support.</p>
 </article>
 
 <article class="page">
@@ -315,7 +314,7 @@
 <p><strong>Software and source code</strong><br>Licences and the written offer for the source code shipped on your HomeServer:</p>
 <p><a href="https://docs.home.arpa/how/software-and-source/"><code>https://docs.home.arpa/how/software-and-source/</code></a></p>
 <footer class="colophon">
-  <p><strong>HOMESERVER LLC</strong> · <a href="mailto:owner@arpaservers.com">owner@arpaservers.com</a></p>
+  <p><strong>HOMESERVER LLC</strong> · <a href="https://arpaservers.com">arpaservers.com</a> · <a href="mailto:owner@arpaservers.com">owner@arpaservers.com</a></p>
   <p>{{MANUAL_VERSION}} · Revised {{REVISION_DATE}} · Printed {{PRINTED_AT}}<br>For dry indoor household use only.</p>
 </footer>
 </article>
