@@ -33,8 +33,10 @@ See **Plug it in** under **Start here** on your HomeServer manual for diagrams o
 Grab a phone, tablet, or laptop on your home Wi-Fi and open `https://home.arpa` in a browser.
 
 1. When prompted to **Unlock encrypted storage**, enter the unique **Appliance Skeleton Key** from the sticker on your HomeServer and choose **Unlock Vault**.
-2. Install and trust your **House Certificate** on that device so your browser recognizes `https://home.arpa`, `https://si.home.arpa`, and `https://agora.home.arpa` as your own private household sites without certificate warnings.
-3. On your HomeServer, enter **Admin Mode** with the factory default Admin PIN **`1`**, then change it to a personal PIN you will remember.
+2. Enter **Admin Mode** with the factory default Admin PIN **`1`**, then change it right away to a personal PIN you will remember.
+3. Open **Admin → Install Certificate** and install and trust the **House Certificate** on that device so your browser recognizes `https://home.arpa`, `https://si.home.arpa`, and `https://agora.home.arpa` as your own private household sites without certificate warnings.
+4. If you are using a new, uninitialized USB drive, open storage controls in **Admin Mode**. *NOTICE:* **Make this my NAS** erases the selected drive and encrypts it with LUKS2; confirm it is the right drive and keep a separate copy of anything important first, then select **Make this my NAS**.
+5. Open **Admin → Updates** and turn on **Automatic updates** so your HomeServer stays current. See [Updates](how/updates.md) for how updates work safely.
 
 !!! tip "One certificate, every room"
     Once a phone or laptop trusts your HomeServer's House Certificate, all of your household HTTPS addresses click open smoothly — including your HomeSI screen (`https://si.home.arpa`) and Agora chat (`https://agora.home.arpa`).
@@ -48,15 +50,16 @@ Now give your HomeSI power and an Ethernet cable to your home network (or connec
 2. **Unlock Admin Mode:** open `https://si.home.arpa` (or `http://<your-homesi-address>`), choose **Enter Admin Mode**, and type the factory default Admin PIN **`1`**.
 3. **Change your Admin PIN right away:** open **Admin → System → Secrets & Access → Change Admin PIN**. Enter **`1`** in **Current PIN**, choose your new PIN in **New PIN** and **Confirm New PIN**, and select **Change PIN**.
 4. **Start your first chat model download:** open the **SI** tab and browse the curated 6-model shelf under **Model shelf**. Pick the starter chat model that fits your HomeSI and start its download now — it will quietly fetch in the background while you finish steps 4 and 5.
+   - *Once the download finishes:* under **SI**, select **Load** (for the **Text-to-Text** role), then open **Hermes Assistant → Settings…** and turn on **Think with the model on this box** (leaving **Restart the assistant after switching** checked) so Hermes can answer in Dashboard and Agora.
 5. **Turn on updates:** open **Admin → Updates** and turn on **Automatic updates** so your box stays current. See [Updates](how/updates.md) for how updates work safely.
 
 ### 4. Plug in your HomeTV and pair Moonlight from your phone or laptop
 
 Connect your HomeTV to your television with HDMI, connect power, and join your home network (via Ethernet, a nearby mesh node port, or Wi-Fi).
 
-1. Select the matching HDMI input on your TV and wait for the HomeTV desktop and top bar to appear.
+1. Select the matching HDMI input on your TV and wait for the HomeTV desktop and bottom bar to appear.
 2. In **Settings**, unlock Admin Mode with the factory default Admin PIN **`1`**, change it to your own PIN, and turn on **Automatic updates** under **Updates**.
-3. Open **Moonlight** from the top bar launcher and select your HomeSI. **Leave the 4-digit Moonlight PIN visible on the TV screen.**
+3. Open **Moonlight** from the bottom bar launcher and select your HomeSI. **Leave the 4-digit Moonlight PIN visible on the TV screen.**
 4. While sitting comfortably on the couch, grab your phone or laptop and open `https://si.home.arpa` (or `http://<your-homesi-address>` if you do not have a HomeServer).
 5. Enter **Admin Mode**, open **Admin → System → Connections → Remote Desktop**, enter the 4-digit **Moonlight PIN**, keep or edit **Device Name** (such as `HomeTV`), and select **Pair**.
 
@@ -73,9 +76,9 @@ Give your assistant its own chat account so your household can message Hermes fr
 HomeSI signs in once as its own device and stores the session in your vault — so signing out of Agora in a browser never disconnects Hermes. Leave **Access token (advanced / optional)** blank unless you specifically prefer managing a raw token.
 
 !!! example "You're all set!"
-    Open Agora from your own personal account, send Hermes a quick hello in a direct message, and check back on the **SI** tab on your HomeSI to watch your first chat model finish downloading. See [How your backups work](how/backups.md) whenever you are ready to plan routine backups.
+    Before sending Hermes your first hello in Agora, check the **SI** tab on your HomeSI to confirm your downloaded model is **Loaded** (under **Text-to-Text**) and that **Think with the model on this box** is turned on under **Hermes Assistant → Settings…** (with **Restart the assistant after switching** checked). Then open Agora from your own personal account and send Hermes a quick hello in a direct message. See [How your backups work](how/backups.md) whenever you are ready to plan routine backups.
 
 !!! note "For the assistant"
-    1. Walk the owner through the five steps in order: HomeServer & Wi-Fi, Vault & House Certificate, HomeSI (House Link-Up, **Change Admin PIN** from factory default `1`, curated 6-model shelf download), HomeTV & Moonlight pairing from a phone or laptop, and Hermes Matrix connection via **Bot username** + **Bot password**.
+    1. Walk the owner through the five steps in order: HomeServer & Wi-Fi, Vault unlock → Admin Mode (factory default PIN `1`, changed right away) → **Admin → Install Certificate** → **Make this my NAS** (if using a new USB drive) → **Automatic updates**, HomeSI (House Link-Up, **Change Admin PIN** from factory default `1`, curated 6-model shelf download, then **Load** for **Text-to-Text** and **Think with the model on this box** under **Hermes Assistant → Settings…**), HomeTV & Moonlight pairing from a phone or laptop (launcher on the bottom bar), and Hermes Matrix connection via **Bot username** + **Bot password**.
     2. Never ask the owner to paste a user-chosen PIN, Appliance Skeleton Key, Matrix password, or access token into chat. Direct them to enter values directly in the appliance web form.
     3. Use `http://<your-homesi-address>` only as the fallback when the household does not have a HomeServer providing `https://si.home.arpa`.
