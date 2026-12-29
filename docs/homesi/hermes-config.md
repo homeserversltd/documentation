@@ -92,6 +92,18 @@ Rather than fighting those resets, your HomeSI keeps `hermes:hermes` ownership i
     - Verify the active path with `hermes config path`. Never print or log secrets from `/home/hermes/.hermes/.env` or `auth.json`.
     - Change `gateway.api_server.max_concurrent_runs` with `hermes config set` (default `10`; `0` disables the cap).
 
+## Proactive check-ins
+
+Hermes can check in on your household at times you choose. He quietly looks over what’s available to him and sends a short message to your Matrix chat only when something genuinely needs your attention. If nothing needs attention, you won’t get a message.
+
+Before you turn on check-ins, [connect Hermes to Matrix](matrix.md).
+
+1. In Admin Mode, open **SI → Hermes Assistant → Settings… → Proactive check-ins** and turn it on.
+2. Choose **Daily** for every day, **Weekdays** for Monday through Friday, **Weekly** to pick one or more days of the week, or **Monthly** to pick a day from 1 to 28.
+3. Choose a time of day and select **Save schedule**.
+
+To stop check-ins, go back to the same settings and turn **Proactive check-ins** off. This removes only the check-in schedule. Your other schedules stay as they are.
+
 ## See also
 
 - [Local AI models](local-models.md)
