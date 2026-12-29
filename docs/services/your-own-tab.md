@@ -9,7 +9,11 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 !!! note "For the assistant"
     Show the person the Woodpecker run and the tab. Push to `main` only when the person asked for that change. Before you suggest a change to a tab, read every request it answers against "Keep your tab light" below; if a request writes to disk, or the tab makes a test file anywhere, tell the person and fix that first.
 
-    When the person asks for a new tab, call `POST /api/v1/thyrsus/new-tab` on this box's local Caduceus base URL (`http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer) with JSON body `{"id": "<slug>", "into": "<abs folder>", "display": "<optional>"}`. Read `ok`, `repo_url`, `path`, `next`, and `firstMissingSignal`. If `ok` is not true, stop with `firstMissingSignal`. Otherwise show the person `repo_url` and the steps in `next`, then build their tab in the new folder and use Thyrsus `POST /api/v1/thyrsus/propose` for each change. When its first Release is ready, tell the person to turn on **Admin Mode** on their HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, have them paste `repo_url` into **Git repository link** and press **Install tab**. Never admit a tab yourself.
+    When the person asks for a new tab, call `POST /api/v1/thyrsus/new-tab` on this box's local Caduceus base URL (`http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer) with JSON body `{"id": "<slug>", "into": "<abs folder>", "display": "<optional>"}`. Read `ok`, `repo_url`, `path`, `next`, `firstMissingSignal`, and the optional fields `ci_activated` and `ci_reason`. If `ok` is not true, stop with `firstMissingSignal`.
+
+    On HomeServer, if the Woodpecker token is available in the vault, the call tries to activate the repository in Woodpecker and seed its `FORGEJO_TOKEN` secret automatically. `ci_activated: true` confirms setup; `ci_reason` explains why setup did not complete, when known. Show the person `repo_url` and always follow the remaining steps in `next`.
+
+    Build their tab in the new folder and use Thyrsus `POST /api/v1/thyrsus/propose` for each change. When its first Release is ready, tell the person to turn on **Admin Mode** on their HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, have them paste `repo_url` into **Git repository link** and press **Install tab**. Never admit a tab yourself.
 
     On HomeSI, `into` may be a `hermes`-owned workspace folder (never `/home/hermes/.hermes`) or an `owner`-owned workspace folder. When Household PIN mode is enabled, the `hermes` account can call `POST /api/v1/thyrsus/new-tab` without a PIN over the local Unix socket:
 
@@ -20,9 +24,15 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
       http://localhost/api/v1/thyrsus/new-tab
     ```
 
+    Before asking the owner to merge or install a custom tab, check its build with `GET <base>/api/v1/woodpecker/status?id=<slug>`. This read-only call needs no PIN: use `http://127.0.0.1:8787` on HomeSI or `http://127.0.0.1:3014` on HomeServer. Read `ok`, `source`, `activation`, `head_sha`, `latest_pipeline`, `commit_status`, `degraded`, `reason`, and `firstMissingSignal`. The `source` is `"woodpecker"` on HomeServer when Woodpecker status is available, and `"forgejo"` on HomeSI or when HomeServer falls back to Forgejo. Check that the reported status is for the commit you mean to review; `ok` alone does not mean the build passed.
+
 ## Make your cartridge
 
-Your assistant can make the repository for you. Ask it for a new tab and give the tab a short name, such as `garden`. It creates `cartridge-garden` in your [Forgejo](https://git.home.arpa), copies the Test tab into it with your tab's name filled in, and pushes `main`. On a HomeServer this works as it comes. On a HomeSI, first put your HomeServer's Forgejo token in place as [Thyrsus](thyrsus.md) describes. Activate the repository in Woodpecker and add `FORGEJO_TOKEN` to its secrets. When the first Release is ready, turn on **Admin Mode** on your HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, paste the repository link your assistant gave you into **Git repository link** and press **Install tab**.
+Your assistant can make the repository for you. Ask it for a new tab and give the tab a short name, such as `garden`. It creates `cartridge-garden` in your [Forgejo](https://git.home.arpa), copies the Test tab into it with your tab's name filled in, and pushes `main`. On a HomeSI, first put your HomeServer's Forgejo token in place as [Thyrsus](thyrsus.md) describes.
+
+If your assistant is running on a HomeServer with Woodpecker set up, it turns on builds for you. If you're working from a HomeSI or your assistant lists Woodpecker setup steps, activate the repository in Woodpecker and add `FORGEJO_TOKEN` to its secrets.
+
+When the first Release is ready, turn on **Admin Mode** on your HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, paste the repository link your assistant gave you into **Git repository link** and press **Install tab**.
 
 To make it by hand instead: start with the [ready-to-copy Test tab](https://github.com/homeserversltd/xenia-hello-world-example). Copy it into [Forgejo](https://git.home.arpa) under your account as `cartridge-<id>`, keeping its `main` branch. Change the id, display name, paths, crate and binary name to match your tab, and set `source.release_repo` in `cartridge.json` to your Forgejo account and repository, such as `yourname/cartridge-garden`. Set `source.ref` to `main`.
 
@@ -42,7 +52,7 @@ Your HomeServer asks your tab for its health and redraws it often, so every requ
 
 ## Turn on automation
 
-New HomeServers come with Woodpecker. Open [Woodpecker](https://ci.home.arpa) from your service links, sign in with Forgejo, and activate your cartridge repository. In Forgejo, open **Settings → Applications**, create an access token with repository write permission for Releases, and copy it once. In that Woodpecker repository's **Secrets**, add `FORGEJO_TOKEN` with that value; do not put the token in the repository or chat. Only activate repositories and changes you trust: the local runner executes their commands on the HomeServer as its own user, without container isolation.
+New HomeServers come with Woodpecker. If you made the repository by hand or your assistant says build setup is still needed, open [Woodpecker](https://ci.home.arpa) from your service links, sign in with Forgejo, and activate your cartridge repository. In Forgejo, open **Settings → Applications**, create an access token with repository write permission for Releases, and copy it once. In that Woodpecker repository's **Secrets**, add `FORGEJO_TOKEN` with that value; do not put the token in the repository or chat. Only activate repositories and changes you trust: the local runner executes their commands on the HomeServer as its own user, without container isolation.
 
 ## Add the pipeline
 

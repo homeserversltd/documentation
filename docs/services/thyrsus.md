@@ -9,6 +9,8 @@
     4. Show the human `pr_url` when `ok` is true, and wait for them to review the proposal in Forgejo.
     5. Call `POST <base>/api/v1/thyrsus/admit` with JSON body `{"repo": "<abs path>", "pr": <pr number>}` **only** when the human explicitly instructs you this turn to merge this proposal. Read `ok`, `merged_sha`, and `firstMissingSignal`.
 
+    For custom tab repositories (`cartridge-<slug>`), check build status with `GET <base>/api/v1/woodpecker/status?id=<slug>` (read-only, no PIN; Woodpecker status on HomeServer, Forgejo commit status on HomeSI), and read `ok`, `source`, `activation`, `head_sha`, `latest_pipeline`, `commit_status`, `degraded`, `reason`, and `firstMissingSignal`.
+
     Replace `<abs path>` with the repository's local path on the device where the assistant runs, and `<what changed>` with a short description. On HomeSI, `repo` may live in a `hermes`-owned workspace (never `/home/hermes/.hermes`) or an `owner`-owned workspace. The Forgejo token saved in the website field is encrypted in the Keyman vault, never in a plaintext file. HTTP never returns it; local tools hold it briefly in memory only when needed and clear the temporary exchange.
 
     **Unix-socket delegation on HomeSI:** when Household PIN mode is enabled, the `hermes` account can call `POST /api/v1/thyrsus/propose` without a PIN over the local Unix socket:
