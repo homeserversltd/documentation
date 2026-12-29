@@ -6,6 +6,7 @@ exclude_docs: |
   /homesi/
   /hometv/
   /how/custom-themes.md
+  /how/sway-control.md
 extra_javascript:
   - assets/front-homeserver.js
 nav:
