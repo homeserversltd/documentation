@@ -21,10 +21,15 @@ No screen sneaks around the back to change files on its own. Whether you click a
     Think of Caduceus like a well-run post office counter. Every request arrives in the same envelope, gets checked for permission, goes to the right helper in the back room, and comes back with a stamped receipt.
 
 !!! note "For the assistant"
-    1. Send each request to `/api/v1/<request path>` on this box's Caduceus.
-    2. Read the answer: `ok` reports whether the work succeeded, and `firstMissingSignal` names the first missing requirement when it did not.
-    3. Read `/api/v1/carapace` to see the exact list of features this box was built with.
-    4. Use only this door; there is no secondary control path.
+    1. Send each request to `<base>/api/v1/<request path>` on this box's local Caduceus:
+        - **HomeSI:** `http://127.0.0.1:8787`
+        - **HomeTV:** `http://127.0.0.1:8787`
+        - **HomeServer:** `http://127.0.0.1:3014`
+    2. Relative `/api/v1/...` paths and `read_url` values returned by manual search append to that local base URL.
+    3. On HomeSI, the local Unix socket `/run/caduceus/staff.sock` is available for delegated `POST /api/v1/thyrsus/new-tab` and `POST /api/v1/thyrsus/propose` calls when Household PIN mode is enabled.
+    4. Read the answer: `ok` reports whether the work succeeded, and `firstMissingSignal` names the first missing requirement when it did not.
+    5. Read `/api/v1/carapace` on that local base URL to see the exact list of features this box was built with.
+    6. Use only this door; there is no secondary control path.
 
 ## See also
 

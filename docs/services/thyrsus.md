@@ -1,19 +1,26 @@
 # Thyrsus: commit with your assistant
 
 !!! note "For the assistant"
-    1. Run `sudo /usr/local/sbin/agathodaimon/cli.py thyrsus propose <repo path> -m "<what changed>"`.
-    2. If `ok` is not true, stop with `firstMissingSignal`.
-    3. Show the human `pr_url` when `ok` is true.
-    4. Wait for the human to review the proposal in Forgejo.
-    5. Use `admit` below only if the human explicitly says this turn to merge this proposal.
+    Use this box's local Caduceus base URL: `http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer.
 
-    Replace `<repo path>` with the repository's local path on the device where the assistant runs, and `<what changed>` with a short description. On HomeSI, the token saved in the website field is encrypted in the Keyman vault, never in a plaintext file. HTTP never returns it; local tools hold it briefly in memory only when needed and clear the temporary exchange.
+    1. Check the connection with `GET <base>/api/v1/thyrsus/forge`. Read `ok`, `forge`, `token_present`, `reachable`, and `firstMissingSignal`; the forge is always `git.home.arpa`.
+    2. Propose changes with `POST <base>/api/v1/thyrsus/propose` and JSON body `{"repo": "<abs path>", "message": "<what changed>"}` (optional `"branch"`). Read `ok`, `branch`, `pr_url`, and `firstMissingSignal`.
+    3. If `ok` is not true, stop with `firstMissingSignal`.
+    4. Show the human `pr_url` when `ok` is true, and wait for them to review the proposal in Forgejo.
+    5. Call `POST <base>/api/v1/thyrsus/admit` with JSON body `{"repo": "<abs path>", "pr": <pr number>}` **only** when the human explicitly instructs you this turn to merge this proposal. Read `ok`, `merged_sha`, and `firstMissingSignal`.
 
-    Check the connection with `sudo /usr/local/sbin/agathodaimon/cli.py thyrsus forge`. Read `forge`, `token_present`, and `reachable`; the forge is always `git.home.arpa`.
+    Replace `<abs path>` with the repository's local path on the device where the assistant runs, and `<what changed>` with a short description. On HomeSI, `repo` may live in a `hermes`-owned workspace (never `/home/hermes/.hermes`) or an `owner`-owned workspace. The Forgejo token saved in the website field is encrypted in the Keyman vault, never in a plaintext file. HTTP never returns it; local tools hold it briefly in memory only when needed and clear the temporary exchange.
 
-    Only when the human explicitly instructs you this turn to merge this proposal, run `sudo /usr/local/sbin/agathodaimon/cli.py thyrsus admit <repo path> <pr number>`. Read `ok` and `merged_sha`.
+    **Unix-socket delegation on HomeSI:** when Household PIN mode is enabled, the `hermes` account can call `POST /api/v1/thyrsus/propose` without a PIN over the local Unix socket:
 
-    For Caduceus HTTP calls, `POST /api/v1/thyrsus/propose` takes `repo` and `message`; read `ok`, `pr_url`, and `firstMissingSignal`. With the same explicit instruction to merge this proposal this turn, `POST /api/v1/thyrsus/admit` takes `repo` and `pr`; read `ok` and `merged_sha`.
+    ```bash
+    curl --unix-socket /run/caduceus/staff.sock \
+      -H "Content-Type: application/json" \
+      -d '{"repo": "<abs path>", "message": "<what changed>"}' \
+      http://localhost/api/v1/thyrsus/propose
+    ```
+
+    `POST /api/v1/thyrsus/admit` and `POST /api/v1/thyrsus/forge-token` always require PIN authority when PIN mode is on. Never ask for a PIN or token in chat.
 
 ## For you
 

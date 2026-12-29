@@ -32,7 +32,15 @@ In **Admin → System → Secrets & Access**, choose **Admin Password**. Enter t
     Give a saved key a name that reminds you what uses it, without putting its value in the name or note. See [Your own keys](../how/keys.md) for more about using a named key on your box.
 
 !!! note "For the assistant"
-    List names and notes with `storage/keyman-vault/list-the-user-managed-keys-in-the-secrets-register`; store or replace with `storage/keyman-vault/set-a-named-value-into-the-keyman-vault-with-an-optional-about-note`; remove with `storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register`. Change the admin password with `storage/keyman-vault/set-the-keyman-admin-password-from-an-old-password-to-a-new-password`. Related routes: `keyman/admin-password`, `keyman/secret`, `storage/vault/status`, `storage/vault/unlock`, `storage/vault/auto-decrypt`, `storage/vault/policy/read`, `storage/vault/policy/write`. Mutations require the owner's explicit request and appropriate attendance. The owner enters credentials directly in the box's screen. Never ask for, read back, print, or log secret values, passwords, or PINs.
+    Call these routes on HomeSI's local Caduceus base URL `http://127.0.0.1:8787/api/v1/...`:
+
+    - List names and notes: `/api/v1/storage/keyman-vault/list-the-user-managed-keys-in-the-secrets-register`
+    - Store or replace: `/api/v1/storage/keyman-vault/set-a-named-value-into-the-keyman-vault-with-an-optional-about-note`
+    - Remove: `/api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register`
+    - Change the admin password: `/api/v1/storage/keyman-vault/set-the-keyman-admin-password-from-an-old-password-to-a-new-password`
+    - Related routes: `/api/v1/keyman/admin-password`, `/api/v1/keyman/secret`, `/api/v1/storage/vault/status`, `/api/v1/storage/vault/unlock`, `/api/v1/storage/vault/auto-decrypt`, `/api/v1/storage/vault/policy/read`, `/api/v1/storage/vault/policy/write`
+
+    Mutations require the owner's explicit request and appropriate attendance. The owner enters credentials directly in the box's screen. Never ask for, read back, print, or log secret values, passwords, or PINs.
 
     For user-managed (`builtin: false`) keys, use `sudo -n /usr/local/sbin/agathodaimon/cli.py keyman secret run <name> <ENV_VAR> -- <cmd...>` blindly, never `secret get`. The key enters only the child command's `$ENV_VAR`, and stdout and stderr are scrubbed; never see or print secret bytes.
 

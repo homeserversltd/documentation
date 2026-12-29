@@ -11,7 +11,19 @@ Your HomeSI can lend your HomeServer a hand with software builds. The build help
 
 3. **Check that your HomeSI has checked in.** Back in [Woodpecker](https://ci.home.arpa), open **Admin Settings → Agents** and look for a recent **Last contact** on the agent you named. Open **Edit agent** and look under **Custom Labels** for `!household=homesi`. The `!` means the helper only takes workflows labeled `household: homesi`.
 
-For a project to build, see [Your own tab](../services/your-own-tab.md). To learn more about where you enter secrets on HomeSI, see [Secrets and your vault](secrets-and-vault.md).
+For a project to build, see [Your own tab](../services/your-own-tab.md) and add the `household: homesi` label to its `.woodpecker.yml`:
+
+```yaml
+labels:
+  household: homesi
+```
+
+To learn more about where you enter secrets on HomeSI, see [Secrets and your vault](secrets-and-vault.md).
 
 !!! note "For the assistant"
-    `GET /api/v1/woodpecker/agent` reports `token_present` and `unit_active`. An active local service does not prove registration; check **Last contact** in Woodpecker. `POST /api/v1/woodpecker/agent-token` is write-only. Have the owner enter the token directly on HomeSI. Never ask for it in chat, print it, log it, or echo it.
+    Use HomeSI's local Caduceus base URL `http://127.0.0.1:8787`:
+
+    - `GET http://127.0.0.1:8787/api/v1/woodpecker/agent` reports `token_present` and `unit_active`. An active local service does not prove registration; check **Last contact** in Woodpecker.
+    - `POST http://127.0.0.1:8787/api/v1/woodpecker/agent-token` is write-only. Have the owner enter the token directly on HomeSI. Never ask for it in chat, print it, log it, or echo it.
+
+    To run a tab's workflow on a paired HomeSI build helper, follow [Your own tab](../services/your-own-tab.md) and add `labels: { household: homesi }` at the top level of `.woodpecker.yml`.

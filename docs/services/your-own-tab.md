@@ -7,7 +7,18 @@ The Test tab puts every xenia-kit part on one page and is the example you can co
 For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your Forgejo account and activate `cartridge-test`. Your HomeServer can then build its own Test tab.
 
 !!! note "For the assistant"
-    Show the person the Woodpecker run and the tab. Push to `main` only when the person asked for that change. Before you suggest a change to a tab, read every request it answers against "Keep your tab light" below; if a request writes to disk, or the tab makes a test file anywhere, tell the person and fix that first. When the person asks for a new tab, make its repository with `sudo /usr/local/sbin/agathodaimon/cli.py thyrsus new-tab <id> --into <folder>`. If `ok` is not true, stop with `firstMissingSignal`. Otherwise show the person `repo_url` and the steps in `next`, then build their tab in the new folder and use Thyrsus `propose` for each change. When its first Release is ready, tell the person to add it from their HomeServer's + → Make one; never admit a tab yourself.
+    Show the person the Woodpecker run and the tab. Push to `main` only when the person asked for that change. Before you suggest a change to a tab, read every request it answers against "Keep your tab light" below; if a request writes to disk, or the tab makes a test file anywhere, tell the person and fix that first.
+
+    When the person asks for a new tab, call `POST /api/v1/thyrsus/new-tab` on this box's local Caduceus base URL (`http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer) with JSON body `{"id": "<slug>", "into": "<abs folder>", "display": "<optional>"}`. Read `ok`, `repo_url`, `path`, `next`, and `firstMissingSignal`. If `ok` is not true, stop with `firstMissingSignal`. Otherwise show the person `repo_url` and the steps in `next`, then build their tab in the new folder and use Thyrsus `POST /api/v1/thyrsus/propose` for each change. When its first Release is ready, tell the person to add it from their HomeServer's + → Make one; never admit a tab yourself.
+
+    On HomeSI, `into` may be a `hermes`-owned workspace folder (never `/home/hermes/.hermes`) or an `owner`-owned workspace folder. When Household PIN mode is enabled, the `hermes` account can call `POST /api/v1/thyrsus/new-tab` without a PIN over the local Unix socket:
+
+    ```bash
+    curl --unix-socket /run/caduceus/staff.sock \
+      -H "Content-Type: application/json" \
+      -d '{"id": "<slug>", "into": "<abs folder>"}' \
+      http://localhost/api/v1/thyrsus/new-tab
+    ```
 
 ## Make your cartridge
 
@@ -165,6 +176,17 @@ steps:
 ```
 
 Each push to `main` builds with its full commit SHA and makes a Release tagged `sha-<sha>`. Its target commit is the same SHA. It carries `cartridge-<id>-x86_64`, that file's `.sha256` sidecar, a stamped `cartridge.json`, and `release.flag`; the digest in all three evidence files is the binary's SHA-256. The Release stays a draft until all assets upload. If a run fails after creating a draft, inspect it in Forgejo before retrying; do not silently replace a Release for the same SHA.
+
+### Optional: build on a paired HomeSI
+
+If you paired a HomeSI as a build helper (see **Automated build helper (Woodpecker)**, `homesi/woodpecker-agent.md`, in the HomeSI manual), add a top-level `labels` block to `.woodpecker.yml` so Woodpecker sends this workflow to your HomeSI instead of the HomeServer:
+
+```yaml
+labels:
+  household: homesi
+```
+
+In shorthand YAML, that is `labels: { household: homesi }`. Leave it out to build on the HomeServer.
 
 ## Add your tab
 
