@@ -29,18 +29,18 @@ Welcome home! Let's connect your HomeSI, open its screen, and introduce you to t
 !!! info "Two locks, two jobs"
     Your Admin PIN opens administrative controls on the HomeSI screen (and starts as **`1`** until you change it). Your Appliance Skeleton Key is the unique initial account password from the sticker on your box. Enter either only in the appropriate prompt, never in a message or shared note. Learn more in [Your PIN](../how/pin.md).
 
-## Start your first chat model download
+## Say hello offline
 
-While you finish exploring your HomeSI (or setting up a HomeTV or Agora chat), get your local AI chat model downloading in the background:
+Your HomeSI comes with a starter chat model already on the box and ready for Hermes to use offline. Open the **Hermes Dashboard** and say hello. You don't need to fetch a model or connect to the internet.
 
-1. With **Admin Mode** open, select the **SI** tab.
-2. Look at the **Model shelf** — you will see the curated 6-model shelf ready to browse.
-3. Pick your first chat model for the **BRAIN** slot and start its download.
-4. Once it finishes downloading, you can load it into **BRAIN** and switch Hermes to it under **Assistant model**. See [Local AI models](local-models.md) for how the four slots work together.
+- **Want to use another local model, or is the slot empty?** With **Admin Mode** open, select the **SI** tab and open **Model shelf**. Choose a **Text-to-Text** model already on your HomeSI. Select **Load** if the slot is empty or **Swap in** if a model is already loaded.
+- **Switching models or going back to local chat?** In the **SI** tab, open **Hermes Assistant → Settings…** and make sure **Think with the model on this box** is on. If you switch it on, leave **Restart the assistant after switching** checked.
+
+See [Local AI models](local-models.md) for more about model roles.
 
 ## Turn on updates
 
 With Admin Mode open, go to **Admin → Updates** and turn on **Automatic updates**. Check the displayed status after changing it. You remain in charge of your box; [Updates](../how/updates.md) explains what happens when an update runs.
 
 !!! note "For the assistant"
-    Never collect a user-chosen PIN, Appliance Skeleton Key, or password in chat. Direct the owner to **Admin → System → Secrets & Access → Change Admin PIN** on `https://si.home.arpa` (or `http://<your-homesi-address>` without a HomeServer) to change the Admin PIN from factory default `1`. PIN change uses `appliance/exousia-attendance/change-the-household-pin-under-the-current-exousia-attendance` with current document-bound attendance and both PINs entered privately by the owner. Update scheduling and model downloads use the owner's attended screen.
+    Never collect a user-chosen PIN, Appliance Skeleton Key, or password in chat. Direct the owner to **Admin → System → Secrets & Access → Change Admin PIN** on `https://si.home.arpa` (or `http://<your-homesi-address>` without a HomeServer) to change the Admin PIN from factory default `1`. PIN change uses `appliance/exousia-attendance/change-the-household-pin-under-the-current-exousia-attendance` with current document-bound attendance and both PINs entered privately by the owner. Update scheduling and model switching use the owner's attended screen.
