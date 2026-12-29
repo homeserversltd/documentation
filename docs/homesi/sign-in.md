@@ -17,6 +17,16 @@ Your HomeSI's **Appliance Skeleton Key** is printed on the sticker on your box. 
 !!! info "Admin PIN and Owner Password: two different doors"
     The **Admin PIN** unlocks **Admin** controls on your HomeSI web screen. See [Your PIN](../how/pin.md). The **Owner Password** signs you into the `owner` account, including the Hermes Dashboard.
 
+## Connect Nous Portal or another AI provider
+
+Your Dashboard login opens Hermes on your HomeSI. Signing in to a cloud provider is a separate step, and you only need it if you want to use that provider's models.
+
+1. Open **Hermes Dashboard** and sign in as `owner` with the **Appliance Skeleton Key** from your unit sticker, or your current **Owner Password** if you've changed it.
+2. Open **Keys** in the sidebar. Under **OAuth**, sign in to **Nous Portal** or another listed provider. If your provider uses an API key instead, enter it in that provider's field under **Providers**. Put the key in that field, not in a chat message.
+3. Open **Models** in the sidebar and choose the provider and model you want Hermes to use.
+
+Switching between local and cloud models is manual. On your HomeSI web screen, enter **Admin Mode** and open **SI → Hermes Assistant → Settings…**. Turn **Think with the model on this box** off to use the cloud provider and model you picked in the Dashboard. Turn it back on to return to your loaded local **Text-to-Text** model.
+
 ## Change your Owner Password
 
 1. On your HomeSI web screen, select **Enter Admin Mode** and enter your Admin PIN.
