@@ -9,7 +9,7 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 !!! note "For the assistant"
     Show the person the Woodpecker run and the tab. Push to `main` only when the person asked for that change. Before you suggest a change to a tab, read every request it answers against "Keep your tab light" below; if a request writes to disk, or the tab makes a test file anywhere, tell the person and fix that first.
 
-    When the person asks for a new tab, call `POST /api/v1/thyrsus/new-tab` on this box's local Caduceus base URL (`http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer) with JSON body `{"id": "<slug>", "into": "<abs folder>", "display": "<optional>"}`. Read `ok`, `repo_url`, `path`, `next`, and `firstMissingSignal`. If `ok` is not true, stop with `firstMissingSignal`. Otherwise show the person `repo_url` and the steps in `next`, then build their tab in the new folder and use Thyrsus `POST /api/v1/thyrsus/propose` for each change. When its first Release is ready, tell the person to add it from their HomeServer's + → Make one; never admit a tab yourself.
+    When the person asks for a new tab, call `POST /api/v1/thyrsus/new-tab` on this box's local Caduceus base URL (`http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer) with JSON body `{"id": "<slug>", "into": "<abs folder>", "display": "<optional>"}`. Read `ok`, `repo_url`, `path`, `next`, and `firstMissingSignal`. If `ok` is not true, stop with `firstMissingSignal`. Otherwise show the person `repo_url` and the steps in `next`, then build their tab in the new folder and use Thyrsus `POST /api/v1/thyrsus/propose` for each change. When its first Release is ready, tell the person to turn on **Admin Mode** on their HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, have them paste `repo_url` into **Git repository link** and press **Install tab**. Never admit a tab yourself.
 
     On HomeSI, `into` may be a `hermes`-owned workspace folder (never `/home/hermes/.hermes`) or an `owner`-owned workspace folder. When Household PIN mode is enabled, the `hermes` account can call `POST /api/v1/thyrsus/new-tab` without a PIN over the local Unix socket:
 
@@ -22,7 +22,7 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 
 ## Make your cartridge
 
-Your assistant can make the repository for you. Ask it for a new tab and give the tab a short name, such as `garden`. It creates `cartridge-garden` in your [Forgejo](https://git.home.arpa), copies the Test tab into it with your tab's name filled in, and pushes `main`. On a HomeServer this works as it comes. On a HomeSI, first put your HomeServer's Forgejo token in place as [Thyrsus](thyrsus.md) describes. Then do the steps it shows you: activate the repository in Woodpecker, add `FORGEJO_TOKEN` to its secrets, and when the first Release is ready, add the tab from your HomeServer's + → Make one, as in "Turn on automation" below.
+Your assistant can make the repository for you. Ask it for a new tab and give the tab a short name, such as `garden`. It creates `cartridge-garden` in your [Forgejo](https://git.home.arpa), copies the Test tab into it with your tab's name filled in, and pushes `main`. On a HomeServer this works as it comes. On a HomeSI, first put your HomeServer's Forgejo token in place as [Thyrsus](thyrsus.md) describes. Activate the repository in Woodpecker and add `FORGEJO_TOKEN` to its secrets. When the first Release is ready, turn on **Admin Mode** on your HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, paste the repository link your assistant gave you into **Git repository link** and press **Install tab**.
 
 To make it by hand instead: start with the [ready-to-copy Test tab](https://github.com/homeserversltd/xenia-hello-world-example). Copy it into [Forgejo](https://git.home.arpa) under your account as `cartridge-<id>`, keeping its `main` branch. Change the id, display name, paths, crate and binary name to match your tab, and set `source.release_repo` in `cartridge.json` to your Forgejo account and repository, such as `yourname/cartridge-garden`. Set `source.ref` to `main`.
 
@@ -171,7 +171,7 @@ steps:
         if status.get('runtime', {}).get('state') != 'entry-absent':
             raise SystemExit('Status did not identify an absent tab')
         repo = os.environ.get('CI_REPO') or manifest['source']['release_repo']
-        print(f'Your tab is ready to add. On your HomeServer press +, choose Make one, and add {repo}.')
+        print(f'Your tab is ready to add. On your HomeServer, turn on Admin Mode, press +, and choose Add a tab. Under Install a custom tab, paste https://git.home.arpa/{repo} into Git repository link and press Install tab.')
         PY
 ```
 
@@ -190,7 +190,7 @@ In shorthand YAML, that is `labels: { household: homesi }`. Leave it out to buil
 
 ## Add your tab
 
-When your first Release is ready, the pipeline's last step says so. Open your HomeServer, press +, choose Make one, and add your tab's repository address (for example https://git.home.arpa/you/cartridge-weather). Your HomeServer checks it first and tells you plainly if anything needs fixing. You add each new tab once; after that every push to main makes a new Release and the next update installs it. A failed run or update needs attention rather than being assumed successful.
+When your first Release is ready, the pipeline's last step says so. On your HomeServer, turn on **Admin Mode**, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, paste your tab's repository address (for example https://git.home.arpa/you/cartridge-weather) into **Git repository link** and press **Install tab**. Your HomeServer checks it first and tells you plainly if anything needs fixing. You add each new tab once; after that every push to main makes a new Release and the next update installs it. A failed run or update needs attention rather than being assumed successful.
 
 ## See also
 
