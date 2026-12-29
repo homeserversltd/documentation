@@ -36,4 +36,4 @@ These links let you browse the code as it is today. The offer below is for the e
 
 HOMESERVER LLC offers to provide the **complete corresponding source code for the exact version of the software we shipped on your appliance**, including the changes and build scripts needed to build that version. This written offer is valid for **at least three years from the last time we shipped that version**.
 
-To request the source, email [owner@arpaservers.com](mailto:owner@arpaservers.com). Tell us which appliance you have and which software you'd like. If you know the package version or the program's file path, include it so we can match what you received. You can also find us at [arpaservers.com](https://arpaservers.com).
+To request the source, email [support@arpaservers.com](mailto:support@arpaservers.com). Tell us which appliance you have and which software you'd like. If you know the package version or the program's file path, include it so we can match what you received. You can also find us at [arpaservers.com](https://arpaservers.com).

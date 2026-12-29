@@ -25,3 +25,17 @@ Hit a snag? Take a breath — almost every hiccup during home network setup come
 ## You forgot the first password
 
 Your first password is printed on the sticker right on your HomeServer. Because your box is privately yours, the company never keeps a copy of your password.
+
+## You forgot your Admin PIN
+
+If you have not changed your Admin PIN yet, the factory default PIN is `1`.
+
+If you changed your Admin PIN and forgot it, physical ownership always wins — you can never lock yourself out of a machine in your own home:
+
+1. Plug a keyboard and monitor directly into your HomeServer to open a local terminal screen (TTY).
+2. Sign in using the **root password** printed on the sticker on your unit (or sign in as `owner` and use `sudo`).
+3. Inspect or update `global.admin.pin` inside `/etc/appliance/config.json`, save the file, and sign back into `https://home.arpa` with your new PIN.
+
+## Still stuck?
+
+Email [support@arpaservers.com](mailto:support@arpaservers.com) and let us know which appliance you have and what you are seeing — we are happy to help walk you through it.

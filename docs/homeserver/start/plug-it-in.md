@@ -74,6 +74,20 @@ Choose the setup that matches what you have at home:
     2. Double-check that your Wi-Fi name and password are set the way you want them. Once **Access Point** / bridge mode is on, a standalone router's old settings page may move to a new address or require a reset to change again.
     3. Switch on **Access Point** mode (sometimes labeled **Bridge mode**) and save your changes. If you are using an ISP combo modem/router, turn off its built-in Wi-Fi so devices only join your mesh or router.
 
+    ??? tip "Where to find Bridge / Access Point mode on common ISP gateways & mesh apps"
+        | Gear | What it is called & where to find it |
+        | --- | --- |
+        | **Xfinity / Comcast** | Open `http://10.0.0.1` (or the Xfinity app) → **Gateway → At a Glance → Bridge Mode → Enable**. |
+        | **AT&T Fiber** | Open `http://192.168.1.254` → **Firewall → IP Passthrough** (mode **DHCPS-fixed** to your HomeServer), then turn off the gateway's built-in Wi-Fi radios under **Home Network → Wi-Fi**. |
+        | **Spectrum / Verizon FiOS** | If you have a separate standalone modem, plug straight into HomeServer's **WAN** port. If you have an ISP combo router, disable its Wi-Fi radios or enable Bridge Mode in its admin page. |
+        | **Eero** | Eero app → **Settings → Network settings → DHCP & NAT → Bridge**. |
+        | **Google Nest Wi-Fi** | Google Home app → **Wi-Fi → Settings → Advanced networking → Network mode → Bridge mode**. |
+        | **Netgear Orbi / Nighthawk** | Router admin page or app → **Advanced → Advanced Setup → Router / AP Mode → AP Mode**. |
+        | **TP-Link Deco** | Deco app → **More → Advanced → Operation Mode → Access Point**. |
+
+    !!! note "What if your internet provider locks out bridge mode?"
+        No problem. Leave your ISP box upstream, turn off its built-in Wi-Fi (so devices don't bypass your HomeServer), plug your HomeServer's **WAN** port into one of its Ethernet ports, and connect your home Wi-Fi or switch to your HomeServer's **LAN** port. Everyday home browsing, media, passwords, and private Tailscale remote access work cleanly behind an ISP router.
+
 === "Using a switch or dedicated Access Point"
 
     No extra setup needed! Switches and standalone **Access Point** units pass traffic right through, so you can jump straight to step 2.
