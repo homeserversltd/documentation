@@ -15,7 +15,7 @@ At first boot, your HomeServer creates its own local Forgejo access token and st
 
 ## Vibe coding with HomeSI
 
-In [Forgejo](https://git.home.arpa), open **Settings → Applications** and create one access token for HomeSI. This is separate from the token your HomeServer makes for itself. On HomeSI, enter Admin Mode and save it under **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**, not in chat.
+In [Forgejo](https://git.home.arpa), open **Settings → Applications** and create one access token for HomeSI. Expand **Select permissions** and set both **`repository`** and **`user`** to **Read and Write**. Copy the token as soon as you generate it. This is separate from the token your HomeServer makes for itself. On HomeSI, enter Admin Mode and save it under **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**, not in chat.
 
 Ask Hermes in [Agora](https://agora.home.arpa) for a tab. Hermes creates the repository in Forgejo, and HomeServer sets up [Woodpecker](https://ci.home.arpa) to build it automatically. Once the release is ready, go to [home.arpa](https://home.arpa) and choose **Admin Mode → `+` → Add a tab → Install a custom tab**. If Hermes says build setup didn't finish, see [Turn on automation](../../services/your-own-tab.md#turn-on-automation).
 

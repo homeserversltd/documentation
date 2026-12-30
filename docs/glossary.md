@@ -8,6 +8,9 @@ Every craft has a few favorite names. Here are the ones you will meet around you
 **Caduceus**
 :   The traffic director of your box. Every button on your website, TV settings window, command line, and assistant talks to Caduceus so every screen stays in sync. See [One door for every button](how/one-door.md).
 
+**Cartridge**
+:   The small app and its setup files that your HomeServer installs and runs as a custom tab.
+
 **Feature**
 :   A capability your box was built to offer. Each kind of box carries only the features that fit its job — nothing extra cluttering the shelf.
 
@@ -34,3 +37,6 @@ Every craft has a few favorite names. Here are the ones you will meet around you
 
 **Staff**
 :   The collection of small, focused helper programs that Caduceus calls behind the scenes to do the real work on your box.
+
+**`xenia-kit`**
+:   A set of ready-made parts, such as cards, buttons, and forms, that gives a custom tab the same look and feel as the rest of your HomeServer.

@@ -11,6 +11,8 @@
 
     For custom tab repositories (`cartridge-<slug>`), check build status with `GET <base>/api/v1/woodpecker/status?id=<slug>` (read-only, no PIN; Woodpecker status on HomeServer, Forgejo commit status on HomeSI), and read `ok`, `source`, `activation`, `head_sha`, `latest_pipeline`, `commit_status`, `degraded`, `reason`, and `firstMissingSignal`.
 
+    If `new-tab` returns `new-tab-seed-unavailable`, tell the owner the local starter template at `/usr/share/homeserver/xenia-seed/template` is missing or unavailable. Stop; never substitute raw HTML or CSS.
+
     Replace `<abs path>` with the repository's local path on the device where the assistant runs, and `<what changed>` with a short description. On HomeSI, `repo` may live in a `hermes`-owned workspace (never `/home/hermes/.hermes`) or an `owner`-owned workspace. The Forgejo token saved in the website field is encrypted in the Keyman vault, never in a plaintext file. HTTP never returns it; local tools hold it briefly in memory only when needed and clear the temporary exchange.
 
     `POST /api/v1/thyrsus/new-tab`, `POST /api/v1/thyrsus/propose`, and `POST /api/v1/thyrsus/admit` accept requests only from the same box, over loopback HTTP or the local Unix socket. They do not require Admin PIN approval, even when Household PIN mode is on. Do not send a PIN with these requests. Follow the owner's review choice before merging.
@@ -33,22 +35,30 @@ On your HomeSI, open [git.home.arpa](https://git.home.arpa) and sign in as `owne
 The initial password is **your HomeServer's Appliance Skeleton Key**, printed on the sticker on your HomeServer, not your HomeSI.
 If you changed your Forgejo password, use the one you chose instead.
 
-1. In Forgejo, open **Settings → Applications** and create an access token.
-2. In Noesis on your HomeSI, choose **Enter Admin Mode**, then go to **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**.
+1. In Forgejo, open **Settings → Applications**. Give the access token a name, such as `hermes`. Expand **Select permissions** and set both **`repository`** and **`user`** to **Read and Write**. Generate the token and copy it immediately; Forgejo shows it only once. Never paste your Appliance Skeleton Key into the token field.
+2. On your HomeSI web screen (`https://si.home.arpa`), choose **Enter Admin Mode**, then go to **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**.
 3. Paste the token into **New Key Value** and **Verify New Key Value**, then press **Save**. Never paste it into chat.
 
-The Forgejo access token is separate from your Forgejo sign-in password and the Woodpecker agent token.
+These three tokens do different jobs. None is your Forgejo sign-in password.
+
+| Token | Where it goes | When you need it |
+| --- | --- | --- |
+| **Your HomeServer's Forgejo token** | Create it as `owner` on `git.home.arpa` and save it in **Your Keys** on HomeSI. | Required to build your first tab with Hermes on HomeSI. |
+| **`FORGEJO_TOKEN`** | A repository secret in Woodpecker on `ci.home.arpa`. | HomeServer adds it during `new-tab` when automatic build setup succeeds. Add it yourself only if you need the manual setup. |
+| **Woodpecker agent token** | Save it in **Your Keys** on HomeSI only if you pair that box as a build helper. | Optional; the HomeServer can build the tab itself. |
+
 HomeSI saves the access token in its encrypted vault. Your assistant can check the connection without showing the token.
 
-Open the `pr_url` your assistant shows you. Review the changes, read diffs, add
-comments, or close the proposal on that Forgejo web page. You can merge it there.
+Open the pull request link your assistant gives you. In Forgejo you can read the changes,
+leave a comment, merge the proposal, or close it without merging.
 
 When your assistant shares its first proposal, it will ask how you want to handle reviews.
 You can review each proposal and merge it in Forgejo or ask your assistant to merge that one.
 Or tell your assistant once that it has full authority to propose and merge changes for you
 without asking each time. It will remember your choice, and you can change your mind anytime.
 
+After your custom tab's first pull request is merged, [Woodpecker](https://ci.home.arpa) builds a Release. Follow [Your own tab](your-own-tab.md) to check that it's ready, then install it once on your [HomeServer](https://home.arpa) through **Admin Mode → `+` → Add a tab → Install a custom tab**.
+
 ## See also
 
-- [Your own tab](your-own-tab.md)
 - [One door for every button](../how/one-door.md)

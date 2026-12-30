@@ -25,7 +25,7 @@ Your Dashboard login opens Hermes on your HomeSI. Signing in to a cloud provider
 2. Open **Keys** in the sidebar. Under **OAuth**, sign in to **Nous Portal** or another listed provider. If your provider uses an API key instead, enter it in that provider's field under **Providers**. Put the key in that field, not in a chat message.
 3. Open **Models** in the sidebar and choose the provider and model you want Hermes to use.
 
-Switching between local and cloud models is manual. On your HomeSI web screen, enter **Admin Mode** and open **SI → Hermes Assistant → Settings…**. Turn **Think with the model on this box** off to use the cloud provider and model you picked in the Dashboard. Turn it back on to return to your loaded local **Text-to-Text** model.
+Switching between local and cloud models is manual. On your HomeSI web screen, enter **Admin Mode** and open **SI → Hermes Assistant → Settings…**. Turn **Think with the model on this HomeSI** off to use the cloud provider and model you picked in the Dashboard. Turn it back on to return to your loaded local **Text-to-Text** model.
 
 ## Change your Owner Password
 
