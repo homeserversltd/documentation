@@ -68,6 +68,7 @@ Curious what makes your box tick? These short reads pull back the curtain:
 - [Your PIN](../how/pin.md) — how one quick PIN keeps big changes safe
 - [Your own keys](../how/keys.md) — how your box keeps its secrets
 - [How your backups work](../how/backups.md) — how copies of your files find their way to safety
+- [Activity and recording detail](../how/activity.md) — see what changed and gather details for support
 - [Locking everyone else out](certificates/security-best-practices.md) — keep control of your box
 - [Trust your HomeServer certificate](certificates/index.md) — help your devices recognize your HomeServer
 

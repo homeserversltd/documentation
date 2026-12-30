@@ -18,6 +18,8 @@ Visit **About System** for box information, **Date & Time** for the clock, **Reg
 
 Open **Updates** to review updates and automatic update settings. The settings window also provides access to the manual and your security controls; see [Your PIN](../how/pin.md) and [Your own keys](../how/keys.md).
 
+Just below **Updates**, open **Activity** to see recent events or copy details for support. See [Activity and recording detail](../how/activity.md).
+
 ## Travel & Backups
 
 The **Rebis** page is the HomeTV's network posture switch and Tailscale connection panel; see [Travel and network](travel-network.md). **Backups** helps you manage backup choices; [How your backups work](../how/backups.md) explains the larger picture.

@@ -46,6 +46,7 @@ Want to peek under the hood? These short reads explain the core design shared by
 - [Your PIN](../how/pin.md) — how PIN-in-once keeps everyday use smooth and big changes safe
 - [Your own keys](../how/keys.md) — how named keys are stored and used
 - [How your backups work](../how/backups.md) — how copies help protect your files
+- [Activity and recording detail](../how/activity.md) — see recent changes, updates, and problems
 - [Controlling your screens with Sway](../how/sway-control.md) — how you and your assistant can work with screens
 
 ## Look up

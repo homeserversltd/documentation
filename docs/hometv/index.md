@@ -38,6 +38,7 @@ Curious how your HomeTV stays simple and reliable? These short reads explain the
 - [Your PIN](../how/pin.md) — how one quick PIN keeps accidental changes out of your living room
 - [Your own keys](../how/keys.md) — learn about the keys your box keeps
 - [How your backups work](../how/backups.md) — understand your backup choices
+- [Activity and recording detail](../how/activity.md) — find recent events from your Settings screen
 - [Controlling your screens with Sway](../how/sway-control.md) — a closer look at the desktop
 
 ## Look up

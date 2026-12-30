@@ -2,6 +2,9 @@
 
 Every craft has a few favorite names. Here are the ones you will meet around your box, in plain English.
 
+**Activity**
+:   Your box’s diary of changes, jobs, and problems. See [Activity and recording detail](how/activity.md).
+
 **Caduceus**
 :   The traffic director of your box. Every button on your website, TV settings window, command line, and assistant talks to Caduceus so every screen stays in sync. See [One door for every button](how/one-door.md).
 
@@ -25,6 +28,9 @@ Every craft has a few favorite names. Here are the ones you will meet around you
 
 **Profile**
 :   Which kind of box you have: HomeServer, HomeSI, or HomeTV. Your box automatically shows you the manual pages written for its profile.
+
+**Recording detail**
+:   How much your box records about new activity, from Basic (1) to Everything (5). See [Recording detail](how/activity.md#recording-detail).
 
 **Staff**
 :   The collection of small, focused helper programs that Caduceus calls behind the scenes to do the real work on your box.

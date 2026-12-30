@@ -47,6 +47,7 @@ nav:
   - Your PIN: how/pin.md
   - Your own keys: how/keys.md
   - How your backups work: how/backups.md
+  - Activity: how/activity.md
   - Locking everyone else out: homeserver/certificates/security-best-practices.md
   - Trust your HomeServer certificate: homeserver/certificates/index.md
 - Look up:

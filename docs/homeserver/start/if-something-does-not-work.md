@@ -38,4 +38,6 @@ If you changed your Admin PIN and forgot it, physical ownership always wins — 
 
 ## Still stuck?
 
+If you can open your dashboard, [Activity and recording detail](../../how/activity.md) shows you how to look up what happened and copy details for support.
+
 Email [support@arpaservers.com](mailto:support@arpaservers.com) and let us know which appliance you have and what you are seeing — we are happy to help walk you through it.
