@@ -7,6 +7,9 @@ Welcome to your Sovereign Three! Whether you are unboxing all three appliances o
                                         │
                                         ▼
   5. Hermes in Agora ◄── 4. HomeTV & Moonlight ◄── 3. HomeSI, Link-Up, PIN & Offline Chat
+         │
+         ▼
+  6. Build something with Hermes (optional)
 ```
 
 Every Sovereign Three box shares one simple ground rule for its two starting keys:
@@ -53,7 +56,7 @@ If your HomeServer runs your home network, HomeSI automatically trusts your Home
 3. **Change your Admin PIN right away:** open **Admin → System → Secrets & Access → Change Admin PIN**. Enter **`1`** in **Current PIN**, choose your new PIN in **New PIN** and **Confirm New PIN**, and select **Change PIN**.
 4. **Say hello offline:** your HomeSI comes with a starter chat model already on the box and ready for Hermes to use. Open the **Hermes Dashboard** and say hello. You don't need to download a model or have an internet connection.
     - *Want to use another local model, or is the slot empty?* Under **SI → Model shelf**, choose a **Text-to-Text** model already on your HomeSI. Select **Load** if the slot is empty or **Swap in** if a model is already loaded.
-    - *Switching models or going back to local chat?* Open **Hermes Assistant → Settings…** and make sure **Think with the model on this box** is on. If you switch it on, leave **Restart the assistant after switching** checked.
+    - *Switching models or going back to local chat?* Open **Hermes Assistant → Settings…** and make sure **Think with the model on this HomeSI** is on. If you switch it on, leave **Restart the assistant after switching** checked.
 
 5. **Turn on updates:** open **Admin → Updates** and turn on **Automatic updates** so your box stays current. See [Updates](how/updates.md) for how updates work safely.
 
@@ -82,9 +85,20 @@ Give your assistant its own chat account so your household can message Hermes fr
 HomeSI signs in once as its own device and stores the session in your vault — so signing out of Agora in a browser never disconnects Hermes. Leave **Access token (advanced / optional)** blank unless you specifically prefer managing a raw token.
 
 !!! example "You're all set!"
-    Open Agora from your own personal account and send Hermes a quick hello in a direct message. If you've changed your model settings and want to use local chat, check that a **Text-to-Text** model is loaded under **SI** and that **Think with the model on this box** is on under **Hermes Assistant → Settings…**. See [How your backups work](how/backups.md) whenever you are ready to plan routine backups.
+    Open Agora from your own personal account and send Hermes a quick hello in a direct message. If you've changed your model settings and want to use local chat, check that a **Text-to-Text** model is loaded under **SI** and that **Think with the model on this HomeSI** is on under **Hermes Assistant → Settings…**. See [How your backups work](how/backups.md) whenever you are ready to plan routine backups.
+
+### 6. Build something with Hermes (optional)
+
+Want a family chore board that works the way your household does? Ask Hermes to make it a tab on your HomeServer. You can start with one job for the tab to do and add more later.
+
+If Hermes runs on your HomeSI, connect it to your HomeServer's Forgejo once. Open [git.home.arpa](https://git.home.arpa) and create an access token under **Settings → Applications**. On HomeSI, enter **Admin Mode** and go to **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**. Save the token there, not in chat.
+
+Then send Hermes a message in Agora, such as: “Build us a family chore board where the kids check off jobs and we approve them.” When Hermes shares its first proposal, you can choose to review each change yourself or let Hermes save and merge changes for you.
+
+Under **Use your box** in the HomeSI manual, look for **Make your own tab with Hermes** and **Save and review changes (Thyrsus)**. In the HomeServer manual, the same guides are under **Use your box → Your screen**, as **Your own tab** and **Thyrsus: commit with your assistant**.
 
 !!! note "For the assistant"
-    1. Walk the owner through the five steps in order: HomeServer & Wi-Fi, Vault unlock → Admin Mode (factory default PIN `1`, changed right away) → **Admin → Install Certificate** → **Make this my NAS** (if using a new USB drive) → **Automatic updates**, HomeSI (House Link-Up, **Change Admin PIN** from factory default `1`, first chat with the included local model), HomeTV & Moonlight pairing from a phone or laptop (launcher on the bottom bar), and Hermes Matrix connection via **Bot username** + **Bot password**. If the owner needs to change models, use **SI → Model shelf**: **Load** if the **Text-to-Text** slot is empty, **Swap in** if it is occupied. Confirm **Think with the model on this box** under **Hermes Assistant → Settings…** when returning to local chat.
+    1. Walk the owner through setup in order: HomeServer and Wi-Fi, vault and House Certificate, HomeSI and first offline chat, HomeTV and Moonlight, then Hermes in Agora. Offer Step 6 only if the owner wants to build a tab.
     2. Never ask the owner to paste a user-chosen PIN, Appliance Skeleton Key, Matrix password, or access token into chat. Direct them to enter values directly in the appliance web form.
     3. Use `http://<your-homesi-address>` only as the fallback when the household does not have a HomeServer providing `https://si.home.arpa`.
+    4. For a first tab, check the Forgejo connection and direct the owner to **Your Keys** on HomeSI if the token is missing. Follow the custom-tab and Thyrsus guides; ask for the owner's review preference when you share the first proposal.

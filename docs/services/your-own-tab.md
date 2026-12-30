@@ -4,14 +4,14 @@ Build your own tab as a Rust cartridge in the HomeServer's look; the HomeServer 
 
 The Test tab puts every xenia-kit part on one page and is the example you can copy to make your own tab. When the Test tab is present, healthy and up to date, it shows that the guest tab system is working.
 
-For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your Forgejo account and activate `cartridge-test`. Your HomeServer can then build its own Test tab.
+If you want to build the Test tab itself, open [Woodpecker](https://ci.home.arpa), sign in with your Forgejo account and activate `cartridge-test`. You don't need to do that to start a new tab with Hermes.
 
 !!! note "For the assistant"
     Show the person the Woodpecker run and the tab. Push to `main` only when the person asked for that change. Before you suggest a change to a tab, read every request it answers against "Keep your tab light" below; if a request writes to disk, or the tab makes a test file anywhere, tell the person and fix that first.
 
     When the person asks for a new tab, call `POST /api/v1/thyrsus/new-tab` on this box's local Caduceus base URL (`http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer) with JSON body `{"id": "<slug>", "into": "<abs folder>", "display": "<optional>"}`. Read `ok`, `repo_url`, `path`, `next`, `firstMissingSignal`, and the optional fields `ci_activated` and `ci_reason`. If `ok` is not true, stop with `firstMissingSignal`.
 
-    On HomeServer, if the Woodpecker token is available in the vault, the call tries to activate the repository in Woodpecker and seed its `FORGEJO_TOKEN` secret automatically. `ci_activated: true` confirms setup; `ci_reason` explains why setup did not complete, when known. Show the person `repo_url` and always follow the remaining steps in `next`. If activation happens after the initial push, the first build needs a new push to `main` after the secret is set. Propose a change and follow the review choice below, or have the owner push to `main`.
+    With Woodpecker set up, HomeServer tries to activate the repository and add its `FORGEJO_TOKEN` secret. HomeSI asks HomeServer to do both over the home network; HomeSI does not need HomeServer's Woodpecker admin token. `ci_activated: true` confirms setup on either box, not that the build passed. If Woodpecker needs a first commit before it can activate the repository, the service pushes `main`, retries setup, and resends the build notification. Show the owner `repo_url` and follow `next`. Only if `ci_activated` is false, report `ci_reason` and use the manual Woodpecker steps below. If the first push already happened, trigger the first build with a new push to `main` after setting the secret, or propose a change and follow the owner's review choice before merging it into `main`.
 
     **Every custom HomeServer tab created via Thyrsus MUST render its UI exclusively through `xenia-kit` Rust builders, without exception.** Use `xenia_kit::ux::*` and `xenia_kit::composite::*` for cards, stat tiles, rows, badges, buttons, sections, and tabs. **Never hand-write raw custom card HTML or bespoke CSS stylesheets or overrides.**
 
@@ -23,18 +23,11 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 
     On the household's first Thyrsus proposal, or whenever no standing choice is recorded, stop after `POST /api/v1/thyrsus/propose` succeeds. Show the owner `pr_url` and ask them to choose **review each PR** or **standing full authority** to propose and merge changes without asking each time. Wait for their answer. Record their choice in household memory, follow it on future proposals, and update it whenever they ask to switch.
 
-    In **review each PR** mode, show `pr_url` and wait for the owner to merge in Forgejo or explicitly approve you to merge that PR. With **standing full authority**, propose and merge without stopping for per-PR approval. Use `POST /api/v1/thyrsus/admit` to merge the PR, following the PIN rules in [Thyrsus](thyrsus.md). Never ask for a PIN or token in chat.
+    In **review each PR** mode, show `pr_url` and wait for the owner to merge in Forgejo or explicitly approve you to merge that PR. With **standing full authority**, propose and merge without stopping for per-PR approval. Use `POST /api/v1/thyrsus/admit` to merge the PR. Never ask for a PIN or token in chat.
 
     Merging a PR does not install a new tab. When its first Release is ready, tell the owner to turn on **Admin Mode** on their HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, have them paste `repo_url` into **Git repository link** and press **Install tab**. The owner does this first-time installation even if you have standing authority to merge PRs.
 
-    On HomeSI, `into` may be a `hermes`-owned workspace folder (never `/home/hermes/.hermes`) or an `owner`-owned workspace folder. When Household PIN mode is enabled, the `hermes` account can call `POST /api/v1/thyrsus/new-tab` without a PIN over the local Unix socket:
-
-    ```bash
-    curl --unix-socket /run/caduceus/staff.sock \
-      -H "Content-Type: application/json" \
-      -d '{"id": "<slug>", "into": "<abs folder>"}' \
-      http://localhost/api/v1/thyrsus/new-tab
-    ```
+    On HomeSI, `into` may be a `hermes`-owned workspace folder (never `/home/hermes/.hermes`) or an `owner`-owned workspace folder. Call `new-tab`, `propose`, and `admit` on the same box over loopback HTTP or the local Unix socket. None needs a PIN, even when Household PIN mode is on. See [Thyrsus](thyrsus.md) for the proposal and merge requests.
 
     Before asking the owner to merge or install a custom tab, check its build with `GET <base>/api/v1/woodpecker/status?id=<slug>`. This read-only call needs no PIN: use `http://127.0.0.1:8787` on HomeSI or `http://127.0.0.1:3014` on HomeServer. Read `ok`, `source`, `activation`, `head_sha`, `latest_pipeline`, `commit_status`, `degraded`, `reason`, and `firstMissingSignal`. The `source` is `"woodpecker"` on HomeServer when Woodpecker status is available, and `"forgejo"` on HomeSI or when HomeServer falls back to Forgejo. Check that the reported status is for the commit you mean to review; `ok` alone does not mean the build passed.
 
@@ -42,7 +35,7 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 
 Your assistant can make the repository for you. Ask it for a new tab and give the tab a short name, such as `garden`. It creates `cartridge-garden` in your [Forgejo](https://git.home.arpa), copies the Test tab into it with your tab's name filled in, and pushes `main`. On a HomeSI, first put your HomeServer's Forgejo token in place as [Thyrsus](thyrsus.md) describes.
 
-If your assistant is running on a HomeServer with Woodpecker set up, it turns on builds for you. If you're working from a HomeSI or your assistant lists Woodpecker setup steps, activate the repository in Woodpecker and add `FORGEJO_TOKEN` to its secrets. If `main` was already pushed before activation, trigger your first build by pushing a new change to `main` or by proposing and merging a change into `main`.
+With Woodpecker set up, your HomeServer turns on builds and adds the token Woodpecker needs to publish them. If Hermes is running on HomeSI, it asks your HomeServer to do that over your home network. You don't need to pair HomeSI as a build helper for this to work. If Hermes says automatic setup didn't finish, follow **Turn on automation** below.
 
 When the first Release is ready, turn on **Admin Mode** on your HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, paste the repository link your assistant gave you into **Git repository link** and press **Install tab**.
 
@@ -67,6 +60,8 @@ Your HomeServer asks your tab for its health and redraws it often, so every requ
 ## Turn on automation
 
 New HomeServers come with Woodpecker. If you made the repository by hand or your assistant says build setup is still needed, open [Woodpecker](https://ci.home.arpa) from your service links, sign in with Forgejo, and activate your cartridge repository. In Forgejo, open **Settings → Applications**, create an access token with repository write permission for Releases, and copy it once. In that Woodpecker repository's **Secrets**, add `FORGEJO_TOKEN` with that value; do not put the token in the repository or chat. Only activate repositories and changes you trust: the runner executes their commands directly on whichever box builds the tab, without a container to isolate them.
+
+If you pushed `main` before turning on builds, the earlier push won't start a build by itself. After saving the secret, push a new change to `main` or merge a proposal into `main` to start the first build.
 
 ## Add the pipeline
 
@@ -234,7 +229,7 @@ Each push to `main` builds with its full commit SHA and makes a Release tagged `
 
 ### Optional: build on a paired HomeSI
 
-If you paired a HomeSI as a build helper (see **Automated build helper (Woodpecker)**, `homesi/woodpecker-agent.md`, in the HomeSI manual), uncomment the two lines in `.woodpecker.yml` shown below. Woodpecker will send this workflow to your HomeSI instead of the HomeServer:
+If you paired a HomeSI as a build helper (see **Build helper (Woodpecker)** in the HomeSI manual), uncomment the two lines in `.woodpecker.yml` shown below. Woodpecker will send this workflow to your HomeSI instead of the HomeServer:
 
 ```yaml
 labels:

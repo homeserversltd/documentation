@@ -25,6 +25,9 @@ Just unboxed your HomeSI? Start with these four quick steps:
 - [Add or Remove a Portal](../admin/portals.md) — customize the tiles on your HomeSI dashboard
 - [Ask Hermes for a hand](ask-hermes.md) — invite your assistant to help with your screen
 - [Connect Hermes to Matrix](matrix.md) — chat with your assistant through Matrix
+- [Make your own tab with Hermes](../services/your-own-tab.md) — build something for your household, like a chore board for your HomeServer
+- [Save and review changes (Thyrsus)](../services/thyrsus.md) — decide which changes you want to review yourself
+- [Build helper (Woodpecker)](woodpecker-agent.md) — let your HomeSI lend a hand with builds
 - [How Hermes remembers](memory.md) — get to know your assistant's memory
 - [Nap and Dream](nap-and-dream.md) — care for memories over time
 - [Task board (Kanban)](kanban.md) — choose how your tasks are managed

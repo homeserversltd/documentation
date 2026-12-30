@@ -26,7 +26,7 @@ No screen sneaks around the back to change files on its own. Whether you click a
         - **HomeTV:** `http://127.0.0.1:8787`
         - **HomeServer:** `http://127.0.0.1:3014`
     2. Relative `/api/v1/...` paths and `read_url` values returned by manual search append to that local base URL.
-    3. On HomeSI, the local Unix socket `/run/caduceus/staff.sock` is available for delegated `POST /api/v1/thyrsus/new-tab` and `POST /api/v1/thyrsus/propose` calls when Household PIN mode is enabled.
+    3. On HomeSI and HomeServer, `POST /api/v1/thyrsus/new-tab`, `POST /api/v1/thyrsus/propose`, and `POST /api/v1/thyrsus/admit` accept only same-box calls, over loopback HTTP or the local Unix socket. Do not send a PIN, even when Household PIN mode is on. This does not change PIN protection for saving credentials with `POST /api/v1/thyrsus/forge-token` or for protected vault and system changes. Have the owner enter secrets in the settings form, never in chat.
     4. Read the answer: `ok` reports whether the work succeeded, and `firstMissingSignal` names the first missing requirement when it did not.
     5. Read `/api/v1/carapace` on that local base URL to see the exact list of features this box was built with.
     6. Use only this door; there is no secondary control path.

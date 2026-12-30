@@ -13,16 +13,9 @@
 
     Replace `<abs path>` with the repository's local path on the device where the assistant runs, and `<what changed>` with a short description. On HomeSI, `repo` may live in a `hermes`-owned workspace (never `/home/hermes/.hermes`) or an `owner`-owned workspace. The Forgejo token saved in the website field is encrypted in the Keyman vault, never in a plaintext file. HTTP never returns it; local tools hold it briefly in memory only when needed and clear the temporary exchange.
 
-    **Unix-socket delegation on HomeSI:** when Household PIN mode is enabled, the `hermes` account can call `POST /api/v1/thyrsus/propose` without a PIN over the local Unix socket:
+    `POST /api/v1/thyrsus/new-tab`, `POST /api/v1/thyrsus/propose`, and `POST /api/v1/thyrsus/admit` accept requests only from the same box, over loopback HTTP or the local Unix socket. They do not require Admin PIN approval, even when Household PIN mode is on. Do not send a PIN with these requests. Follow the owner's review choice before merging.
 
-    ```bash
-    curl --unix-socket /run/caduceus/staff.sock \
-      -H "Content-Type: application/json" \
-      -d '{"repo": "<abs path>", "message": "<what changed>"}' \
-      http://localhost/api/v1/thyrsus/propose
-    ```
-
-    `POST /api/v1/thyrsus/admit` and `POST /api/v1/thyrsus/forge-token` always require PIN authority when PIN mode is on, including over the Unix socket. Standing full authority does not bypass this requirement. Never ask for a PIN or token in chat.
+    Of the Thyrsus requests, only `POST /api/v1/thyrsus/forge-token` is PIN-protected. The owner saves that token in **Your Keys**; permission to merge does not grant permission to change the token. Never ask for a PIN or token in chat.
 
 ## For you
 
