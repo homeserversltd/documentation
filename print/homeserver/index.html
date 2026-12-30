@@ -30,6 +30,7 @@
 .p11-tight .notice { margin: 2mm 0 0; padding: 2mm 3mm; font-size: 10.8pt; line-height: 1.28; }
 .p11-tight .warn-strip { margin: 2.4mm 0 2.6mm; }
 .p11-tight .warn-strip img { max-height: 92mm; }
+.day-one-note { margin: 0 0 4mm; font-size: 12.5pt; line-height: 1.32; }
 </style>
 </head>
 <body>
@@ -314,8 +315,8 @@
 <p><strong>Software and source code</strong><br>Licences and the written offer for the source code shipped on your HomeServer:</p>
 <p><a href="https://docs.home.arpa/how/software-and-source/"><code>https://docs.home.arpa/how/software-and-source/</code></a></p>
 <h3>Day-1 vibe coding with HomeSI</h3>
-<p>Chat with Hermes in Agora at <code>https://agora.home.arpa</code>. At <code>https://git.home.arpa</code>, use <kbd>Settings → Applications</kbd> to make one Forgejo access token for HomeSI. When HomeSI creates your tab, HomeServer builds its release with Woodpecker (<code>https://ci.home.arpa</code>).</p>
-<p>Once the release is ready, open <code>https://home.arpa</code> and choose <kbd>Admin Mode → + → Add a tab → Install a custom tab</kbd>.</p>
+<p class="day-one-note">At <a href="https://git.home.arpa">git.home.arpa</a>, sign in as <code>owner</code> with your <strong>HomeServer's Appliance Skeleton Key</strong> (its sticker). In <kbd>Settings → Applications → Select permissions</kbd>, make a HomeSI token with <code>repository</code> and <code>user</code> both <strong>Read and Write</strong>. Save it in HomeSI's <kbd>Your Keys</kbd>, not in chat.</p>
+<p class="day-one-note">Ask Hermes for a tab in <a href="https://agora.home.arpa">Agora</a>. HomeServer builds the Release in <a href="https://ci.home.arpa">Woodpecker</a>. When ready, install it yourself once at <a href="https://home.arpa">home.arpa</a>: <kbd>Admin Mode → + → Add a tab → Install a custom tab</kbd>.</p>
 <footer class="colophon">
   <p><strong>HOMESERVER LLC</strong> · <a href="https://arpaservers.com">arpaservers.com</a> · <a href="mailto:owner@arpaservers.com">owner@arpaservers.com</a></p>
   <p>{{MANUAL_VERSION}} · Revised {{REVISION_DATE}} · Printed {{PRINTED_AT}}<br>For dry indoor household use only.</p>

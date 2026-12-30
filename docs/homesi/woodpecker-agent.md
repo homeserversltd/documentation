@@ -1,6 +1,6 @@
 # Automated build helper (Woodpecker)
 
-Your HomeSI can lend your HomeServer a hand with software builds. The build helper, called a Woodpecker agent, is already set up on your HomeSI. It stays idle until you save an agent token from your HomeServer.
+Pairing HomeSI as a build helper is **optional**. Your HomeServer builds custom tabs on its own out of the box. Follow this guide only if you want HomeSI to take on builds. Its build helper, called a Woodpecker agent, stays idle until you save an agent token from your HomeServer.
 
 !!! warning "Only run builds you trust"
     The build helper runs commands directly on your HomeSI as the `woodpecker-agent` user, without a container to isolate them. Only activate repositories and run changes you trust, including changes to the build instructions.

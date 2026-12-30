@@ -44,11 +44,12 @@ With Admin Mode open, go to **Admin → Updates** and turn on **Automatic update
 
 ## Build your first custom tab (Day-1 vibe coding)
 
-Your HomeSI is the builder: Hermes turns what you ask for into a custom tab using `xenia-kit`, and your HomeServer runs the build automatically.
+Hermes on HomeSI turns what you ask for into a custom tab using `xenia-kit`, a set of ready-made parts styled to match your HomeServer. Your HomeServer runs the build; pairing HomeSI as a build helper is optional.
 
-1. Create one access token on your HomeServer's [Forgejo](https://git.home.arpa) under **Settings → Applications**. In HomeSI's Admin Mode, save it under **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**. Paste it there, not in chat.
+1. Open your HomeServer's [Forgejo](https://git.home.arpa). Sign in as `owner` with **your HomeServer's Appliance Skeleton Key** from the HomeServer sticker, not your HomeSI's. Use your chosen Forgejo password instead if you changed it. Open **Settings → Applications**, expand **Select permissions**, and create an access token with **`repository`: Read and Write** and **`user`: Read and Write**. Copy it when Forgejo shows it. In HomeSI's **Admin Mode**, save it under **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**. Paste it there, not in chat.
 2. Open **Hermes Dashboard**, or [connect Hermes to Agora](matrix.md) and send it a direct message at [agora.home.arpa](https://agora.home.arpa). Try “Build us a family chore board.”
 3. When Hermes shares the first pull request, it pauses so you can choose: **review each pull request** or give Hermes **standing full authority** to propose and merge tab changes without asking each time. You can change your choice later. Local tab creation, proposals, and merges do not need an Admin PIN; saving the token is a separate admin step.
+4. After the merge, wait for the matching Release build to succeed in [Woodpecker](https://ci.home.arpa), or ask Hermes to check. Once the Release is ready, open [home.arpa](https://home.arpa) and choose **Admin Mode → `+` → Add a tab → Install a custom tab**. You install the tab once yourself, even if Hermes has standing permission to merge changes.
 
 The included starter model is ready for offline chat and small tweaks. For building from scratch, try a stronger coding model that fits on your HomeSI or [connect a cloud provider](sign-in.md#connect-nous-portal-or-another-ai-provider) and select a coding model. See [Make your own tab with Hermes](../services/your-own-tab.md) for build and install steps and [Save and review changes (Thyrsus)](../services/thyrsus.md) for how review works.
 

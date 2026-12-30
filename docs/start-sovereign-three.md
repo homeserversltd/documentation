@@ -37,12 +37,12 @@ Grab a phone, tablet, or laptop on your home Wi-Fi and open `https://home.arpa` 
 
 1. When prompted to **Unlock encrypted storage**, enter the unique **Appliance Skeleton Key** from the sticker on your HomeServer and choose **Unlock Vault**.
 2. Enter **Admin Mode** with the factory default Admin PIN **`1`**, then change it right away to a personal PIN you will remember.
-3. Open **Admin → Install Certificate** and install and trust the **House Certificate** on that device so your browser recognizes `https://home.arpa`, `https://si.home.arpa`, and `https://agora.home.arpa` as your own private household sites without certificate warnings.
+3. Open **Admin → Install Certificate** and install and trust the **House Certificate** on that device so your browser recognizes your household sites: `https://home.arpa`, `https://si.home.arpa`, `https://agora.home.arpa`, `https://git.home.arpa`, and `https://ci.home.arpa`.
 4. If you are using a new, uninitialized USB drive, open storage controls in **Admin Mode**. *NOTICE:* **Make this my NAS** erases the selected drive and encrypts it with LUKS2; confirm it is the right drive and keep a separate copy of anything important first, then select **Make this my NAS**.
 5. Open **Admin → Updates** and turn on **Automatic updates** so your HomeServer stays current. See [Updates](how/updates.md) for how updates work safely.
 
 !!! tip "One certificate, every room"
-    Once a phone or laptop trusts your HomeServer's House Certificate, all of your household HTTPS addresses click open smoothly — including your HomeSI screen (`https://si.home.arpa`) and Agora chat (`https://agora.home.arpa`).
+    One House Certificate covers your HomeServer (`https://home.arpa`), HomeSI (`https://si.home.arpa`), Agora chat (`https://agora.home.arpa`), Forgejo (`https://git.home.arpa`), and Woodpecker (`https://ci.home.arpa`).
 
 ### 3. Plug in your HomeSI, accept House Link-Up, change your PIN, and say hello to Hermes
 
@@ -91,11 +91,15 @@ HomeSI signs in once as its own device and stores the session in your vault — 
 
 Want a family chore board that works the way your household does? Ask Hermes to make it a tab on your HomeServer. You can start with one job for the tab to do and add more later.
 
-If Hermes runs on your HomeSI, connect it to your HomeServer's Forgejo once. Open [git.home.arpa](https://git.home.arpa) and create an access token under **Settings → Applications**. On HomeSI, enter **Admin Mode** and go to **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**. Save the token there, not in chat.
+If Hermes runs on your HomeSI, connect it to your HomeServer's Forgejo once. Open [git.home.arpa](https://git.home.arpa) and sign in as `owner` with **your HomeServer's Appliance Skeleton Key** from the HomeServer sticker, not your HomeSI's. If you changed the Forgejo password, use the one you chose instead.
 
-Then send Hermes a message in Agora, such as: “Build us a family chore board where the kids check off jobs and we approve them.” When Hermes shares its first proposal, you can choose to review each change yourself or let Hermes save and merge changes for you.
+In Forgejo, open **Settings → Applications**, expand **Select permissions**, and create an access token with **`repository`: Read and Write** and **`user`: Read and Write**. Copy it when Forgejo shows it. On HomeSI, enter **Admin Mode** and save it under **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**, not in chat.
 
-Under **Use your box** in the HomeSI manual, look for **Make your own tab with Hermes** and **Save and review changes (Thyrsus)**. In the HomeServer manual, the same guides are under **Use your box → Your screen**, as **Your own tab** and **Thyrsus: commit with your assistant**.
+Send Hermes a message in Agora, such as: “Build us a family chore board where the kids check off jobs and we approve them.” At the first pull request, choose to review each change yourself or give Hermes standing authority to propose and merge tab changes. Your HomeServer handles builds without pairing HomeSI as a build helper.
+
+After the merge, wait for the matching Release build to succeed in [Woodpecker](https://ci.home.arpa), or ask Hermes to check. Once the Release is ready, open [home.arpa](https://home.arpa) and choose **Admin Mode → `+` → Add a tab → Install a custom tab**. You install the tab once yourself, even if Hermes has standing permission to merge changes.
+
+See [Make your own tab with Hermes](https://docs.home.arpa/services/your-own-tab/) and [Save and review changes (Thyrsus)](https://docs.home.arpa/services/thyrsus/). In the HomeSI sidebar, both are under **Use your box**. In the HomeServer sidebar, look under **Use your box → Your screen** for **Your own tab** and **Thyrsus: commit with your assistant**.
 
 !!! note "For the assistant"
     1. Walk the owner through setup in order: HomeServer and Wi-Fi, vault and House Certificate, HomeSI and first offline chat, HomeTV and Moonlight, then Hermes in Agora. Offer Step 6 only if the owner wants to build a tab.
