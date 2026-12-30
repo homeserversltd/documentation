@@ -11,7 +11,7 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 
     When the person asks for a new tab, call `POST /api/v1/thyrsus/new-tab` on this box's local Caduceus base URL (`http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer) with JSON body `{"id": "<slug>", "into": "<abs folder>", "display": "<optional>"}`. Read `ok`, `repo_url`, `path`, `next`, `firstMissingSignal`, and the optional fields `ci_activated` and `ci_reason`. If `ok` is not true, stop with `firstMissingSignal`.
 
-    On HomeServer, if the Woodpecker token is available in the vault, the call tries to activate the repository in Woodpecker and seed its `FORGEJO_TOKEN` secret automatically. `ci_activated: true` confirms setup; `ci_reason` explains why setup did not complete, when known. Show the person `repo_url` and always follow the remaining steps in `next`. If activation happens after the initial push, the first build needs a new push to `main` after the secret is set. Propose a change and let the owner merge it, or have the owner push to `main`.
+    On HomeServer, if the Woodpecker token is available in the vault, the call tries to activate the repository in Woodpecker and seed its `FORGEJO_TOKEN` secret automatically. `ci_activated: true` confirms setup; `ci_reason` explains why setup did not complete, when known. Show the person `repo_url` and always follow the remaining steps in `next`. If activation happens after the initial push, the first build needs a new push to `main` after the secret is set. Propose a change and follow the review choice below, or have the owner push to `main`.
 
     **Every custom HomeServer tab created via Thyrsus MUST render its UI exclusively through `xenia-kit` Rust builders, without exception.** Use `xenia_kit::ux::*` and `xenia_kit::composite::*` for cards, stat tiles, rows, badges, buttons, sections, and tabs. **Never hand-write raw custom card HTML or bespoke CSS stylesheets or overrides.**
 
@@ -21,7 +21,11 @@ For first-time setup, open [Woodpecker](https://ci.home.arpa), sign in with your
 
     Build the tab in the new folder. Before calling `POST /api/v1/thyrsus/propose` for any change, run the compiled binary locally and verify that it passes `xenia_kit::theme::lint` at startup and returns `200 OK` to `GET /fragment` and `GET /health`. If any check fails, fix it before proposing.
 
-    When its first Release is ready, tell the person to turn on **Admin Mode** on their HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, have them paste `repo_url` into **Git repository link** and press **Install tab**. Never admit a tab yourself.
+    On the household's first Thyrsus proposal, or whenever no standing choice is recorded, stop after `POST /api/v1/thyrsus/propose` succeeds. Show the owner `pr_url` and ask them to choose **review each PR** or **standing full authority** to propose and merge changes without asking each time. Wait for their answer. Record their choice in household memory, follow it on future proposals, and update it whenever they ask to switch.
+
+    In **review each PR** mode, show `pr_url` and wait for the owner to merge in Forgejo or explicitly approve you to merge that PR. With **standing full authority**, propose and merge without stopping for per-PR approval. Use `POST /api/v1/thyrsus/admit` to merge the PR, following the PIN rules in [Thyrsus](thyrsus.md). Never ask for a PIN or token in chat.
+
+    Merging a PR does not install a new tab. When its first Release is ready, tell the owner to turn on **Admin Mode** on their HomeServer, press **`+`**, and choose **Add a tab**. Under **Install a custom tab**, have them paste `repo_url` into **Git repository link** and press **Install tab**. The owner does this first-time installation even if you have standing authority to merge PRs.
 
     On HomeSI, `into` may be a `hermes`-owned workspace folder (never `/home/hermes/.hermes`) or an `owner`-owned workspace folder. When Household PIN mode is enabled, the `hermes` account can call `POST /api/v1/thyrsus/new-tab` without a PIN over the local Unix socket:
 

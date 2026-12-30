@@ -6,8 +6,8 @@
     1. Check the connection with `GET <base>/api/v1/thyrsus/forge`. Read `ok`, `forge`, `token_present`, `reachable`, and `firstMissingSignal`; the forge is always `git.home.arpa`.
     2. Propose changes with `POST <base>/api/v1/thyrsus/propose` and JSON body `{"repo": "<abs path>", "message": "<what changed>"}` (optional `"branch"`). Read `ok`, `branch`, `pr_url`, and `firstMissingSignal`.
     3. If `ok` is not true, stop with `firstMissingSignal`.
-    4. Show the human `pr_url` when `ok` is true, and wait for them to review the proposal in Forgejo.
-    5. Call `POST <base>/api/v1/thyrsus/admit` with JSON body `{"repo": "<abs path>", "pr": <pr number>}` **only** when the human explicitly instructs you this turn to merge this proposal. Read `ok`, `merged_sha`, and `firstMissingSignal`.
+    4. On the household's first proposal, or whenever no standing choice is recorded, stop after `propose`. Show the owner `pr_url` and ask them to choose **review each PR** or **standing full authority** to propose and merge changes without asking each time. Wait for their answer. Record their choice in household memory, follow it on future proposals, and update it whenever they ask to switch.
+    5. In **review each PR** mode, show `pr_url` and wait for the owner to merge in Forgejo or explicitly approve you to merge that PR. With **standing full authority**, propose and merge without stopping for per-PR approval. To merge a PR yourself, call `POST <base>/api/v1/thyrsus/admit` with JSON body `{"repo": "<abs path>", "pr": <pr number>}`. Read `ok`, `merged_sha`, and `firstMissingSignal`.
 
     For custom tab repositories (`cartridge-<slug>`), check build status with `GET <base>/api/v1/woodpecker/status?id=<slug>` (read-only, no PIN; Woodpecker status on HomeServer, Forgejo commit status on HomeSI), and read `ok`, `source`, `activation`, `head_sha`, `latest_pipeline`, `commit_status`, `degraded`, `reason`, and `firstMissingSignal`.
 
@@ -22,7 +22,7 @@
       http://localhost/api/v1/thyrsus/propose
     ```
 
-    `POST /api/v1/thyrsus/admit` and `POST /api/v1/thyrsus/forge-token` always require PIN authority when PIN mode is on. Never ask for a PIN or token in chat.
+    `POST /api/v1/thyrsus/admit` and `POST /api/v1/thyrsus/forge-token` always require PIN authority when PIN mode is on, including over the Unix socket. Standing full authority does not bypass this requirement. Never ask for a PIN or token in chat.
 
 ## For you
 
@@ -50,8 +50,10 @@ HomeSI saves the access token in its encrypted vault. Your assistant can check t
 Open the `pr_url` your assistant shows you. Review the changes, read diffs, add
 comments, or close the proposal on that Forgejo web page. You can merge it there.
 
-Your assistant may merge the proposal only when you explicitly ask it to merge that
-proposal in your current conversation. A successful proposal is not permission to merge.
+When your assistant shares its first proposal, it will ask how you want to handle reviews.
+You can review each proposal and merge it in Forgejo or ask your assistant to merge that one.
+Or tell your assistant once that it has full authority to propose and merge changes for you
+without asking each time. It will remember your choice, and you can change your mind anytime.
 
 ## See also
 
