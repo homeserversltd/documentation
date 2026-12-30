@@ -125,4 +125,4 @@ markdown_extensions:
       permalink: true
 
 # Development server settings
-dev_addr: 127.0.0.1:8005 
+dev_addr: 127.0.0.1:8005

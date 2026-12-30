@@ -50,7 +50,7 @@ python3 print/build.py hometv --booklet
 - Output is written to `print/dist/` (gitignored):
   - `print/dist/<appliance>-manual.pdf` (A4 reading copy)
   - `print/dist/<appliance>-booklet.pdf` (2-up landscape folded booklet)
-- **Requirements:** Python 3 and Chromium (`chromium`, `chromium-browser`, or `google-chrome`). For `--booklet`, the script uses `pdfjam` if installed, and otherwise imposes automatically using `pdftoppm` (300 DPI) + headless Chromium.
+- **Requirements:** Python 3 and Chromium (`chromium`, `chromium-browser`, or `google-chrome`). For `--booklet`, the script uses `pdfjam` if installed, and otherwise imposes automatically using `pdftoppm` (425 DPI) + headless Chromium.
 
 ### Manual `pdfjam` imposition (optional)
 
