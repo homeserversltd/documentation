@@ -33,7 +33,9 @@ The included starter model is a good fit for offline chat, notes, and quick twea
 For offline work, try a larger coding model on your **Model shelf** that fits your HomeSI. If you'd rather use the cloud, [connect a provider in the Hermes Dashboard and pick a coding model](sign-in.md#connect-nous-portal-or-another-ai-provider), then turn off **Think with the model on this HomeSI**. With a cloud model, Hermes sends the model's work to that provider.
 
 !!! note "For the assistant"
-    Read `local-ai/card`, `local-ai/library`, `local-ai/memory`, `local-ai/edition`, `local-ai/nap`, `local-ai/query`, and `local-ai/runtime/status`. Slots: `local-ai/slot/brain`, `local-ai/slot/ear`, `local-ai/slot/embed`, `local-ai/slot/rerank`. Read the assistant's choice with `hermes/model/read-hermes-local-brain`; change it only at the owner's request with `hermes/model/set-hermes-local-brain`. Check the result and runtime status; do not evict a loaded model without the owner's permission.
+    - Read with `GET /api/v1/local-ai/card`, `GET /api/v1/local-ai/library`, `GET /api/v1/local-ai/memory`, or `GET /api/v1/local-ai/nap`. Check the runtime with `caduceus local-ai runtime status` (CLI only).
+    - Change the edition or a slot only at the owner's request: `PUT /api/v1/local-ai/edition`, `PUT /api/v1/local-ai/slot/brain`, `PUT /api/v1/local-ai/slot/ear`, `PUT /api/v1/local-ai/slot/embed`, or `PUT /api/v1/local-ai/slot/rerank`.
+    - Read Hermes’s local model choice with `POST /api/v1/hermes/model/read-hermes-local-brain`; change it at the owner's request with `POST /api/v1/hermes/model/set-hermes-local-brain`. Check the result and runtime status. Do not evict a loaded model without permission.
 
 ## See also
 

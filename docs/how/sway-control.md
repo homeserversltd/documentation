@@ -30,8 +30,7 @@ That means your assistant (or your own scripts) can focus a window, switch works
     When you or your assistant want to jump straight to one Settings panel (such as `backups`, `appearance`, or `display`), launch it standalone:
 
     ```bash
-    PYTHONPATH=/opt/sbin/source /usr/bin/python3 \
-      /opt/sbin/source/agathodaimon/gui/shell/index.py --standalone-plug backups
+    PYTHONPATH=/usr/local/sbin /usr/bin/python3 /usr/local/sbin/agathodaimon/gui/shell/index.py --standalone-plug backups
     ```
 
 !!! note "For the assistant"

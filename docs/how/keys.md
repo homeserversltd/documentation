@@ -2,7 +2,7 @@
 
 Say you have a little script that fetches the morning forecast. It needs an API key, but the script itself doesn't need to carry the secret. Give the key a name like `garden_weather` and keep it in your box's encrypted vault instead of pasting it into a script or a plain-text `.env` file. Think of the vault as a locked drawer: your script keeps the label, not what's inside.
 
-This works the same way on HomeServer, HomeSI, and HomeTV. Your keys live in the same encrypted Keyman vault as system-managed keys, such as the box's Forgejo access token `forgejo_token`. System-managed keys stay separate from your **Your Keys** list and cannot be read with `keyman secret get`. You can see and use only the keys you added.
+This works the same way on HomeServer, HomeSI, and HomeTV. Your keys live in the same encrypted Keyman vault as system-managed keys, such as the box's Forgejo access token `forgejo_token`. System-managed keys stay separate from your **Your Keys** list and cannot be read with `keyman secret get` or injected with `keyman secret run`. You can see and use only the keys you added.
 
 !!! info "What's happening under the hood"
     When you store a key, your box encrypts it into `/vault/.keys/<name>.key`. Its register keeps the name and optional description, never the secret itself.
@@ -89,6 +89,8 @@ To store or replace a value, the script sends it to the CLI on standard input; t
 
 Run your script on the box where you stored the key, from an account that can use `sudo`. The root-only local CLI command `keyman secret get <name>` writes the exact secret bytes, with no JSON wrapper or trailing newline. Both examples hand the value to `./fetch-forecast` on standard input. Replace that program with one you control that reads its key from standard input without printing or saving it.
 
+Reserve `keyman secret get` for root-owned scripts run by people or services; assistants use `keyman secret run` blindly with a trusted child (only stdout and stderr are scrubbed), and use `caduceus` for non-root appliance operations.
+
 === "Bash"
     ```bash
     #!/usr/bin/env bash
@@ -121,10 +123,10 @@ Bash command substitution removes trailing newline bytes from a value; use the P
 You can also let the box hand your key directly to one local command, without your script reading the value first:
 
 ```bash
-sudo /usr/local/sbin/agathodaimon/cli.py keyman secret run garden_weather WEATHER_KEY -- sh -c 'curl -sS -H "Authorization: Bearer $WEATHER_KEY" https://example.invalid/forecast'
+sudo /usr/local/sbin/agathodaimon/cli.py keyman secret run garden_weather WEATHER_KEY -- /absolute/path/to/fetch-forecast
 ```
 
-The runner puts the key in `$WEATHER_KEY` in the child command's environment only and drops back to the invoking user's privileges. It scrubs echoed secret values from the child's standard output and standard error. Choose a command you trust to use the key safely; it can still send the key to the service it contacts.
+The runner puts the key in `$WEATHER_KEY` in the child command's environment only and drops back to the invoking user's privileges. It scrubs echoed secret values from the child's standard output and standard error. Replace `/absolute/path/to/fetch-forecast` with a trusted program that reads `WEATHER_KEY` directly from its environment and uses it without printing, saving, or passing it to another process on the command line. The runner cannot control what the child sends to a service.
 
 ## Press `--help` on the box
 
@@ -158,4 +160,4 @@ sudo /vault/keyman/keyman <subcommand> --help
     - Delete: `POST /api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register` with `name`.
     - Store and delete require the owner's explicit go-ahead. On loopback, use `flags.exousia.pin`; have the owner use the box's own prompt, never share a PIN or key in chat.
     - Discover local CLI options with `cli.py keyman --help` and `/vault/keyman/keyman <subcommand> --help`.
-    - Use a user-managed (`builtin: false`) key blindly with `sudo -n /usr/local/sbin/agathodaimon/cli.py keyman secret run <name> <ENV_VAR> -- <cmd...>`. The key enters only the child's environment as `$ENV_VAR`, and echoes in stdout and stderr are scrubbed. Never use `secret get`: it is root-only and refused to the assistant. Never see, print, or log secret bytes. HTTP never returns secret values, and system keys stay hidden.
+    - Use a user-managed (`builtin: false`) key blindly with `sudo -n /usr/local/sbin/agathodaimon/cli.py keyman secret run <name> <ENV_VAR> -- <cmd...>`. Choose a trusted child that reads `$ENV_VAR` directly from its environment. The runner scrubs echoed values from stdout and stderr only. Never use `secret get`: it is root-only and refused to the assistant. Never see, print, or log secret bytes. HTTP never returns secret values, and system keys stay hidden.

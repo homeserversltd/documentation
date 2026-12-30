@@ -21,4 +21,6 @@ Your HomeTV can feel at home in your living room or come along for the trip. Its
 Open the same page and choose **Switch to Open Home** for normal home network access. The page shows the current posture and connection; use **Refresh** if you need to read them again. A failed or uncertain change is a reason to refresh and check, not to assume the switch worked.
 
 !!! note "For the assistant"
-    Read `network/rebis/status`; with the owner's approval call `network/rebis/toggle` with `open-home`, `armored-wild`, or `toggle`, then read status again. Tailscale routes shipped here are `network/tailscale/status`, `network/tailscale/up`, `network/tailscale/down`, `network/tailscale/tailnet`, and `network/tailscale/authkey`. Never request or expose a credential value; let the owner handle sign-in directly.
+    Read `network/rebis/status`. With the owner's approval, call `network/rebis/toggle` with `open-home`, `armored-wild`, or `toggle`, then read status again.
+
+    HomeTV serves `POST /api/v1/network/tailscale/status`, `POST /api/v1/network/tailscale/up`, `POST /api/v1/network/tailscale/down`, and `POST /api/v1/network/tailscale/authkey`. The `network/tailscale/tailnet` route is on HomeServer, not HomeTV. Never request or expose a credential value; let the owner handle sign-in directly.

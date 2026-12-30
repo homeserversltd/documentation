@@ -18,4 +18,14 @@ HDMI Hold can keep a display link held while you manage the screen; ask your ass
 A network-connected projector that speaks PJLink can be discovered and its power controlled through the box's projector controls. Ask your assistant to scan for a projector or check its power; make sure the projector is reachable on your network first. Availability depends on the projector and its network setup.
 
 !!! note "For the assistant"
-    With the owner's approval for changes, use `settings/display/read`, `settings/display/set`, `settings/display/apply`, `settings/display/hdr/set`, `settings/display/adaptive-sync/set`, and `settings/display/hdmi-hold/read`, `settings/display/hdmi-hold/hold`, `settings/display/hdmi-hold/release`. For PJLink use `display/projector/scan`, `display/projector/products`, and `display/projector/power`. Read back the resulting state; do not assume a projector or display supports a feature.
+    Read with `POST /api/v1/settings/display/read` or `POST /api/v1/settings/display/hdmi-hold/read`. For changes, get the owner's approval before using `POST /api/v1/settings/display/set`, `POST /api/v1/settings/display/apply`, `POST /api/v1/settings/display/hdr/set`, `POST /api/v1/settings/display/adaptive-sync/set`, `POST /api/v1/settings/display/hdmi-hold/hold`, or `POST /api/v1/settings/display/hdmi-hold/release`.
+
+    | Projector task | CLI | HTTP |
+    | --- | --- | --- |
+    | Check a projector's identity by device ID | `caduceus pjlink scan` | `POST /api/v1/network/pjlink-projector-device/verify-the-product-identity-of-a-pjlink-projector-over-the-wire-by-its-device-id` |
+    | List configured projectors | `caduceus pjlink devices` | `POST /api/v1/network/pjlink-projector-device/list-the-pjlink-projectors-declared-in-the-carapace-profile` |
+    | List known products | `caduceus pjlink known-products` | `POST /api/v1/network/pjlink-projector-catalog/list-the-known-projector-products-in-the-catalog-store` |
+    | Read power by device ID | `caduceus pjlink power status` | `POST /api/v1/network/pjlink-projector-power/read-the-power-state-of-a-pjlink-projector-by-its-device-id` |
+    | Change power by device ID, with owner approval | — | `POST /api/v1/network/pjlink-projector-power/set-the-power-state-of-a-pjlink-projector-to-on-or-off-by-its-device-id` |
+
+    Read back the result; do not assume the projector or display supports a feature.

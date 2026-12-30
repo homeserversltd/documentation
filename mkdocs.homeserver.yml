@@ -51,6 +51,7 @@ nav:
   - Locking everyone else out: homeserver/certificates/security-best-practices.md
   - Trust your HomeServer certificate: homeserver/certificates/index.md
 - Look up:
+  - CLI and API: cli-and-api.md
   - Words used in this manual: glossary.md
   - Software and source code: how/software-and-source.md
   - Configuration file: homeserver/developers/config.json.md

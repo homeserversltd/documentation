@@ -90,10 +90,15 @@ entry if it still points to an unresolved problem. Simply viewing Activity
 writes nothing to the drive; you’re reading what’s already there.
 
 !!! note "For the assistant"
-    Use the appliance’s authorized local connection. Have the owner unlock it
-    directly on the box when needed; never ask for the PIN in chat.
+    Use the appliance’s authorized local connection. Have the owner unlock it directly on the box when needed; never ask for the PIN in chat.
 
-    - Page through entries with `POST /api/v1/appliance/hyalos-appliance-log/list-one-page-of-the-appliance-log-by-its-offset-and-limit` using `offset` and `limit`.
-    - Read the current level with `POST /api/v1/appliance/hyalos-appliance-log/read-the-appliance-log-level`.
-    - Change the level with `POST /api/v1/appliance/hyalos-appliance-log/set-the-appliance-log-level` using `level` (1–5). Ask before raising it to 4 or 5 and offer to return it to 1 when finished.
-    - Never use `POST /api/v1/appliance/hyalos-appliance-log/clear-the-appliance-log-all-or-by-kind-and-verb` without explicit owner consent for the entries to be cleared. An unlocked session is not consent.
+    **Read only:**
+
+    - Page through entries with `caduceus logs read` or `POST /api/v1/appliance/hyalos-appliance-log/list-one-page-of-the-appliance-log-by-its-offset-and-limit` using `offset` and `limit`.
+    - Read recent entries with `caduceus hyalos tail` or `POST /api/v1/appliance/hyalos-appliance-log/read-the-newest-appliance-log-lines-filtered-by-kind-organ-world-level-and-ok`.
+    - Read the current level with `caduceus hyalos level` or `POST /api/v1/appliance/hyalos-appliance-log/read-the-appliance-log-level`.
+
+    **Changes:**
+
+    - Set the level (1–5) with `caduceus hyalos level <level>` or `POST /api/v1/appliance/hyalos-appliance-log/set-the-appliance-log-level` using `level`. Ask before raising it to 4 or 5 and offer to return it to 1 when finished.
+    - Clear entries with `caduceus hyalos clear` or `POST /api/v1/appliance/hyalos-appliance-log/clear-the-appliance-log-all-or-by-kind-and-verb` only with explicit owner consent for the entries to be cleared. Without filters, clearing removes all entries. An unlocked session is not consent.

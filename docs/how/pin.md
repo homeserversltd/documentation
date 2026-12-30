@@ -19,6 +19,10 @@ Only a small handful of major changes will ask for your PIN a second time — an
     - **Your login password** — signs you into your user account.
     - **Your vault key** — unlocks encrypted storage drives and stored passwords.
 
+## Browser and terminal
+
+Your browser can remember **PIN-in-once**, but the terminal uses a **per-call PIN**. The `caduceus` command keeps no PIN session: for each protected call that needs a PIN, it prompts on `/dev/tty` or reads `flags.exousia.pin` from JSON on standard input, never from command-line arguments.
+
 ## Where to find your first PIN
 
 Every Sovereign Three box (HomeServer, HomeSI, and HomeTV) ships with the same factory default Admin PIN: **`1`**.
@@ -36,6 +40,7 @@ Once you finish first-time setup, change the factory default Admin PIN to a pers
     - Never paste your chosen PIN, password, or key into a chat, a shared note, or a command line where someone else might read it.
 
 !!! note "For the assistant"
-    1. Any request that changes the box requires authority; Caduceus refuses it without a valid PIN.
+    1. Check the selected door’s requirements before making a change. A PIN-protected call that requires a PIN is refused without a valid one.
     2. When refused, the response names the exact reason: `exousia-pin-required`, `exousia-pin-wrong`, or `exousia-pin-not-yet-provisioned`.
     3. Ask the owner to enter the PIN directly on the box; never ask the owner to send the PIN in chat.
+    4. See [CLI and API](../cli-and-api.md) for terminal PIN handling.

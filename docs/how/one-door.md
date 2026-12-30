@@ -28,8 +28,8 @@ No screen sneaks around the back to change files on its own. Whether you click a
     2. Relative `/api/v1/...` paths and `read_url` values returned by manual search append to that local base URL.
     3. On HomeSI and HomeServer, `POST /api/v1/thyrsus/new-tab`, `POST /api/v1/thyrsus/propose`, and `POST /api/v1/thyrsus/admit` accept only same-box calls, over loopback HTTP or the local Unix socket. Do not send a PIN, even when Household PIN mode is on. This does not change PIN protection for saving credentials with `POST /api/v1/thyrsus/forge-token` or for protected vault and system changes. Have the owner enter secrets in the settings form, never in chat.
     4. Read the answer: `ok` reports whether the work succeeded, and `firstMissingSignal` names the first missing requirement when it did not.
-    5. Read `/api/v1/carapace` on that local base URL to see the exact list of features this box was built with.
-    6. Use only this door; there is no secondary control path.
+    5. Use `GET /api/v1/doors` for methods and paths, `GET /api/v1/carapace` for this box’s features, and `GET /api/v1/schema` for request and response details.
+    6. At the terminal, start with `caduceus --version` and `caduceus help <keyword>`. Use `caduceus` alone for appliance calls; `agathodaimon` is the staff behind the front door. See [CLI and API](../cli-and-api.md).
 
 ## See also
 

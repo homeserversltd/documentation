@@ -29,7 +29,7 @@ Curious about the pace and safety net for updates? Learn about [Safe mode and De
     In Safe mode, protected parts have an automatic rollback if an update hits a snag. Developer mode follows the newest releases without that automatic rollback.
 
 !!! note "For the assistant"
-    1. Read the current update state with `update/status`.
-    2. Check for available updates with `update/check`.
-    3. Trigger an update with `update/now` (requires the owner's PIN).
-    4. Read past update runs with `update/history`.
+    1. Read the current state with `caduceus update status` or `POST /api/v1/appliance/harmonia-update-engine/read-the-harmonia-update-profile-state-and-route-presence`.
+    2. Check for available updates and record the check with `POST /api/v1/appliance/harmonia-update-engine/verify-whether-a-harmonia-update-is-available-and-record-the-check`.
+    3. Run an update only with the owner's explicit consent and PIN attendance: `POST /api/v1/appliance/harmonia-update-engine/converge-this-appliance-to-the-latest-harmonia-sources-now`. Have the owner enter the PIN on the box, never in chat.
+    4. Read past runs with `POST /api/v1/appliance/harmonia-update-engine/list-every-harmonia-update-history-entry`.

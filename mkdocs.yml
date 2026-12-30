@@ -15,6 +15,7 @@ nav:
   - Controlling your screens with Sway: how/sway-control.md
   - Custom themes and wallpapers: how/custom-themes.md
 - Look up:
+  - CLI and API: cli-and-api.md
   - Words used in this manual: glossary.md
   - Software and source code: how/software-and-source.md
 - HomeServer:

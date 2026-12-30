@@ -16,4 +16,5 @@ A movie can belong in your library while its download stays where it is. Linker 
     Linker asks you to review a deletion and will not delete a file's last link from this tab. Check the names before confirming.
 
 !!! note "For the assistant"
-    The HomeServer exposes `linker/browse`, `linker/hardlink-scan`, `linker/deploy`, and `linker/delete`. Ask for the owner's consent before any change or deletion; inspect the result rather than assuming success.
+    - **Read:** Use `GET /api/v1/linker/browse` or `POST /api/v1/linker/browse`. For `GET /api/v1/linker/hardlink-scan`, pass `path` as a URL query parameter and use the current document’s attendance.
+    - **Change:** Get explicit owner consent for the exact links and destination before `POST /api/v1/linker/deploy`, or for the exact entries before `POST /api/v1/linker/delete`. Inspect the result rather than assuming success.
