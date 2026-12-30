@@ -48,6 +48,10 @@ Everything below runs privately inside your house:
 
 ### Making your screen your own
 
+#### Day-1 vibe coding on HomeServer
+
+With HomeSI doing the building, your HomeServer is the workshop, chat room, and stage. Chat with Hermes in [Agora](https://agora.home.arpa), and [make a Forgejo access token](services/forgejo.md#vibe-coding-with-homesi) once for HomeSI. [Forgejo](https://git.home.arpa) keeps the code at home, and [Woodpecker](https://ci.home.arpa) builds the release automatically. Once it's ready, open [your dashboard](https://home.arpa) and choose **Admin Mode → `+` → Add a tab → Install a custom tab**.
+
 - [Add or Remove a Portal](../admin/portals.md) — pin new tiles to your home dashboard
 - [Your own tab](../services/your-own-tab.md) — bring a new app tab right into your HomeServer
 - [Thyrsus: commit with your assistant](../services/thyrsus.md) — review and approve changes with your assistant

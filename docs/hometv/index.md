@@ -22,7 +22,7 @@ Ready to get your living room set up? Walk through these three stops:
 ## Use your box
 
 - [Your screen and top bar](screen-and-bar.md) — find apps, workspaces, dictation, and screenshots
-- [Stream your HomeSI with Moonlight](moonlight.md) — bring your HomeSI desktop to the living room
+- [Stream your HomeSI with Moonlight](moonlight.md) — vibe code from the couch and preview what you’re building. Or open [Agora](https://agora.home.arpa) in the HomeTV browser to chat with Hermes, and [your HomeServer dashboard](https://home.arpa) to use your custom tabs on the big screen.
 - [Display and projector](display-and-projector.md) — make the picture fit your room
 - [Sound in your room](sound.md) — choose your speakers and try a test tone
 - [Find your way around Settings](settings.md) — discover the controls in one friendly place

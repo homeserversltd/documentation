@@ -28,3 +28,9 @@ Let's get your HomeTV connected to your television and home network so you can k
 
 !!! tip "Keep the sticker on your box safe"
     Your box's unique **Appliance Skeleton Key** (root password) was generated specifically for your HomeTV and is printed on the sticker on the unit — separate from the factory default Admin PIN **`1`**. Keep your box — and its sticker — somewhere only people you trust can reach.
+
+## Living-room screen for Sovereign Three (Moonlight & vibe coding)
+
+Open **Moonlight** on HomeTV and select your HomeSI. Leave the four-digit pairing code on the TV. On your phone or laptop, open [HomeSI](https://si.home.arpa), enter Admin Mode, and use **Admin → System → Connections → Remote Desktop** to enter the code and select **Pair**. Then choose the HomeSI desktop in Moonlight to build with Hermes and preview your work from the couch. See [Stream your HomeSI with Moonlight](moonlight.md) if your HomeSI doesn't appear.
+
+You can also use HomeTV's browser without streaming: open [Agora](https://agora.home.arpa) to chat with Hermes, or [home.arpa](https://home.arpa) to use your finished HomeServer tabs on the TV.

@@ -15,6 +15,7 @@
 .p6-warn p { margin: 0 0 3mm; font-size: 12.6pt; line-height: 1.34; }
 .p6-warn .ui-sketch.panel-sketch { margin: 3.5mm 0 0; }
 .p6-warn .ui-sketch.panel-sketch img { max-height: 126mm; }
+.p7-build .ui-sketch.panel-sketch img { max-height: 85mm; }
 </style>
 </head>
 <body>
@@ -70,19 +71,19 @@
 </figure>
 </article>
 <article class="page">
-<h2>4. Load a chat model</h2>
+<h2>4. Use or change your chat model</h2>
 <figure class="ui-sketch">
   <img src="./models-sketch.svg" alt="The HomeSI model shelf, with six choices, a Load button, and the Loaded in Memory pane. Text-to-Text still needs a chat model.">
   <figcaption>The model shelf after a download, before you load the model.</figcaption>
 </figure>
-<p>HomeSI ships without any models downloaded. If you see <kbd>▲ Needs a chat model</kbd>, download and load one before your first Hermes chat.</p>
+<p>Your included starter chat model is ready offline. Go to page 5 to say hello. To try a larger local model or fill an empty slot, follow these steps.</p>
 <ol>
   <li>Open <kbd>SI</kbd> in Admin Mode.</li>
-  <li>Download one of the six chat models on the <kbd>Model shelf</kbd>. This may take a few minutes.</li>
-  <li>When the download finishes, select <kbd>Load</kbd> for the <kbd>Text-to-Text</kbd> role.</li>
+  <li>Choose from the six models on the <kbd>Model shelf</kbd>. Download the model if needed.</li>
+  <li>Select <kbd>Load</kbd> for an empty <kbd>Text-to-Text</kbd> slot or <kbd>Swap in</kbd> to replace its model.</li>
   <li>Check that the model appears under <kbd>Loaded in Memory</kbd>.</li>
   <li>Open <kbd>Settings…</kbd> under <kbd>Hermes Assistant</kbd>.</li>
-  <li>Turn on <kbd>Think with the model on this box</kbd>.</li>
+  <li>Turn on <kbd>Think with the model on this HomeSI</kbd>.</li>
   <li>Leave <kbd>Restart the assistant after switching</kbd> checked.</li>
 </ol>
 </article>
@@ -96,7 +97,7 @@
   <li>Ask a question in your own words.</li>
 </ol>
 <p>A reply confirms that Hermes is ready. If there’s no chat model, return to page 4.</p>
-<p class="p5-note"><strong>Prefer a cloud model?</strong> In the Dashboard sidebar, open <kbd>Keys</kbd>. Sign in to <strong>Nous Portal</strong> under <kbd>OAuth</kbd>, or add an API key under <kbd>Providers</kbd>. Open <kbd>Models</kbd> to pick a provider and model. On HomeSI, go to <kbd>SI → Hermes Assistant → Settings…</kbd> and turn off <kbd>Think with the model on this box</kbd> to use the cloud model.</p>
+<p class="p5-note"><strong>Prefer a cloud model?</strong> In the Dashboard sidebar, open <kbd>Keys</kbd>. Sign in to <strong>Nous Portal</strong> under <kbd>OAuth</kbd>, or add an API key under <kbd>Providers</kbd>. Open <kbd>Models</kbd> to pick a provider and model. On HomeSI, go to <kbd>SI → Hermes Assistant → Settings…</kbd> and turn off <kbd>Think with the model on this HomeSI</kbd> to use the cloud model.</p>
 <p class="p5-note">For <strong>Agora chat</strong>, create a separate Agora account for Hermes first, then connect it at <kbd>Admin → System → Connections → Matrix</kbd> (using <strong>Bot username</strong> + <strong>Bot password</strong>). To pair <strong>HomeTV Moonlight</strong>, open <kbd>Admin → System → Connections → Remote Desktop</kbd>.</p>
 <figure class="ui-sketch panel-sketch">
   <img src="./hermes-chat-sketch.svg" alt="An example Hermes Dashboard chat using a local Text-to-Text model: an owner asks what to check when a display is blank, and Hermes suggests checking the selected input.">
@@ -105,19 +106,22 @@
 <article class="page p6-warn">
 <h2>6. Troubleshooting</h2>
 <p><strong>Can’t reach HomeSI?</strong> Check that power and Ethernet are plugged in firmly at both ends, and join the same home Wi-Fi network on your phone or computer.</p>
-<p><strong>Hermes won’t reply (▲ Needs a chat model)?</strong> Open <kbd>SI</kbd>, select <kbd>Load</kbd> for <kbd>Text-to-Text</kbd>, and make sure <kbd>Think with the model on this box</kbd> is on (see page 4).</p>
+<p><strong>Hermes won’t reply (▲ Needs a chat model)?</strong> Open <kbd>SI</kbd>, select <kbd>Load</kbd> for <kbd>Text-to-Text</kbd>, and make sure <kbd>Think with the model on this HomeSI</kbd> is on (see page 4).</p>
 <p><strong>Forgot the Admin PIN?</strong> If you never changed the PIN, try the factory default <code>1</code>. It is separate from the unit sticker. Do not photograph or share the unit sticker in chat or email.</p>
 <figure class="ui-sketch panel-sketch">
-  <img src="./troubleshoot-sketch.svg" alt="Warning pictographs: 1. Can't reach HomeSI — verify power, Ethernet, and same home Wi-Fi versus unplugged or different Wi-Fi. 2. Hermes won't reply (Needs a chat model) — use SI to Load a Text-to-Text model and turn on Think with the model on this box, versus an unloaded slot. 3. Stop — keep the unit sticker private; do not photo or share it; factory default Admin PIN is 1.">
+  <img src="./troubleshoot-sketch.svg" alt="Warning pictographs: 1. Can't reach HomeSI — verify power, Ethernet, and same home Wi-Fi versus unplugged or different Wi-Fi. 2. Hermes won't reply (Needs a chat model) — use SI to Load a Text-to-Text model and turn on Think with the model on this HomeSI, versus an unloaded slot. 3. Stop — keep the unit sticker private; do not photo or share it; factory default Admin PIN is 1.">
 </figure>
 </article>
-<article class="page">
+<article class="page p7-build">
 <h2>7. Using an AI assistant</h2>
 <p>Use HomeSI or another capable, current AI assistant alongside the local manual to find a setting or troubleshoot a problem. Give it your appliance name and the error you see. Check its advice against the manual, and don’t share passwords or PINs.</p>
 <p class="notice notice-notice"><strong class="signal">NOTICE</strong> You own and control this appliance. HOMESERVER LLC is not responsible for data loss, configuration changes, or system damage caused by commands you run or authorize an AI assistant to execute. Always verify destructive steps before proceeding and keep separate backups. This notice does not limit your rights under applicable law.</p>
 <figure class="ui-sketch panel-sketch">
   <img src="./ai-workflow-sketch.svg" alt="Use the local manual and the error with an AI assistant. You verify and approve changes before they reach HomeSI. Keep separate backups.">
 </figure>
+<h3>Day-1 vibe coding: build a custom tab</h3>
+<p class="p5-note">Make a Forgejo token once at <code>https://git.home.arpa</code> under <kbd>Settings → Applications</kbd>. On HomeSI, save it under <kbd>Admin → System → Secrets &amp; Access → Your Keys → Your HomeServer's Forgejo token</kbd>, not in chat.</p>
+<p class="p5-note">Ask Hermes in Agora or the Dashboard: “Build us a family chore board.” Hermes uses <code>xenia-kit</code> and HomeServer builds the release automatically. At the first proposal, review each pull request or give Hermes standing full authority to propose and merge tab changes. No Admin PIN is needed for those local actions.</p>
 </article>
 <article class="page">
 <h2>8. Manual and support</h2>

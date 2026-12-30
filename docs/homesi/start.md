@@ -34,13 +34,23 @@ Welcome home! Let's connect your HomeSI, open its screen, and introduce you to t
 Your HomeSI comes with a starter chat model already on the box and ready for Hermes to use offline. Open the **Hermes Dashboard** and say hello. You don't need to fetch a model or connect to the internet.
 
 - **Want to use another local model, or is the slot empty?** With **Admin Mode** open, select the **SI** tab and open **Model shelf**. Choose a **Text-to-Text** model already on your HomeSI. Select **Load** if the slot is empty or **Swap in** if a model is already loaded.
-- **Switching models or going back to local chat?** In the **SI** tab, open **Hermes Assistant → Settings…** and make sure **Think with the model on this box** is on. If you switch it on, leave **Restart the assistant after switching** checked.
+- **Switching models or going back to local chat?** In the **SI** tab, open **Hermes Assistant → Settings…** and make sure **Think with the model on this HomeSI** is on. If you switch it on, leave **Restart the assistant after switching** checked.
 
 See [Local AI models](local-models.md) for more about model roles.
 
 ## Turn on updates
 
 With Admin Mode open, go to **Admin → Updates** and turn on **Automatic updates**. Check the displayed status after changing it. You remain in charge of your box; [Updates](../how/updates.md) explains what happens when an update runs.
+
+## Build your first custom tab (Day-1 vibe coding)
+
+Your HomeSI is the builder: Hermes turns what you ask for into a custom tab using `xenia-kit`, and your HomeServer runs the build automatically.
+
+1. Create one access token on your HomeServer's [Forgejo](https://git.home.arpa) under **Settings → Applications**. In HomeSI's Admin Mode, save it under **Admin → System → Secrets & Access → Your Keys → Your HomeServer's Forgejo token**. Paste it there, not in chat.
+2. Open **Hermes Dashboard**, or [connect Hermes to Agora](matrix.md) and send it a direct message at [agora.home.arpa](https://agora.home.arpa). Try “Build us a family chore board.”
+3. When Hermes shares the first pull request, it pauses so you can choose: **review each pull request** or give Hermes **standing full authority** to propose and merge tab changes without asking each time. You can change your choice later. Local tab creation, proposals, and merges do not need an Admin PIN; saving the token is a separate admin step.
+
+The included starter model is ready for offline chat and small tweaks. For building from scratch, try a stronger coding model that fits on your HomeSI or [connect a cloud provider](sign-in.md#connect-nous-portal-or-another-ai-provider) and select a coding model. See [Make your own tab with Hermes](../services/your-own-tab.md) for build and install steps and [Save and review changes (Thyrsus)](../services/thyrsus.md) for how review works.
 
 !!! note "For the assistant"
     Never collect a user-chosen PIN, Appliance Skeleton Key, or password in chat. Direct the owner to **Admin → System → Secrets & Access → Change Admin PIN** on `https://si.home.arpa` (or `http://<your-homesi-address>` without a HomeServer) to change the Admin PIN from factory default `1`. PIN change uses `appliance/exousia-attendance/change-the-household-pin-under-the-current-exousia-attendance` with current document-bound attendance and both PINs entered privately by the owner. Update scheduling and model switching use the owner's attended screen.
