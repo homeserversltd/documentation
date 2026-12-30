@@ -38,7 +38,7 @@ In **Admin → System → Secrets & Access**, choose **Admin Password**. Enter t
     - Store or replace: `/api/v1/storage/keyman-vault/set-a-named-value-into-the-keyman-vault-with-an-optional-about-note`
     - Remove: `/api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register`
     - Change the admin password: `/api/v1/storage/keyman-vault/set-the-keyman-admin-password-from-an-old-password-to-a-new-password`
-    - Related routes: `/api/v1/keyman/admin-password`, `/api/v1/keyman/secret`, `/api/v1/storage/vault/status`, `/api/v1/storage/vault/unlock`, `/api/v1/storage/vault/auto-decrypt`, `/api/v1/storage/vault/policy/read`, `/api/v1/storage/vault/policy/write`
+    - Related routes: `/api/v1/storage/vault-unlock/open-the-vault-by-its-passphrase-and-mount-it`, `/api/v1/storage/vault-unlock/set-vault-auto-unlock-posture-on-or-off`, `/api/v1/storage/vault/open/unlock`, `/api/v1/storage/vault/policy/read`, `/api/v1/storage/vault/policy/write`, `/api/v1/appliance/exousia-attendance/status-vault-unlock-and-pin-required-in-one-read`
 
     Mutations require the owner's explicit request and appropriate attendance. The owner enters credentials directly in the box's screen. Never ask for, read back, print, or log secret values, passwords, or PINs.
 
