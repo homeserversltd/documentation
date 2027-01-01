@@ -37,7 +37,7 @@ This updates your `owner` login (on the device and over SSH), the Keyman admin k
 
 Changing your Owner Password also sets or updates your personal vault unlock password (slot 2). Your physical **Appliance Skeleton Key** sticker still unlocks the vault for recovery (slot 0) unless you've flipped the breaker. Your **Admin PIN** and browser keyring stay separate. See [Secrets and your vault](secrets-and-vault.md).
 
-**Admin → System → Device Ownership → Flip the Breaker** is a separate, permanent step that removes sticker recovery. You don't need it to change your password. If you're considering it, read [Flip the Breaker](../how/keys.md#flip-the-breaker-remove-factory-sticker) first.
+Running `caduceus vault flip-breaker` in a terminal is a separate step that permanently removes sticker recovery. You don't need it to change your password. If you're considering it, read [Flip the Breaker](../how/keys.md#flip-the-breaker-remove-factory-sticker) first.
 
 !!! info "What's happening under the hood"
     Your HomeSI checks the dashboard login locally. It isn't a cloud account.

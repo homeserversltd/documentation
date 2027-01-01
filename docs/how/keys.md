@@ -31,7 +31,7 @@ You can make your Owner Password your own without giving up your spare key. Chan
 
 ## Flip the Breaker (Remove Factory Sticker)
 
-You don't need to flip the breaker to change your Owner Password. It's a separate control for when you want to retire the sticker as a way to recover the device. First, change your Owner Password so it's different from the factory sticker. The box checks that your current Owner Password unlocks your personal vault slot before it removes the sticker's recovery slot. It keeps the local auto-unlock key and your personal vault unlock password.
+You don't need to flip the breaker to change your Owner Password. It's a separate step for when you want to retire the sticker as a way to recover the device. First, change your Owner Password so it's different from the factory sticker. The box checks that your current Owner Password unlocks your personal vault slot before it removes the sticker's recovery slot. It keeps the local auto-unlock key and your personal vault unlock password.
 
 !!! danger "Removing sticker recovery is permanent"
     Your physical **Appliance Skeleton Key** sticker permanently stops working as the system `root` password and as a vault recovery key. **HOMESERVER LLC cannot recover your device if you forget your Owner Password.** Keep your current Owner Password somewhere safe before you continue.
@@ -52,11 +52,13 @@ On HomeServer, the breaker checks every configured Backblaze B2 bucket first. If
 
 If you lose the hardware, the **Owner Password you used to flip the breaker** is what you'll need to unlock the rekeyed Restic backups. You still need access to the Backblaze B2 bucket. Update your offline recovery records yourself; the breaker can't update them for you.
 
-- **HomeServer:** **Admin → Key Management → Flip the Breaker (Remove Factory Sticker)**
-- **HomeSI:** **Admin → System → Device Ownership → Flip the Breaker**
-- **HomeTV:** **Settings → Keys → Full Ownership → Flip the Breaker…**
+On HomeServer, HomeSI, and HomeTV, Flip the Breaker is command-line only. If you're ready to remove sticker recovery, open a terminal on the box (or sign in to it over SSH) and run:
 
-If you're ready to remove sticker recovery, enter your current Owner Password on the box's screen and explicitly confirm the permanent change. Enter your PIN on the box if prompted.
+```bash
+caduceus vault flip-breaker
+```
+
+Read the warning the command prints. If you want to continue, type `FLIP THE BREAKER` to confirm. Enter your Appliance PIN if prompted, then enter your current Owner Password. Neither credential appears as you type; enter them only at the prompts, not in the command itself.
 
 ## Add, list, or remove a key
 
@@ -192,6 +194,6 @@ sudo /vault/keyman/keyman <subcommand> --help
     - List: `POST /api/v1/storage/keyman-vault/list-the-user-managed-keys-in-the-secrets-register`. No PIN; entries contain only `name` and `about`.
     - Delete: `POST /api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register` with `name`.
     - Store and delete require the owner's explicit go-ahead. On loopback, use `flags.exousia.pin`; have the owner use the box's own prompt, never share a PIN or key in chat.
-    - Flip the Breaker: `POST /api/v1/storage/keyman-vault/evict-the-factory-skeleton-key-and-flip-the-ownership-breaker`. This is a separate, protected action. Explain the permanent loss of sticker recovery and direct the owner to the on-screen control. The owner enters their current Owner Password and any requested PIN directly on the box's screen and confirms there, never in chat.
+    - Flip the Breaker is command-line only. Explain that sticker recovery is permanently removed, then have the owner run `caduceus vault flip-breaker` themselves in their own terminal. Never run the command, collect credentials, or confirm on their behalf.
     - Discover local CLI options with `cli.py keyman --help` and `/vault/keyman/keyman <subcommand> --help`.
     - Use a user-managed (`builtin: false`) key blindly with `sudo -n /usr/local/sbin/agathodaimon/cli.py keyman secret run <name> <ENV_VAR> -- <cmd...>`. Choose a trusted child that reads `$ENV_VAR` directly from its environment. The runner scrubs echoed values from stdout and stderr only. Never use `secret get`: it is root-only and refused to the assistant. Never see, print, or log secret bytes. HTTP never returns secret values, and system keys stay hidden.
