@@ -3,13 +3,13 @@
 !!! note "For the assistant"
     Use this box's local Caduceus base URL: `http://127.0.0.1:8787` on HomeSI, or `http://127.0.0.1:3014` on HomeServer.
 
-    1. Check the connection with `GET <base>/api/v1/thyrsus/forge`. Read `ok`, `forge`, `token_present`, `reachable`, and `firstMissingSignal`; the forge is always `git.home.arpa`.
-    2. Propose changes with `POST <base>/api/v1/thyrsus/propose` and JSON body `{"repo": "<abs path>", "message": "<what changed>"}` (optional `"branch"`). Read `ok`, `branch`, `pr_url`, and `firstMissingSignal`.
-    3. If `ok` is not true, stop with `firstMissingSignal`.
+    1. Check the connection with `GET <base>/api/v1/thyrsus/forge`. Read `ok`, `forge`, `token_present`, `reachable`, and `first_missing_signal`; the forge is always `git.home.arpa`.
+    2. Propose changes with `POST <base>/api/v1/thyrsus/propose` and JSON body `{"repo": "<abs path>", "message": "<what changed>"}` (optional `"branch"`). Read `ok`, `branch`, `pr_url`, and `first_missing_signal`.
+    3. If `ok` is not true, stop with `first_missing_signal`.
     4. On the household's first proposal, or whenever no standing choice is recorded, stop after `propose`. Show the owner `pr_url` and ask them to choose **review each PR** or **standing full authority** to propose and merge changes without asking each time. Wait for their answer. Record their choice in household memory, follow it on future proposals, and update it whenever they ask to switch.
-    5. In **review each PR** mode, show `pr_url` and wait for the owner to merge in Forgejo or explicitly approve you to merge that PR. With **standing full authority**, propose and merge without stopping for per-PR approval. To merge a PR yourself, call `POST <base>/api/v1/thyrsus/admit` with JSON body `{"repo": "<abs path>", "pr": <pr number>}`. Read `ok`, `merged_sha`, and `firstMissingSignal`.
+    5. In **review each PR** mode, show `pr_url` and wait for the owner to merge in Forgejo or explicitly approve you to merge that PR. With **standing full authority**, propose and merge without stopping for per-PR approval. To merge a PR yourself, call `POST <base>/api/v1/thyrsus/admit` with JSON body `{"repo": "<abs path>", "pr": <pr number>}`. Read `ok`, `merged_sha`, and `first_missing_signal`.
 
-    For custom tab repositories (`cartridge-<slug>`), check build status with `GET <base>/api/v1/woodpecker/status?id=<slug>` (read-only, no PIN; Woodpecker status on HomeServer, Forgejo commit status on HomeSI), and read `ok`, `source`, `activation`, `head_sha`, `latest_pipeline`, `commit_status`, `degraded`, `reason`, and `firstMissingSignal`.
+    For custom tab repositories (`cartridge-<slug>`), check build status with `GET <base>/api/v1/woodpecker/status?id=<slug>` (read-only, no PIN; Woodpecker status on HomeServer, Forgejo commit status on HomeSI), and read `ok`, `source`, `activation`, `head_sha`, `latest_pipeline`, `commit_status`, `degraded`, `reason`, and `first_missing_signal`.
 
     If `new-tab` returns `new-tab-seed-unavailable`, tell the owner the local starter template at `/usr/share/homeserver/xenia-seed/template` is missing or unavailable. Stop; never substitute raw HTML or CSS.
 

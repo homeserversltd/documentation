@@ -34,7 +34,7 @@ Use this page to look up what you can ask your box to do from the terminal or th
 | CLI PIN (`CliGate`) | When a call requires a PIN, `caduceus` checks it for that call and keeps no CLI session cache. Supply `flags.exousia.pin` in piped stdin JSON or enter the PIN at the `/dev/tty` prompt. Piped PIN input takes precedence. Never pass a PIN in command-line arguments. Without a PIN or a terminal to prompt on, the call refuses with `exousia-pin-required` (exit 2). |
 | One configuration value | `caduceus config set <key> <value>` accepts plain strings and JSON. It refuses malformed JSON that starts with `{`, `[`, or `"`. |
 | A group of configuration values | `caduceus config patch <object>` takes a strict JSON object. |
-| Staff receipt | `caduceus.staff.receipt.v1` reports `ok`; when present, `firstMissingSignal` names what was missing and `changed` reports whether anything changed. A refusal or missing receipt is not proof of a change. |
+| Staff receipt | `caduceus.staff.receipt.v1` reports `ok`; when present, `first_missing_signal` names what was missing and `changed` reports whether anything changed. A refusal or missing receipt is not proof of a change. |
 
 ## Examples
 
