@@ -43,6 +43,6 @@ You can change your mind whenever the other pace suits you better. Changing a mo
 - **HomeTV:** Open Settings → Updates and use the Safe mode switch.
 
 !!! note "For the assistant"
-    Observe the current Safe mode modules without changing them: send `POST /api/v1/update/module-mode` with `{}`, or call `update/module-mode` without fields.
+    Observe the current Safe mode modules without changing them: send `POST /api/v1/update/module-mode/read` with `{}`, or run `caduceus update module-mode read`.
 
-    To switch the whole core set, send `POST /api/v1/update/module-mode` with `{"module": "harmonia", "mode": "safe"}` or `{"module": "harmonia", "mode": "developer"}`. Never change update mode without the owner's explicit confirmation and PIN.
+    To switch the whole core set, send `POST /api/v1/update/module-mode/set` with `{"module": "harmonia", "mode": "safe"}` or `{"module": "harmonia", "mode": "developer"}`. The corresponding CLI command is `caduceus update module-mode set`. Never change update mode without the owner's explicit confirmation and PIN.
