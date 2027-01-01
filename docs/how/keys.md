@@ -34,11 +34,23 @@ You can make your Owner Password your own without giving up your spare key. Chan
 You don't need to flip the breaker to change your Owner Password. It's a separate control for when you want to retire the sticker as a way to recover the device. First, change your Owner Password so it's different from the factory sticker. The box checks that your current Owner Password unlocks your personal vault slot before it removes the sticker's recovery slot. It keeps the local auto-unlock key and your personal vault unlock password.
 
 !!! danger "Removing sticker recovery is permanent"
-    Your physical **Appliance Skeleton Key** sticker permanently stops working as a device password and vault recovery key. **HOMESERVER LLC cannot recover your device if you forget your Owner Password.** Keep your current Owner Password somewhere safe before you continue.
+    Your physical **Appliance Skeleton Key** sticker permanently stops working as the system `root` password and as a vault recovery key. **HOMESERVER LLC cannot recover your device if you forget your Owner Password.** Keep your current Owner Password somewhere safe before you continue.
 
-    If you use Backblaze for disaster recovery, update your offline recovery records. Flipping the breaker does not update those records or rekey your Backblaze backup.
+### What Flip the Breaker changes vs. what stays separate
 
-    On HomeServer, if individual web app accounts such as Forgejo, FileBrowser, or Calibre-Web still use the initial sticker password, change it inside each app. Flipping the breaker does not change those accounts.
+| Scope | What happens |
+| --- | --- |
+| **Changes — Encrypted vault recovery** | The sticker's recovery slot (LUKS slot 0) is permanently removed. The local auto-unlock key (slot 1) and your personal Owner Password unlock (slot 2) stay in place. |
+| **Changes — System `root` password** | The system administrator account uses your Owner Password. |
+| **Changes — Internal vault protection** | The box generates a fresh local-only wrapper key (`/root/key/skeleton.key`) and uses it to protect its internal service credential (`service_suite.key`). This is separate from your vault unlock password. |
+| **Changes — Configured Backblaze B2 Restic backups (HomeServer)** | The box automatically changes the backup unlock key in place to one derived from your Owner Password. It does not upload your backup data again. |
+| **Stays separate — Admin / Appliance PIN** | The PIN that locks the household settings screen does not change. |
+| **Stays separate — Internal database roles** | PostgreSQL and MariaDB keep their existing local-only accounts on the box. |
+| **Stays separate — HomeServer web app logins** | Forgejo, FileBrowser, Calibre-Web, Navidrome, Piwigo, Transmission, and Vaultwarden keep their own logins. If an app still uses the initial sticker password, change it inside that app. |
+
+On HomeServer, the breaker checks every configured Backblaze B2 bucket first. If any bucket is unreachable at that check, the breaker stops before changing your device. If you haven't configured any buckets, it skips the backup step. The rekey changes only Restic's key records, not the backed-up files. Your Backblaze account still controls bucket retention, hidden file versions, and Object Lock.
+
+If you lose the hardware, the **Owner Password you used to flip the breaker** is what you'll need to unlock the rekeyed Restic backups. You still need access to the Backblaze B2 bucket. Update your offline recovery records yourself; the breaker can't update them for you.
 
 - **HomeServer:** **Admin → Key Management → Flip the Breaker (Remove Factory Sticker)**
 - **HomeSI:** **Admin → System → Device Ownership → Flip the Breaker**
