@@ -24,9 +24,11 @@ In **Admin → System → Secrets & Access**, choose **Admin Password**. Enter t
 !!! info "What changes and what stays separate"
     This updates your `owner` login (on the device and over SSH), the Keyman admin key store, Sunshine remote desktop, and the [Hermes Dashboard](sign-in.md) together. Sunshine and the dashboard may briefly disconnect when you save.
 
-    Your **Admin PIN** and **encrypted vault unlock passphrase** are separate. Neither changes when you update the Owner Password. The vault unlock passphrase protects the encrypted drive and is managed separately, even if you choose to use the same value.
+    Changing your Owner Password also sets or updates your personal vault unlock password (slot 2). Your **Admin PIN** and browser keyring stay separate.
 
-    Keep the **Appliance Skeleton Key** sticker on your HomeSI safe. It records your initial Owner Password; don't assume it can unlock a vault whose unlock passphrase you've changed.
+    Keep the physical **Appliance Skeleton Key** sticker on your HomeSI safe. It still unlocks the vault for recovery (slot 0) unless you've flipped the breaker.
+
+**Admin → System → Device Ownership → Flip the Breaker** is the separate control that permanently removes sticker recovery. Change your Owner Password away from the factory sticker first, and read the [recovery warning](../how/keys.md#flip-the-breaker-remove-factory-sticker) before you confirm.
 
 !!! tip "A label, not a secret"
     Give a saved key a name that reminds you what uses it, without putting its value in the name or note. See [Your own keys](../how/keys.md) for more about using a named key on your box.
@@ -38,6 +40,7 @@ In **Admin → System → Secrets & Access**, choose **Admin Password**. Enter t
     - Store or replace: `/api/v1/storage/keyman-vault/set-a-named-value-into-the-keyman-vault-with-an-optional-about-note`
     - Remove: `/api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register`
     - Change the admin password: `/api/v1/storage/keyman-vault/set-the-keyman-admin-password-from-an-old-password-to-a-new-password`
+    - Flip the Breaker: `POST /api/v1/storage/keyman-vault/evict-the-factory-skeleton-key-and-flip-the-ownership-breaker`. Direct the owner to the on-screen confirmation; don't collect their credentials or confirm on their behalf.
     - Related routes: `/api/v1/storage/vault-unlock/open-the-vault-by-its-passphrase-and-mount-it`, `/api/v1/storage/vault-unlock/set-vault-auto-unlock-posture-on-or-off`, `/api/v1/storage/vault/open/unlock`, `/api/v1/storage/vault/policy/read`, `/api/v1/storage/vault/policy/write`, `/api/v1/appliance/exousia-attendance/status-vault-unlock-and-pin-required-in-one-read`
 
     Mutations require the owner's explicit request and appropriate attendance. The owner enters credentials directly in the box's screen. Never ask for, read back, print, or log secret values, passwords, or PINs.

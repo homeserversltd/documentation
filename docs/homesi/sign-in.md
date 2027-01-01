@@ -35,10 +35,9 @@ Switching between local and cloud models is manual. On your HomeSI web screen, e
 
 This updates your `owner` login (on the device and over SSH), the Keyman admin key store, Sunshine remote desktop, and the Hermes Dashboard together. Sunshine and the dashboard may briefly disconnect when you save. Reconnect using `owner` and your new password if prompted.
 
-Your **Admin PIN** and **encrypted vault unlock passphrase** are separate. Changing the Owner Password doesn't change either one. See [Secrets and your vault](secrets-and-vault.md).
+Changing your Owner Password also sets or updates your personal vault unlock password (slot 2). Your physical **Appliance Skeleton Key** sticker still unlocks the vault for recovery (slot 0) unless you've flipped the breaker. Your **Admin PIN** and browser keyring stay separate. See [Secrets and your vault](secrets-and-vault.md).
 
-!!! tip "What if your HomeSI is ever reinstalled?"
-    A fresh reinstall resets the Hermes Dashboard to the initial password: the **Appliance Skeleton Key** on your HomeSI sticker. Keep your box and sticker somewhere safe.
+**Admin → System → Device Ownership → Flip the Breaker** is a separate, permanent step that removes sticker recovery. You don't need it to change your password. If you're considering it, read [Flip the Breaker](../how/keys.md#flip-the-breaker-remove-factory-sticker) first.
 
 !!! info "What's happening under the hood"
     Your HomeSI checks the dashboard login locally. It isn't a cloud account.

@@ -25,6 +25,27 @@ Your script / service ──► staff CLI (agathodaimon/cli.py keyman)
 
 To store or replace a value, the script sends it to the CLI on standard input; the vault keeps it encrypted at rest. For a read, the exchange leaves no plaintext on disk, and HTTP never returns the secret.
 
+## Everyday Owner Password and vault recovery
+
+You can make your Owner Password your own without giving up your spare key. Changing it updates your owner sign-in and sets or updates your personal vault unlock password (slot 2). The physical **Appliance Skeleton Key** sticker still unlocks the vault for recovery (slot 0) unless you've already flipped the breaker. The local key created on your box for automatic unlock stays untouched (slot 1), and your **Admin PIN** or **Appliance PIN** stays separate.
+
+## Flip the Breaker (Remove Factory Sticker)
+
+You don't need to flip the breaker to change your Owner Password. It's a separate control for when you want to retire the sticker as a way to recover the device. First, change your Owner Password so it's different from the factory sticker. The box checks that your current Owner Password unlocks your personal vault slot before it removes the sticker's recovery slot. It keeps the local auto-unlock key and your personal vault unlock password.
+
+!!! danger "Removing sticker recovery is permanent"
+    Your physical **Appliance Skeleton Key** sticker permanently stops working as a device password and vault recovery key. **HOMESERVER LLC cannot recover your device if you forget your Owner Password.** Keep your current Owner Password somewhere safe before you continue.
+
+    If you use Backblaze for disaster recovery, update your offline recovery records. Flipping the breaker does not update those records or rekey your Backblaze backup.
+
+    On HomeServer, if individual web app accounts such as Forgejo, FileBrowser, or Calibre-Web still use the initial sticker password, change it inside each app. Flipping the breaker does not change those accounts.
+
+- **HomeServer:** **Admin → Key Management → Flip the Breaker (Remove Factory Sticker)**
+- **HomeSI:** **Admin → System → Device Ownership → Flip the Breaker**
+- **HomeTV:** **Settings → Keys → Full Ownership → Flip the Breaker…**
+
+If you're ready to remove sticker recovery, enter your current Owner Password on the box's screen and explicitly confirm the permanent change. Enter your PIN on the box if prompted.
+
 ## Add, list, or remove a key
 
 === "On screen"
@@ -159,5 +180,6 @@ sudo /vault/keyman/keyman <subcommand> --help
     - List: `POST /api/v1/storage/keyman-vault/list-the-user-managed-keys-in-the-secrets-register`. No PIN; entries contain only `name` and `about`.
     - Delete: `POST /api/v1/storage/keyman-vault/delete-a-user-managed-key-from-the-keyman-vault-and-secrets-register` with `name`.
     - Store and delete require the owner's explicit go-ahead. On loopback, use `flags.exousia.pin`; have the owner use the box's own prompt, never share a PIN or key in chat.
+    - Flip the Breaker: `POST /api/v1/storage/keyman-vault/evict-the-factory-skeleton-key-and-flip-the-ownership-breaker`. This is a separate, protected action. Explain the permanent loss of sticker recovery and direct the owner to the on-screen control. The owner enters their current Owner Password and any requested PIN directly on the box's screen and confirms there, never in chat.
     - Discover local CLI options with `cli.py keyman --help` and `/vault/keyman/keyman <subcommand> --help`.
     - Use a user-managed (`builtin: false`) key blindly with `sudo -n /usr/local/sbin/agathodaimon/cli.py keyman secret run <name> <ENV_VAR> -- <cmd...>`. Choose a trusted child that reads `$ENV_VAR` directly from its environment. The runner scrubs echoed values from stdout and stderr only. Never use `secret get`: it is root-only and refused to the assistant. Never see, print, or log secret bytes. HTTP never returns secret values, and system keys stay hidden.
